@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans Devanagari", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-devotional: "Tiro Devanagari Hindi", "Noto Sans Devanagari", Georgia, serif;
+  --font-display-en: "Cinzel", Georgia, serif;
+
+  --color-ivory: #FFF7E6;
+  --color-cream: #F9ECD5;
+  --color-maroon: #780A1B;
+  --color-burgundy: #590C16;
+  --color-saffron: #F28C18;
+  --color-ink: #30221E;
+
+  --color-espresso: #17120F;
+  --color-temple: #2D2118;
+  --color-gold: #DAB775;
+  --color-gold-bright: #F4D898;
+  --color-devotional-ivory: #FFF2DC;
+  --color-copper: #B87943;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+    min-height: 100dvh;
+    background-color: #FFF7E6;
+    color: #30221E;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+}
+
+/* Safe area helpers for iPhone notch / Dynamic Island & Android gesture bars */
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.pb-safe-nav {
+  padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+}
+.h-screen-dvh {
+  height: 100dvh;
+}
+.min-h-screen-dvh {
+  min-height: 100dvh;
+}
+
+/* Hide scrollbars nicely for horizontal carousels on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Refined animations (GPU compositor only: transform / opacity) */
+@keyframes ds-fade-in {
+  from {
+    opacity: 1;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ds-sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ds-splash-out {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.025);
+  }
+}
+
+@keyframes ds-aura-pulse {
+  0% {
+    opacity: 0.2;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 0.2;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes ds-bead-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.22);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes ds-water-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-24px) scaleY(0.7);
+  }
+  25% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(110px) scaleY(1.25);
+  }
+}
+
+@keyframes ds-flame-flicker {
+  0%, 100% {
+    transform: scale(1, 1) rotate(-1deg);
+    opacity: 0.94;
+  }
+  33% {
+    transform: scale(0.95, 1.08) rotate(1.5deg);
+    opacity: 1;
+  }
+  66% {
+    transform: scale(1.04, 0.96) rotate(-0.5deg);
+    opacity: 0.9;
+  }
+}
+
+@keyframes ds-petal-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10%, 0) rotate(0deg);
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(28px, 110vh, 0) rotate(220deg);
+  }
+}
+
+@keyframes ds-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-ds-fade {
+  animation: ds-fade-in 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-ds-sheet {
+  animation: ds-sheet-up 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-ds-splash-exit {
+  animation: ds-splash-out 0.42s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-ds-aura {
+  animation: ds-aura-pulse 2.2s ease-in-out infinite;
+}
+
+.animate-ds-bead-pop {
+  animation: ds-bead-pop 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-ds-water {
+  animation: ds-water-drop 1.4s ease-in infinite;
+}
+
+.animate-ds-flame {
+  transform-origin: bottom center;
+  animation: ds-flame-flicker 1.9s ease-in-out infinite;
+}
+
+.animate-ds-petal {
+  animation: ds-petal-fall linear infinite;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #f5e6cc 25%, #fff3dd 50%, #f5e6cc 75%);
+  background-size: 200% 100%;
+  animation: ds-shimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton-shimmer-dark {
+  background: linear-gradient(90deg, #251a13 25%, #37281e 50%, #251a13 75%);
+  background-size: 200% 100%;
+  animation: ds-shimmer 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ds-fade,
+  .animate-ds-sheet,
+  .animate-ds-aura,
+  .animate-ds-bead-pop,
+  .animate-ds-water,
+  .animate-ds-flame,
+  .animate-ds-petal,
+  .skeleton-shimmer,
+  .skeleton-shimmer-dark {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Tactile Rudraksha 3D-like shading */
+.rudraksha-bead {
+  background: radial-gradient(circle at 35% 30%, #8d5832 0%, #5e351c 58%, #341b0c 100%);
+  box-shadow: inset -1px -2px 3px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+.rudraksha-bead-lit {
+  background: radial-gradient(circle at 35% 30%, #fff4cf 0%, #f6bc49 42%, #d17c1a 82%, #7d3e08 100%);
+  box-shadow: 0 0 10px rgba(246, 188, 73, 0.85), inset 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+.rudraksha-bead-rose {
+  background: radial-gradient(circle at 35% 30%, #ffe6ef 0%, #f28cb1 42%, #bf4e79 84%, #6a1f3d 100%);
+  box-shadow: 0 0 10px rgba(242, 140, 177, 0.85), inset 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+.rudraksha-bead-amber {
+  background: radial-gradient(circle at 35% 30%, #fff2cc 0%, #f5b041 42%, #c96a16 84%, #6e2d04 100%);
+  box-shadow: 0 0 10px rgba(245, 176, 65, 0.88), inset 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

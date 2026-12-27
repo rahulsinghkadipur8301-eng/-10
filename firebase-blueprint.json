@@ -1,0 +1,22 @@
+{
+  "status": "blueprint-only-awaiting-firebase-setup",
+  "note": "Do not deploy or initialize Firebase client SDK until Firebase project setup is approved in AI Studio.",
+  "domains": {
+    "civic": {
+      "collections": {
+        "civic_citizens/{uid}": "Private citizen profile linked strictly to Firebase Auth UID (never linked to devotional collections)",
+        "civic_requests/{requestId}": "Assistance requests owned by citizenUid; status transitions restricted to civic_admin role",
+        "civic_appointments/{appointmentId}": "Slot reservations with transactional capacity enforcement via Cloud Function",
+        "public_notices/{noticeId}": "Read-only public notices managed by civic_admin"
+      }
+    },
+    "devotional": {
+      "collections": {
+        "devotional_users/{uid}/jap_events/{eventId}": "Immutable idempotent delta events (+1 digital tap, +(malas*108+extra) manual, negative correctionOf)",
+        "devotional_users/{uid}/summaries/{mantraId}": "Server-derived per-mantra totals & floor(total/108) completed malas updated by Cloud Function",
+        "devotional_top10_public/{uid}": "Opt-in public display name + aggregated completed malas ONLY (zero PII, zero civic ID)",
+        "shiv_programmes/{programmeId}": "Verified public Shiv Charcha schedule published by devotional_admin"
+      }
+    }
+  }
+}

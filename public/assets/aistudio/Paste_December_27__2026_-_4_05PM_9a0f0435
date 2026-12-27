@@ -1,0 +1,239 @@
+DIMPLE SINGH — WARD NO. 10
+FINAL GOOGLE AI STUDIO MASTER PROMPT
+Premium Personal Website · Jan Samvad · Shiv Charcha · Multi-Mantra Naam Jap · PWA · Admin
+
+Act as an elite interdisciplinary product team: senior React/TypeScript developers, UI/UX designers, accessibility experts, Three.js/WebGL artists, motion designers, cloud architects, database engineers and security engineers.
+
+Build a complete, production-oriented personal website and installable PWA for Dimple Singh, BJP Nagarsevika, Ward No. 10, Vasai–Virar, using the supplied original assets and the latest desktop/mobile design mockups.
+
+This is not a static portfolio or frontend-only demo. Implement persistent data, genuine authentication, secure role-based administration and functional workflows. Where real credentials, verified content or media are not supplied, implement the integration and explain exactly how to configure it. Never disguise mock functionality or fake data as production-ready.
+
+1. CORE EXPERIENCE
+The website has two flagship experiences: जनसंवाद (Jan Samvad), an accessible citizen-service platform, and शिव चर्चा (Shiv Charcha), an independently usable devotional experience. Give these two areas approximately 80% of homepage visual and functional attention. Her biography, public information, actual photographs, verified public work and contact information are supporting modules.
+Citizen services must be available equally to every resident regardless of political or religious affiliation. Keep civic accounts, political activities and religious practice data strictly separate. Do not use religious participation, demographic targeting or citizen records for political campaigning or recruitment.
+
+2. EXACT DESIGN REFERENCES AND ASSET MAPPING — HIGHEST PRIORITY
+Use 01_Exact_Reference_Images/01_Naam_Jap_Desktop_and_Mobile.webp as the authoritative full-screen Jap reference; 02_Shiv_Charcha_Desktop_and_Mobile.webp as the authoritative devotional homepage; 03_Personal_Homepage_Desktop_and_Mobile.webp as the authoritative civic homepage. These are the actual supplied screenshots, preserved byte-for-byte. The identical screenshot views are included in 08_PDF_References/Exact_Uploaded_Design_References.pdf. Do not alter their design hierarchy, colors, layout, or relative visual weight, except for accessibility and responsive fit.
+The click-through HTML in 07_Interactive_HTML/Website_Interactive_Replica.html demonstrates actual navigation and sample local counting. Use it for interaction structure, not as a pixel-exact screenshot or production backend. The exact reference images take precedence over the HTML, optional refined concept, additional management PDF, and any older designs. Never use the design screenshots as the actual functional page background. Rebuild the UI with real accessible components and separate high-quality artwork.
+Actual photos: use 02_Original_Photos for authoritative originals and 03_Enhanced_4K_Photos for the four 3840px-wide AI-restored masters. Check facial identity and signage against the original; do not use altered details where fidelity matters. For production use the lightweight versions in 04_Optimized_Web_Assets (portrait, group, Raksha Bandhan, welcome ceremony). Use 06_Branding/BJP_Original_Logo.svg unchanged and only in the civic branding area. Use 05_Devotional_Artwork/Shiva_Shrine.png, Radha_Krishna.png and Sita_Ram.png and corresponding optimized artwork for the devotional experience. Produce any missing individual educational artwork as respectful illustrative assets; don't extract deity artwork or text by stretching the full design screenshots.
+Do not regenerate the political figure's face or actual documentation photos. Never infer true dates, identities or programmes from mockup numbers. All reference figures are illustrative. Use actual verified data or labelled samples.
+
+3. HIGH-FIDELITY DESIGN SYSTEM
+Civic: #FFF7E6 ivory, #F9ECD5 warm cream, #780A1B deep maroon, #590C16 burgundy, #F28C18 saffron wave separators, #30221E text. Devotional: espresso #17120F, temple brown #2D2118, antique gold #DAB775, warm ivory #FFF2DC, copper #B87943. Exact uploaded aesthetics override generic SaaS templates. Use Noto Sans Devanagari with readable heavy display text; Hindi default, Marathi and English fully translated. Keep buttons rounded and generous, avoid generic glassmorphism, gradients and meaningless badges. Separate calm civic and cinematic devotional modes. Actual visual elements must render sharply at all viewport sizes.
+
+4. EXACT DESKTOP PERSONAL HOMEPAGE (REFERENCE 03)
+Header: compact ivory strip, name डिंपल सिंह | वार्ड 10 · भाजपा, restrained original logo, nav होम, जनसंवाद, शिव चर्चा, गैलरी. Maroon active pill; thin flowing saffron line beneath. Hero fills width, text block on left, actual Namaste portrait on right, naturally blended ivory background, saffron wave at bottom. Large heading डिंपल सिंह; second line वार्ड 10 · भाजपा; saffron underline. No giant empty margins, fake slogan, unrelated biography boxes or campaign claims.
+Immediately following, two equally prominent cards in one row: (1) centered people icon and huge जनसंवाद on cream with thin maroon border and maroon pill नागरिक सहायता; (2) cinematic Shivling on left and शिव चर्चा at right against dark warm temple tones, light pill buttons चर्चा देखें and चर्चा सुनें plus a direct नाम जप button (optional refined mockup shows placement). No decorative text competing with primary actions. Then gallery heading and rounded photos. Supporting verified services and contact can sit below, not overwhelm the first screen.
+Use the exact visual proportions and respect the screenshot's distinct desktop/mobile layout. Actual hero photograph not an extracted screenshot. Never invent missing public details, party achievements, phone numbers, or endorsements.
+
+5. EXACT MOBILE HOMEPAGE AND NAVIGATION (REFERENCE 03)
+Compact brand and hamburger, full-width actual portrait showing face and hands, saffron wave separator, Jan Samvad card then Shiv Charcha card, then gallery. Fixed bottom navigation with icons and four Hindi labels होम, जनसंवाद, शिव चर्चा, गैलरी. Large visible tap targets and safe area padding; direct Naam Jap access on the Shiv Charcha card, not a mandatory registration. Do not squeeze desktop columns into mobile. No horizontal overflow, unusably small labels or gaps.
+
+6. JAN SAMVAD REGISTRATION AND AUTHENTICATION
+Voluntary citizen-service registration: full name, mobile number, consent; optional preferred language. Do not request Aadhaar, caste, religion, voter preference, political affiliation, compulsory photograph or unnecessary address.
+Flow: name + mobile → clear consent/privacy notice → genuine configured SMS OTP → verify → persist citizen account → generate unique service ID (e.g. DS-JS-000128) → confirmation → personal dashboard. Unique IDs generated atomically server-side. Prevent accidental duplicate accounts while supporting a consent-based assisted route for shared family phones. Provide account recovery and logout. Use Firebase Phone Authentication or equivalent genuine provider. Never simulate successful real OTP. If unconfigured, display setup requirements and separately label synthetic test mode.
+Use simple Hindi guidance and optional staff-assisted registration. Provide speaker buttons (Hindi/Marathi/English), numeric keyboards and large OTP fields, clear loading and error states. Use browser speech synthesis or authorized prerecorded instructions, with visual fallback and no autoplay.
+Example spoken instruction: कृपया अपना नाम और मोबाइल नंबर दर्ज करें। आपके मोबाइल पर प्राप्त सत्यापन कोड डालकर नागरिक पंजीकरण पूरा करें।
+
+7. CITIZEN CONTACT CARD
+On successful verification, create an elegant downloadable card containing name, unique service ID and date. Optional secure QR opens an authenticated account/service route, never raw private data. Clearly label: नागरिक सेवा संपर्क कार्ड — सरकारी पहचान पत्र या राजनीतिक सदस्यता कार्ड नहीं।
+
+8. CITIZEN DASHBOARD
+Protected profile with service ID, assistance submissions, status/history, office responses, appointment requests, notification preferences, profile settings, account deletion and logout.
+Civic categories: water, roads/potholes, drainage, streetlights, garbage, sanitation, government-scheme assistance and other. Request relevant locality only when required for a specific case. Unique request reference. Workflow: received → under review → forwarded → in progress → resolution recorded. Only claim verified resolution. Let staff handle referral and response.
+
+9. APPOINTMENTS
+Allow request/booking of available dates and time slots, purpose, confirmation, unique token, authenticated QR pass, status, reschedule and cancellation. Use server-side capacity transactions to avoid double booking. Provide staff appointment management. Do not hardcode actual office availability or represent unsupported booking as real.
+
+10. SHIV CHARCHA — STANDALONE DEVOTIONAL PORTAL
+Use only the name शिव चर्चा, never “Digital Shiv Charcha.” Public devotional content should be freely accessible without Jan Samvad registration.
+Include multi-mantra Naam Jap, full-screen 108-bead counter, optional private progress, manual recordings, optional Top 10, aggregate community Jap, spiritual texts and articles, Jyotirlinga explorer, verified Panchang, daily programmes, authorised media, quizzes, anonymous spiritual questions, interactive symbolic Jal/Belpatra offerings, wallpapers and content administration.
+
+11. SHIV CHARCHA HOME
+Follow exact reference 02: compact dark gold-accent nav; cinematic Shiva shrine hero with hanging Kalash and illuminated Shivling, large gold title and CTA; four landscape mantra cards; three compact personal/aggregate/Top 10 summary blocks; six image-based library tiles; three bottom quick access cards (discussion, Panchang, quiz). Mobile reproduces compact native app hierarchy, with large controls and readable typography.
+Follow the latest complete spiritual dashboard reference. Expansive cinematic shrine: realistic black Shivling, copper Kalash, flowing water, fresh green trifoliate Belpatra, white flowers, marigold, brass diya, temple architecture, natural golden light. Header शिव चर्चा and primary action नाम जप शुरू करें. Show mantra selection artwork, मेरा जप, सामूहिक नाम जप, शीर्ष 10, शिव ज्ञान, आज की शिव चर्चा, शिव पंचांग and प्रश्नोत्तरी. Organise content clearly; mobile exposes Jap first and uses simple navigation.
+
+12. DEVOTIONAL TAGLINES
+Use graceful short lines with restrained fade transitions:
+एक लोटा जल, शिव को अर्पण।
+हर हर महादेव।
+हर श्वास में शिव, हर हृदय में श्रद्धा।
+एक बेलपत्र, अनंत श्रद्धा।
+शिव ही सत्य, शिव ही सुंदर।
+ॐ नमः शिवाय — श्रद्धा और साधना।
+नाम जप, श्रद्धा और आत्मचिंतन।
+The user’s devotional saying “एक लोटा जल, सब समस्या का हल” may be identified as a traditional devotional expression, never a guarantee of medical, financial or supernatural outcomes. Keep it within standalone spiritual content, not political recruitment.
+
+13. MULTIPLE NAAM JAP OPTIONS
+Initial options:
+- ॐ नमः शिवाय
+- श्री शिवाय नमस्तुभ्यम्
+- राधे राधे
+- सीता राम
+- जय श्री राम
+- हरे कृष्ण
+- हर हर महादेव
+- ॐ नमो भगवते वासुदेवाय
+- श्री राम जय राम जय जय राम
+- ॐ गं गणपतये नमः
+- महामृत्युंजय मंत्र
+- Custom Naam Jap
+Every mantra has unique ID, title, optional transliteration, verified meaning, independent history, independent unfinished count, completed malas and appropriate theme. Switch without losing progress. Custom names must remain private by default; prevent abusive content in optional public displays.
+Allow authorised devotional administrators to add new mantras and themes without deploying new code.
+
+14. INDIVIDUAL GRAPHIC THEMES
+ॐ नमः शिवाय: ancient Shiva temple, realistic black Shivling, flowing Jal, copper, Belpatra and golden light.
+श्री शिवाय नमस्तुभ्यम्: respectful Mahadev-inspired artwork, Kailash, mist, cool mountains with golden lighting.
+राधे राधे: respectful Radha-Krishna artwork, Vrindavan garden, lotus, peacock feathers, subtle falling petals, muted pink/peacock teal.
+सीता राम: respectful Sita-Ram artwork, Ayodhya-inspired temple, warm gold, brass diyas, petals.
+Other mantras have appropriate respectful, independently configurable scenes, not generic unrelated artwork.
+
+15. FULL-SCREEN JAP ROUTE
+Follow exact reference 01: prominent photographic temple background, tactile textured circular Rudraksha mala framing large mantra text and 108 counter, warm illuminated progress beads, gold border buttons with deep brown translucent controls. Desktop stage contains left devotional scene, central mala, right compact statistics and manual-entry control, main gold CTA below. Mobile preserves the full deity artwork and large ring, theme picker at top, compact statistics below, large Jap button and fixed dedicated nav. Radhe Radhe adopts rose-gold accents. Sita Ram uses sunrise amber. Use actual art assets; no generic flat progress wheel or screenshot-as-interface.
+Route /shiv-charcha/jap opens directly from personal homepage and devotional dashboard. Desktop: expansive visual environment, massive 3D mala, central count and selected mantra, single prominent Jap button, compact progress, manual entry and navigation.
+Mobile: full available viewport (100dvh), safe-area padding, no unrelated gallery, biography, registration or long articles. Large thumb-friendly Jap button and easy exit. Dedicated bottom navigation: जप, मेरा जप, शीर्ष 10, शिव ज्ञान. Mantra selector stays accessible. Secondary history/leaderboard and article pages open separately.
+
+16. ULTRA-REALISTIC 3D MOTION GRAPHICS
+Use Three.js or React Three Fiber. Render realistic PBR stone, brass/copper, detailed Rudraksha, shadow/reflection, animated water droplets and Abhishek, gentle diya flames, incense smoke, subtle ambient dust, falling petals and natural volumetric lighting. Respectful calming cinematic motion, not excessive flashing.
+Use exactly 108 interactive bead indicators arranged in a circular ring with each completed bead individually illuminated. One tap highlights the next bead instantly; upon completion show gentle golden aura and optional haptic feedback.
+High/medium/low quality tiers: capable desktop advanced effects, mobile optimized graphics, low-power or unsupported WebGL static/2D fallback. Reduced-motion preference, adaptive device pixel ratio, compressed textures, resource disposal, pause background animation, lazy-load 3D route. No visual processing may block counting. No audio autoplay. Do not claim frame-rate guarantees across devices.
+
+17. FUNCTIONAL JAP COUNTER AND PERSISTENCE
+One tap = one Jap. 108 Jap = one mala. On completion record one completion event and reset current count only, retain lifetime totals. Show वर्तमान जाप, आज का जाप, आज की माला, सप्ताह, माह, कुल माला, कुल जाप. Track separately per mantra. Store completion timestamps (consistent Asia/Kolkata reporting), save unfinished progress after close/reload, undo-last-tap, confirmation before resetting unfinished session, keyboard and accessible button alternative, optional vibration/sound effects off by default.
+Ensure undo at completion boundaries is consistent and audited for own records. Use transaction-safe unique event IDs and idempotent sync to avoid duplicate counting. Offline count works with durable local progress; authenticated devotional-profile sync is optional. No private civic API/cache leakage.
+
+18. MANUAL MALA RECORDING
+Select mantra, date, positive integer number of completed malas, optional private note. Compute equivalent Jap (11 × 108 = 1,188). Save, view history, correct and delete. Distinguish self-reported physical practice from digital-completed mala records. Validate sensible entry limits, date and duplicates; aggregate totals recalculate consistently after edits or deletion.
+
+19. PRIVATE DEVOTIONAL PROFILES
+Anonymous use without account. Optional separate devotional profile with chosen display name, optional avatar, privacy settings, personal history/calendar, per-mantra progress, daily/weekly/monthly/lifetime counts, private notes, optional personal goals, bookmarks and data deletion.
+Do not share identifiers or religious participation with political accounts, Jan Samvad, voter records or civic contact lists. Do not expose private profiles to civic administrators. Offer separate authentication/data domains for cross-device sync.
+
+20. OPTIONAL TOP 10 LEADERBOARD
+Title: शिव नाम जप — शीर्ष 10. Premium first-three podium plus ranks 4–10, chosen public devotional name, completed malas, selected mantra and time period. Filters today/week/month/lifetime and per-mantra/overall. Rank by actual eligible counts with deterministic tie-breaking; indicate self-reported entries as applicable. Optional opt-in disabled by default, reversible; hide name or withdraw and delete related records. Show fewer than 10 when appropriate. Do not expose phone, address, citizen ID, political affiliation or private religious history. Never fabricate public entries. Treat display as optional practice tracking, not spiritual worth. Moderation is restricted to consented public records.
+
+21. सामूहिक नाम जप
+Anonymous aggregate community dashboard: total Jap, completed malas, today, month and mantra-specific aggregate. Use real server-maintained aggregate counters with idempotent updates and corrections. No individual identity leakage. Avoid exposing small groups where identities could be inferred. Clearly mark demo values and use empty/zero state in live production.
+
+22. SYMBOLIC DIGITAL JAL ABHISHEK
+Optional interactive page showing realistic Shivling and copper vessel. On जल अर्पित करें animate water flow, droplets and subtle reflections. Also optional बेलपत्र अर्पित करें, पुष्प अर्पित करें and दीप प्रज्ज्वलित करें using realistic natural materials. Respectful, accessible, simple interactions; clearly symbolic, not a replacement for worship or guarantee of supernatural, financial or medical results. No mandatory participation or payment.
+
+23. SHIV KNOWLEDGE LIBRARY
+Title शिव ज्ञान एवं आराधना. Search, categories, individual articles, bookmarks, font-size controls, readable Hindi/Marathi/English explanations where available.
+Categories: Jal Abhishek, Belpatra, Rudraksha, Shiv Chalisa, Aarti, Mantras, Stotras, 12 Jyotirlingas, Mahadev stories, Shiva Purana, Shiva tattva, Monday worship, Pradosh, Mahashivratri, Shravan.
+Jal Abhishek: traditional meaning, purity/surrender symbolism, common method and Naam Jap during Abhishek. Belpatra: three-leaf traditional symbolism, offering practices, regional variation and nature conservation. Rudraksha: Shaiva traditions, Jap use, Mukhi classifications, symbolism, handling and care. Abhishek offerings: water, Belpatra, milk, flowers, Bhasma and Chandan. Present spiritual benefits as traditional beliefs, not guaranteed medical or supernatural outcomes.
+All content must be based on verified traditional/public-domain or authorized sources; display source/review metadata. Do not invent scripture quotations.
+
+24. DEVOTIONAL READING AND AUDIO LIBRARY
+Dedicated pages:
+- शिव चालीसा
+- शिव आरती / ॐ जय शिव ओंकारा
+- शिव तांडव स्तोत्र
+- रुद्राष्टकम्
+- लिंगाष्टकम्
+- शिव पंचाक्षर स्तोत्र
+- शिव मानस पूजा
+- महामृत्युंजय मंत्र
+- ॐ नमः शिवाय
+- Related verified Ram/Krishna devotional texts for the additional mantras.
+Provide verified original traditional text, simple Hindi meaning, optional transliteration, adjustable font size, reading progress/bookmark and authorized audio. Traditional wording preserved; translations separate. Use rights-cleared/public-domain texts and permitted recordings. Never fabricate verses or reconstruct protected music, lyrics, melodies, recordings or copyrighted modern editions. If approved text or recording is unavailable, provide CMS draft workflow and clear empty state.
+Audio player: play/pause, seek, duration, playback speed, volume, playlist/queue, title, date and accessible controls. No autoplay. Support authorized URLs/secure uploads. Do not create unauthorized recordings.
+
+25. MAHADEV STORIES AND SYMBOLISM
+Illustrated educational spiritual library for Samudra Manthan, Neelkanth, Ganga’s descent, Shiva-Parvati, Markandeya, Ardhanarishvara, Nataraja, Kailash, Nandi, Trishul, Damru, third eye, crescent moon, Bhasma and Shiva’s forms. Label mythological/Puranic accounts as traditional narratives. Provide sources, distinguish regional traditions and avoid false attributions.
+
+26. TWELVE JYOTIRLINGAS EXPLORER
+सोमनाथ, मल्लिकार्जुन, महाकालेश्वर, ओंकारेश्वर, केदारनाथ, भीमाशंकर, काशी विश्वनाथ, त्र्यंबकेश्वर, वैद्यनाथ, नागेश्वर, रामेश्वरम्, घृष्णेश्वर.
+Each page: authorised photograph, verified location, traditional history/significance, official temple website if available, map and verified visitor information. Acknowledge disputed/regional identifications where relevant (notably Vaijnath/Nageshwar). Never invent current timings, prices or travel details.
+
+27. SHIV PANCHANG AND FESTIVAL CALENDAR
+Monday worship, Pradosh, monthly Shivratri, Mahashivratri, Shravan. Use verified Panchang and appropriate geographic location; don't invent dates. Traditional descriptions, no unsafe fasting advice. Private optional reminders with independent consent. Admin can set reviewed records and source metadata.
+Daily spiritual teaching आज का शिव विचार: verified traditional source, authorised quote or clearly original reflection; schedule through CMS, never falsely attribute invented quotes.
+Optional educational question-of-the-day and quizzes on Shiva narratives, Jyotirlingas, symbols, Belpatra, Rudraksha. Explain answers; private results by default.
+Anonymous spiritual questions, spam prevention, moderation, educational answers and searchable FAQ without collecting unnecessary identifying information.
+
+28. DAILY SHIV CHARCHA PROGRAMMES
+Today's verified date, time, venue, title, description, authorised photo, livestream URL, video/audio recording and upcoming programme schedule. States: upcoming/live/completed/recording available. Admin controls real published data. Never display fake live status, invented timing or fabricated content. Date-filter searchable archive. Embed or link authorized streams; no fictitious recordings. Use approved media storage/upload controls.
+
+29. GALLERIES
+Personal programme gallery uses the three original event photos and approved uploads. Separate devotional gallery provides authorised/generated images of Mahadev, Shivling, Kailash, Rudraksha, temples, Radha-Krishna and Sita-Ram. Fullscreen view, categories, lazy loading; wallpapers downloadable only where rights permit. Label AI-generated art as illustrative. Do not present it as actual event photography.
+
+30. COMPLETE ADMIN DASHBOARD
+Protected /admin route, verified staff-specific accounts, backend-enforced roles, appropriate MFA, responsive desktop/mobile sidebar, accurate database-driven figures, validation, loading/error states, zero/empty states.
+Modules: Overview, Jan Samvad, Citizen assistance, Appointments, Public notices, Shiv Charcha programmes, Naam Jap configuration, Devotional moderation, Spiritual knowledge, Devotional texts, Audio/video, Gallery, Festival calendar, Website content, Settings, Staff permissions and Audit history.
+Use logically separate admin permission domains for office services and devotional content. No shared participant identity between domains.
+
+31. JAN SAMVAD ADMIN
+Actual active service account totals, today/month registrations, verified accounts, pending/in-progress/resolved assistance and appointments. Secure directory: service ID, name, masked verified mobile, date and verification status. Search a specific account where needed for legitimate assistance. Unmask contact only for case handling by authorized staff, with audit log. Assign requests, reply, track status/history, internal notes with restricted access, record verified outcomes, department referrals, manage appointments, publish public-service notices. No political supporter roster, demographic profiling, bulk political messages or unnecessary data collection.
+
+32. SHIV CHARCHA ADMIN
+Separate devotional administration, aggregate actual Jap/mala totals (today/month/per mantra), voluntary leaderboard participation count, actual programmes/articles/audio. Add/edit mantras and themes, upload authorised imagery, edit sourced spiritual articles/texts, schedule teachings and Panchang, manage quiz/question moderation, publish/unpublish programme with verified date/time/venue and real livestream/video/audio, organise gallery, correct erroneous public entries through auditable moderation. Only consented leaderboard public displays and aggregate stats; private devotional records inaccessible to civic/political staff.
+
+33. CONTENT MANAGEMENT SYSTEM
+Appropriately authorized administrators edit portrait, official designation, biography, office contact/address, approved social links, gallery, verified development work, site settings/translations, public notices and spiritual content/themes. Draft/publish, edit, unpublish and delete with appropriate audit trail. Publish updates without redeploying frontend. Never invent missing public information. Media upload validation, file sizes and safe URL validation.
+
+34. MULTILINGUAL
+Hindi default, Marathi and English. Structured translations for navigation, public-service/auth flows, validation, dashboards, admin labels, privacy, devotional controls and accessibility. Persist language across sessions and routes. Original traditional texts unchanged; meanings/translations separate. Support translated dynamic CMS content.
+
+35. PWA
+Manifest, authorized app name Dimple Singh | Ward 10, 192x192 and 512x512 icon plus maskable variant, standalone display, theme colours, service worker, installation guidance iOS/Android, offline public shell and graceful offline status. Offline Naam Jap with durable local queue and duplicate-safe optional sync.
+Never cache private civic records, admin API responses or authentication tokens. Clearly explain network requirements for registration, submission and admin changes. Installation is optional.
+
+36. RECOMMENDED ARCHITECTURE
+Frontend: React, TypeScript, Vite, Tailwind, React Router, Framer Motion, Three.js/React Three Fiber, accessible icon library. Backend: configured Firebase Phone Authentication or equivalent, Cloud Firestore or equivalent persistent DB, Firebase Storage or equivalent object storage, authenticated Cloud Functions or secure server API routes. Frontend Vercel-compatible or Firebase Hosting, HTTPS. Staff roles enforced server side, transaction-safe operations, index configuration and environment variables.
+Do not expose service-account secrets or admin credentials in client code. Provide .env.example (names only), configuration steps, documented deployment options. If Google AI Studio can't configure a service, implement real integration interface and precise requirements. Do not imply automatically connected services.
+Create a useful staged implementation: first build persistent functional core, then visual polish and progressive 3D, then integration tests and production configuration. Do not drop the specification.
+
+37. DATABASE DOMAINS AND CONTRACTS
+Citizen-service domain:
+citizens (id, authUid, unique citizenServiceId, fullName, verifiedMobile, language, consentVersion/timestamp, createdAt, updatedAt, accountStatus)
+citizenConsentRecords (account ID, consent scope/version, time, revocation)
+assistanceRequests (id, citizenAuthUid, reference, category, description, relevantLocality, status, assignedStaffId, publicResponse, timestamps, verifiedResolution)
+appointments (id, citizenAuthUid, slot, date, purpose, token, state, timestamps)
+publicNotices (id, title, body, status, publishedAt)
+
+Separate devotional domain with independent identifier:
+devotionalProfiles (id, independent auth identifier, chosen name, privacy preferences, createdAt)
+mantras (id, name, transliteration, verified meaning, themeId, published)
+devotionalThemes (id, asset paths, lights/colors, quality presets, published)
+japSessions (id, devotionalProfileId, mantraId, unfinished count, updatedAt)
+malaCompletionEvents (unique event ID, devotionalProfileId, mantraId, completedMalas, source, timestamp)
+manualMalaEntries (id, independent profile, mantra, date, number of malas, equivalent Jap, unique event ID, private note)
+leaderboardPreferences (independent profile, public name, opted-in scope, updatedAt)
+devotionalAggregates (period, mantra, actual totals, last update)
+shivCharchaProgrammes (id, title, date/time, venue, description, image, authorised media URLs, status, published)
+devotionalArticles (id, title/category/content/source/language/image/published)
+devotionalTexts (id, title, verified text, meaning, transliteration, edition/source, rights status, audio, published)
+devotionalAudio (id, title, source/rights, URL, duration metadata, published)
+festivalCalendar (id, verified date/source/description/published)
+spiritualQuestions (id, anonymous question, moderation state, published answer)
+knowledgeQuizzes (id, questions, answers, explanations, source, published)
+
+Administration:
+gallery (id, image URL, category, caption, order, rights/status)
+siteSettings (approved name/designation/ward, verified biography, portrait, contact/address, social links)
+administrators (authUid, displayName, role, active)
+administratorRoles (role and permitted actions)
+auditLogs (administratorId, action, affected record, timestamp, restricted details)
+
+Implement appropriate indexes, rules, access checks, server timestamps, idempotency keys and transactions. Do not use shared keys to join citizen/political identity to private devotional practice. All public aggregates calculated from eligible actual records, not hardcoded data.
+
+38. SECURITY, PRIVACY AND CONTENT INTEGRITY
+Authentication, backend-enforced authorization, staff-specific roles, appropriate MFA, input validation, rate limiting/OTP abuse prevention, media type/size validation, consent records, notification opt-outs, access audits, retention limits, secure backups, account deletion, data minimisation and separate civic/devotional identity domains. Citizens only their permitted records; public only intended published content; devotional private history only its owner. Protect private data in logs and browser caches. Default opt-out for optional leaderboards and reminders. No political targeting, registration based on religious identity, religious profiling, or bulk political recruitment. Prevent insecure default admin accounts.
+Obtain office approval and independent security/privacy review before collecting actual resident data. Verify media rights and sources, and never invent claims of achievements or worship benefits.
+
+39. PERFORMANCE AND ACCESSIBILITY
+Responsive WebP/AVIF, lazy-load gallery and 3D bundles, efficient queries, LCP/CLS-aware layout, accessible semantic controls, screen-reader labels and focus order, high contrast, text size controls, keyboard and touch, loading skeletons, offline and error states. Optimize for older Android, iPhone Safari, tablets and desktop. Texture compression, adaptive render resolution, reduced particles, static fallback, paused background loops and resource disposal. Core counting and forms remain usable with heavy effects disabled.
+
+40. ACCEPTANCE TESTS
+Test desktop/mobile layouts, original photos and SVG, good alignment, language persistence, configured OTP registration and duplicate protections, unique citizen ID and QR, user login/recovery/logout, citizen dashboard, assistance submission and staff response, appointment capacity/cancel/reschedule, protected admin and role boundaries, independent devotional authentication, anonymous Jap, multiple mantras and preserved separate progress, 108-tap completion, repeat completion, undo/reset boundary, manual entries and corrections, arithmetic/date filters, reload persistence, offline queue/sync idempotency, leaderboard opt-in/withdrawal, correct actual Top 10, aggregate calculations, symbolic offerings, spiritual article/text reading, authorisation and audio playback, programme publish/unpublish, actual video links, gallery upload/delete, PWA installation and offline safety, cross-account isolation, account deletion, access auditing, low-performance fallback and reduced motion.
+Use clearly labelled synthetic demonstration data. Do not insert fabricated citizens, attendance, rankings, public work, programme schedules or devotional totals into production. Verify tests before claiming results.
+
+41. DELIVERY
+Deliver complete source code and functional connected routes, genuine authentication and database integration, role-secured administration, original assets, desktop/mobile/PWA, Jan Samvad, full Shiv Charcha, multi-mantra 3D Jap, manual recording, personal history, optional Top 10 and aggregate counters, spiritual library, daily programmes, media, calendar, quizzes, symbolic offerings and all supporting modules. Include README, .env.example, Firestore/storage rules or equivalent, indexes, server function configuration, secure admin setup, deployment instructions and test report. Identify missing credentials, authorised recordings, verified devotional texts and public-launch prerequisites.
+Do not stop after creating only the homepage. Implement connected workflows and test them. Match the visual references while prioritizing accessibility and truthful functioning.
+Build the complete application now.
+
+
+42. ONE-PROMPT BUILD SEQUENCE
+First inventory the supplied ZIP assets, honor exact references 01–03, implement routes and responsive design, connect the real data methods and secure backend, then run all acceptance checks and provide a concise launch checklist. Do not confuse reference mockups with screenshots of an operating service. If Google AI Studio requires separate credentials or deployment work, report missing setup rather than pretending it is connected. Use the optional video brief only as a separate product walkthrough reference, not as a requirement to create audio or political advertising.

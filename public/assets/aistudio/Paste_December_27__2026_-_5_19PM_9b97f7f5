@@ -1,0 +1,1191 @@
+ACT AS A WORLD-CLASS FRONTEND ENGINEER, SENIOR THREE.JS
+DEVELOPER, 3D ARTIST, MOTION DESIGNER, FIREBASE BACKEND
+ENGINEER, PWA SPECIALIST, UX DESIGNER AND QA ENGINEER.
+
+PROJECT:
+Dimple Singh – Ward 10
+Existing live website:
+https://dimple-singh-ward-10.ai.studio/
+
+MISSION:
+
+Inspect the entire existing source code and upgrade the
+current website in place.
+
+Do not discard the current project, original photographs,
+existing civic features, routes, registrations, database
+records, or design references.
+
+Transform the website into a premium personal civic website
+with an independent, immersive devotional experience called
+"शिव चर्चा".
+
+Deliver functioning production code, not merely a visual
+mockup, explanation or implementation plan.
+
+==================================================
+1. FIX EXISTING WEBSITE ISSUES
+==================================================
+
+The current website audit identified:
+
+- Large unused spaces on desktop.
+- Inconsistent hero and photograph cropping.
+- Repetitive devotional imagery.
+- Static and pale Naam Jap background.
+- Small and visually unrealistic mala beads.
+- Basic button-driven puja interactions.
+- Missing flower offering interaction.
+- Completed mala count not prominently displayed during Jap.
+- Local-only activity storage.
+- Production Firebase configuration still pending.
+- Leaderboard without actual cloud records.
+- Page transitions that can briefly show an empty screen.
+
+Resolve these issues without removing working features.
+
+Review every existing page, component and navigation route.
+
+==================================================
+2. PRESERVE THE MAIN WEBSITE IDENTITY
+==================================================
+
+Name: डिंपल सिंह
+Ward: वार्ड 10
+
+Retain the supplied original photographs and factual
+identity information.
+
+Use the existing homepage design reference:
+
+- Premium ivory and cream background.
+- Deep maroon typography.
+- Restrained saffron accents.
+- Thin gold decorative elements.
+- Original photographs.
+- Elegant curved section transitions.
+- Large Hindi typography.
+- Clear navigation.
+- Professional spacing.
+- Responsive photograph composition.
+
+Do not generate replacement faces or change the identity
+of any person appearing in the original photographs.
+
+Preserve the existing Jan Samvad civic assistance system,
+gallery, contact information and administrative features.
+
+Keep civic and religious activities independent.
+
+Access to civic assistance must never depend on devotional
+participation, political membership or religious activity.
+
+==================================================
+3. COMPLETE SHIV CHARCHA REDESIGN
+==================================================
+
+Create a visually distinct digital temple experience.
+
+Visual palette:
+
+Temple black: #120D08
+Deep brown: #24170E
+Antique copper: #B87333
+Temple gold: #D8AF62
+Warm ivory: #FFF1CE
+Muted saffron: #EAA13A
+
+Use:
+
+- Photorealistic stone architecture.
+- Ancient Indian temple pillars.
+- Realistic polished black Shivling.
+- Physically based copper materials.
+- Brass diyas.
+- Subtle incense smoke.
+- Warm sunlight entering the temple.
+- Soft volumetric light.
+- Natural shadows.
+- White jasmine and marigold flowers.
+- Detailed green Belpatra.
+- Restrained cinematic depth of field.
+- Beautiful environmental reflections.
+
+The environment must feel like a respectful, authentic
+temple space, not a cartoon, game or casino interface.
+
+Use high-resolution original or appropriately licensed
+textures and assets.
+
+Target 4K-quality desktop artwork and selectively use 4K
+textures where they visibly improve quality.
+
+Do not force phones to download or render every asset at 4K.
+
+==================================================
+4. PROPER 3D ENGINE
+==================================================
+
+Use actual WebGL-based 3D rendering.
+
+Prefer:
+
+- Three.js
+- React Three Fiber if compatible with the current stack
+- Drei where useful
+- GSAP or lightweight animation tooling
+- GLTF/GLB 3D models
+- PBR materials
+- HDR environment lighting
+- KTX2 compressed textures
+- Draco or Meshopt model compression
+
+Create real geometric models for:
+
+1. Shivling
+2. Jalhari
+3. Copper lota
+4. Offering tray
+5. Belpatra
+6. White jasmine
+7. Marigold
+8. Hibiscus
+9. Rudraksha beads
+10. Mala thread and Meru bead
+11. Brass diya
+12. Temple bell
+13. Temple pillars
+
+Do not substitute flat emoji or simple icons for the central
+ritual objects.
+
+If external model files are unavailable, implement detailed
+procedural geometry and original textures, then document
+which models require replacement with higher-quality assets.
+
+Do not reference nonexistent asset files.
+
+==================================================
+5. FULL-SCREEN 3D PUJA
+==================================================
+
+Create a dedicated interactive पूजा section.
+
+On mobile:
+
+- Use almost the entire available viewport.
+- Shivling must occupy the central visual area.
+- Devotional scene should remain clearly visible.
+- Offerings tray appears within thumb reach.
+- Bottom navigation remains compact.
+- No unnecessary large text blocks.
+- No horizontal overflow.
+- Support mobile safe-area insets and dynamic viewport units.
+
+On desktop:
+
+- Large central Shivling and temple environment.
+- Offering objects positioned naturally.
+- Minimal floating controls.
+- Balanced composition.
+- Interactive scene in the main viewport.
+
+The three primary offerings must be:
+
+जल | बेलपत्र | पुष्प
+
+Optional secondary actions:
+
+दीप प्रज्ज्वलित करें
+घंटी बजाएँ
+
+==================================================
+6. 3D COPPER LOTA – REALISTIC JAL ABHISHEK
+==================================================
+
+Implement genuine pick-and-drop interactions using:
+
+- Pointer Events.
+- Three.js raycasting.
+- Pointer capture.
+- Touch and mouse support.
+- Object-relative drag coordinates.
+- Smooth position interpolation.
+- Valid drop target detection.
+
+FLOW:
+
+1. User touches the copper lota.
+2. Lota lifts with a subtle animation.
+3. User moves it above the Shivling.
+4. Lota rotates toward the Shivling.
+5. Water begins pouring naturally.
+6. The liquid stream follows gravity.
+7. Water strikes the Shivling.
+8. Droplets splash and water runs down the stone.
+9. Wetness and reflections increase.
+10. Water flows into the Jalhari.
+11. Lota gently returns to its place.
+
+WATER RENDERING:
+
+- Curved continuous water-stream geometry.
+- Animated flowing shader or texture.
+- Transparent water with realistic highlights.
+- Gravity-driven particle droplets.
+- Small contact splashes.
+- Surface wetness effect.
+- Ripple animations near the base.
+- Subtle physically plausible reflection and refraction.
+- Optional synchronized original water sound.
+
+Do not use a solid blue cylinder to represent water.
+Do not use an unrelated stock video as the primary
+interactive water simulation.
+
+Build a performant real-time water illusion rather than
+an unnecessarily expensive full computational fluid solver.
+
+Provide simple tap-to-offer for users who cannot drag.
+
+==================================================
+7. REALISTIC BELPATRA OFFERING
+==================================================
+
+Create realistic three-leaf Belpatra models.
+
+Include:
+
+- Natural green color variation.
+- Realistic leaf veins.
+- Slightly irregular edges.
+- Curved leaf geometry.
+- Physically plausible surface roughness.
+- Natural rotation and falling movement.
+
+INTERACTION:
+
+- Pick a leaf from the offering tray.
+- Drag over the Shivling.
+- Highlight the valid offering area subtly.
+- Release the leaf.
+- Animate it settling onto an appropriate surface.
+- Keep the offered leaf visible.
+
+Prevent leaves from floating, intersecting excessively,
+or accumulating without a performance limit.
+
+Provide a single-tap accessible offering alternative.
+
+==================================================
+8. REALISTIC FLOWER OFFERING
+==================================================
+
+Include:
+
+- White jasmine.
+- Red hibiscus.
+- Yellow marigold.
+- Additional appropriate flowers.
+
+Implement detailed 3D petal geometry or optimized
+photorealistic flower meshes.
+
+Allow users to:
+
+- Choose a flower.
+- Pick it up.
+- Drag it toward the Shivling.
+- Release it.
+- Watch it fall naturally.
+- See the flower remain in the offering area.
+
+Use lightweight pooled animation objects.
+
+Limit the number of individually rendered flowers and use
+merged or instanced geometry where appropriate.
+
+Provide a simple tap-to-offer alternative.
+
+==================================================
+9. PUJA AND NAAM JAP FLOW
+==================================================
+
+Allow users to freely choose either पूजा or नाम जप.
+
+Optional practice sequence:
+
+1. जल अर्पण
+2. बेलपत्र अर्पण
+3. पुष्प अर्पण
+4. नाम जप
+5. Optional दीप or final पुष्प अर्पण
+
+Naam Jap must also be directly accessible without
+completing any puja steps.
+
+Never make participation compulsory.
+
+Use these messages where appropriate:
+
+हर हर महादेव
+ॐ नमः शिवाय
+श्रद्धा, भक्ति और साधना
+एक लोटा जल, शिव श्रद्धा का संकल्प
+
+Present traditional religious expressions as devotional
+beliefs, not guaranteed cures or solutions to medical,
+financial or other real-world problems.
+
+==================================================
+10. COMPLETELY REDESIGN THE NAAM JAP SCREEN
+==================================================
+
+This is one of the most important screens.
+
+The design must resemble a premium digital meditation
+application, not a conventional web form.
+
+MOBILE DESIGN:
+
+- Full-height immersive interface.
+- Background perfectly composed for portrait screens.
+- Mantra selector at the top.
+- Realistic large Rudraksha mala in the center.
+- Current mantra displayed inside the mala.
+- Large count: 68 / 108.
+- Completed mala count directly visible.
+- Daily total Jap visible.
+- Lifetime total Jap visible.
+- Large golden "जप करें" button.
+- Undo button.
+- Pause or focus-lock control.
+- Sound and vibration settings.
+- Minimal bottom navigation.
+
+Make the mala and main tap area extremely easy to use.
+
+DESKTOP DESIGN:
+
+- Cinematic temple scene.
+- Large mala counter as primary focal point.
+- Carefully composed devotional artwork.
+- Personal counts in a compact side panel.
+- No excessively empty space.
+- No tiny mala ring surrounded by oversized backgrounds.
+
+Users must be able to count without needing to look at
+a small button.
+
+Enable optional tap-anywhere counting in a dedicated
+focus mode.
+
+Exclude navigation, selectors and controls from the
+tap-anywhere counting area.
+
+==================================================
+11. MULTIPLE MANTRAS WITH UNIQUE ENVIRONMENTS
+==================================================
+
+Support at least:
+
+1. ॐ नमः शिवाय
+2. श्री शिवाय नमस्तुभ्यं
+3. राधे राधे
+4. सीता राम
+5. जय श्री राम
+6. हर हर महादेव
+7. हरे कृष्ण
+8. ॐ नमो भगवते वासुदेवाय
+9. ॐ गं गणपतये नमः
+10. महामृत्युंजय मंत्र
+11. Custom mantra
+
+Each mantra must have independent counts and progress.
+
+Use different original devotional environments.
+
+ॐ नमः शिवाय:
+Ancient stone Shiva temple, Shivling, warm gold lighting.
+
+श्री शिवाय नमस्तुभ्यं:
+Peaceful Mahadev artwork, Kailash-inspired scenery.
+
+राधे राधे:
+Vrindavan-inspired garden, lotus, flowers, soft rose hues.
+
+सीता राम:
+Ayodhya-inspired architecture, warm morning sunlight.
+
+हरे कृष्ण:
+Vrindavan scenery, peacock-feather accents, subtle greens.
+
+हर हर महादेव:
+Majestic Himalayan environment and temple atmosphere.
+
+Other mantras:
+Use respectful, appropriately themed original artwork
+and environments.
+
+Do not reuse the same Shivling picture on every mantra
+and knowledge card.
+
+==================================================
+12. ULTRA-REALISTIC RUDRAKSHA MALA
+==================================================
+
+Build a true 3D mala with:
+
+- 108 counting beads.
+- One separate Meru bead.
+- Realistic Rudraksha grooves.
+- Organic bead shape variation.
+- Detailed surface normal maps.
+- Warm brown material.
+- Natural thread.
+- Red or golden tassel.
+- Soft shadows.
+- Physically plausible lighting.
+
+Use InstancedMesh or equivalent optimized rendering.
+
+When the user taps:
+
+- Immediately increase the logical count.
+- Animate the next bead.
+- Give the completed bead a subtle golden highlight.
+- Apply a slight tactile movement.
+- Play optional haptic feedback.
+- Update every displayed statistic.
+
+No animation may delay or block legitimate counting.
+
+When 108 Jap are complete:
+
+- Add one completed mala.
+- Show a peaceful completion message.
+- Play the optional completion vibration and sound.
+- Reset active progress to zero.
+- Continue counting the next mala automatically.
+
+Do not reset lifetime counts.
+
+==================================================
+13. PERFECT COUNTING LOGIC
+==================================================
+
+Every accepted tap = exactly one Jap.
+
+For each mantra:
+
+completedMalas = Math.floor(totalJap / 108)
+remainingJap = totalJap % 108
+
+Example:
+
+107 Jap = 0 mala + 107 progress
+108 Jap = 1 mala + 0 progress
+109 Jap = 1 mala + 1 progress
+216 Jap = 2 mala + 0 progress
+
+Store integer repetition counts as the primary data.
+
+Never store manually editable derived totals as the sole
+source of truth.
+
+Calculate complete malas independently for every mantra.
+
+Overall completed malas =
+sum of floor(mantraTotalJap / 108) for each mantra.
+
+Do not combine incomplete counts of different mantras
+to award an incorrect completed mala.
+
+Maintain:
+
+- Current session Jap.
+- Current active mala progress.
+- Today’s individual Jap.
+- Malas completed today.
+- Monthly Jap.
+- Lifetime Jap.
+- Lifetime completed malas.
+- Per-mantra history.
+- Digital counts.
+- Manually entered counts.
+- Daily goals.
+- Practice duration.
+
+Track completed malas on the date their completion
+threshold was crossed, using Asia/Kolkata as the reporting
+timezone.
+
+Preserve incomplete mala progress across midnight.
+
+Allow mistaken taps to be undone through a corresponding
+correction record.
+
+Never create negative totals.
+
+==================================================
+14. PHYSICAL MALA MANUAL ENTRY
+==================================================
+
+Users who chant using a physical Rudraksha mala should
+be able to record their practice.
+
+Simple form:
+
+- Select mantra.
+- Number of complete malas.
+- Additional individual Jap.
+- Date.
+- Save.
+
+Calculation:
+
+addedJap = malas * 108 + extraJap
+
+Example:
+
+5 malas + 27 Jap = 567 Jap.
+
+Distinguish manually entered counts from digital counter
+activity in personal history.
+
+Allow users to correct or delete their own manual entries.
+
+Ensure retries and duplicate submissions do not add
+the same practice twice.
+
+==================================================
+15. ADVANCED VIBRATION AND HAPTIC FEEDBACK
+==================================================
+
+Use the Vibration API where supported.
+
+Suggested vibration patterns:
+
+Start session:
+navigator.vibrate([40, 60, 40])
+
+Individual Jap:
+navigator.vibrate(15)
+
+ completed 108 mala:
+navigator.vibrate([100, 70, 150])
+
+Puja offering:
+navigator.vibrate(25)
+
+Add vibration settings:
+
+- Off
+- Light
+- Normal
+- Strong
+
+Also provide:
+
+- Vibration on each Jap.
+- Completion-only vibration.
+- Separate sound toggle.
+- Optional original bell sound.
+- Optional spoken mantra pronunciation using appropriately
+  sourced recordings or authorized speech.
+
+Use feature detection.
+
+Do not claim vibration works on all devices.
+
+Web vibration has limited browser support, especially on
+Apple devices. Where unavailable, use subtle visual or
+optional audio feedback.
+
+Do not restart or interrupt a completed-mala vibration
+with overlapping per-bead vibration calls.
+
+Haptics must not affect count persistence.
+
+==================================================
+16. SIMPLE LOGIN AND REGISTRATION
+==================================================
+
+The devotional account should require only:
+
+- First name
+- Mobile number
+
+Do not require:
+
+- Email
+- Password creation
+- Full address
+- Aadhaar
+- Voter details
+- Gender
+- Political affiliation
+- Other unnecessary personal information
+
+For cloud synchronization, verify the phone using an OTP
+on first sign-in and when authentication needs renewal.
+
+Use Firebase Phone Authentication.
+
+Implement:
+
+- Indian +91 mobile number format.
+- Real SMS OTP verification.
+- reCAPTCHA verification as required.
+- OTP resend countdown.
+- Correct error messages in simple Hindi.
+- Persistent Firebase authentication.
+- Secure session handling.
+- Account recovery.
+- Device change support.
+- Explicit logout.
+- Shared-device option.
+- Account deletion.
+
+On trusted personal phones, maintain the session after
+refresh, browser closure and PWA relaunch.
+
+Do not require OTP on every visit while the authenticated
+session remains valid.
+
+Never treat a first name and unverified phone number
+alone as proof of identity.
+
+Provide an anonymous local guest mode for immediate Jap.
+
+Offer a consent-based one-time migration of guest counts
+into the verified account.
+
+==================================================
+17. PRODUCTION FIREBASE DATABASE
+==================================================
+
+Replace local-only demo storage with a real backend.
+
+Use:
+
+- Firebase Authentication.
+- Cloud Firestore.
+- Secure Firebase Cloud Functions where necessary.
+- Firebase App Check where applicable.
+- Firestore security rules.
+- IndexedDB for durable offline pending events.
+
+Suggested data model:
+
+devotionalUsers/{uid}
+    firstName
+    createdAt
+    updatedAt
+    preferences
+    leaderboardOptIn
+    publicAlias
+
+devotionalUsers/{uid}/mantraStats/{mantraId}
+    mantraId
+    totalJap
+    digitalJap
+    manualJap
+    updatedAt
+
+devotionalUsers/{uid}/activityEvents/{eventId}
+    eventId
+    mantraId
+    sessionId
+    eventType
+    countDelta
+    source
+    clientTimestamp
+    serverTimestamp
+    reportingDate
+    correctionOf
+    deviceId
+    schemaVersion
+
+devotionalUsers/{uid}/dailyStats/{date}
+    totalJap
+    completedMalas
+    digitalJap
+    manualJap
+
+devotionalUsers/{uid}/sessions/{sessionId}
+    mantraId
+    startedAt
+    endedAt
+    status
+
+publicDevotionalLeaderboard/{aliasId}
+    publicAlias
+    optedIn
+    eligibleCount
+    period
+    updatedAt
+
+Do not store unmasked phone numbers in public collections.
+
+Use Firebase authenticated UID as the primary identity
+rather than a name or phone number.
+
+Maintain a separate devotional data namespace and access
+policy from Jan Samvad and other civic records.
+
+Do not use devotional activity for political profiles,
+outreach targeting or voter analysis.
+
+==================================================
+18. OFFLINE-FIRST JAP STORAGE
+==================================================
+
+Every accepted tap must be saved durably on the device.
+
+Required architecture:
+
+1. Accept tap.
+2. Update visible UI immediately.
+3. Persist event into a durable local queue.
+4. Assign a unique event ID.
+5. Synchronize pending events when online.
+6. Verify acknowledgement from the backend.
+7. Mark events as synchronized.
+8. Reconcile totals.
+
+Batch events efficiently.
+
+Use idempotent server processing to prevent duplicate
+counts if network requests are retried.
+
+Handle:
+
+- Offline chanting.
+- Browser closure.
+- Screen lock.
+- App termination.
+- App relaunch.
+- Network recovery.
+- Multiple tabs.
+- Multiple devices.
+- Interrupted synchronization.
+- Duplicate requests.
+- Account logout.
+- Device storage limitations.
+
+Use atomic backend transactions when applying event batches.
+Do not depend on client-side Firestore transactions working
+without an internet connection.
+
+Never overwrite a user's full count with stale data from
+another device.
+
+Clearly display these sync states:
+
+सुरक्षित
+सिंक हो रहा है
+ऑफलाइन — इस फोन में सुरक्षित
+सिंक बाकी है
+
+Never claim cloud synchronization unless it is confirmed.
+
+==================================================
+19. MY JAP DASHBOARD
+==================================================
+
+Create "मेरा जप".
+
+Display:
+
+- Today's total Jap.
+- Today's completed malas.
+- Lifetime Jap.
+- Lifetime completed malas.
+- Monthly progress.
+- Per-mantra statistics.
+- Practice calendar.
+- Digital and manual entry breakdown.
+- Personal activity history.
+- Personal daily sankalp.
+- History correction options.
+- Personal data export.
+- Delete account and activity options.
+
+Provide simple charts and readable Hindi numbers.
+
+Example:
+
+आज का जप: 756
+आज की पूर्ण माला: 7
+कुल नाम जप: 54,000
+कुल माला: 500
+
+Use these values only in clearly marked development
+fixtures. Production values must come from actual data.
+
+==================================================
+20. VOLUNTARY TOP 10 AND COMMUNITY TOTALS
+==================================================
+
+Implement an optional devotional leaderboard.
+
+Default participation must be disabled.
+
+Users can choose to display a public alias.
+
+Allow:
+
+- Today's Top 10.
+- Weekly Top 10.
+- Monthly Top 10.
+- All-time Top 10.
+- Separate digital and manual counts if shown.
+
+Never display:
+
+- Mobile numbers.
+- Addresses.
+- Voter details.
+- Civic registration information.
+- Private religious history.
+- Political affiliations.
+
+Show only consenting participants' chosen public aliases
+and eligible shared counts.
+
+Make participation revocable.
+
+Clearly identify these as self-reported or digital
+counter-recorded practices, not independently verified
+religious activity.
+
+Never invent participant names, activity or totals.
+
+==================================================
+21. ADMIN DASHBOARD
+==================================================
+
+Preserve the existing administrator system.
+
+Implement proper server-side role-based authorization.
+
+CIVIC ADMIN:
+
+- Jan Samvad registration management.
+- Citizen assistance requests.
+- Search.
+- Request status.
+- Assignment.
+- Notes.
+- Public notice management.
+- Contact and gallery management.
+- Role-specific access permissions.
+- Audit logs.
+- Authorized data export.
+
+DEVOTIONAL CONTENT ADMIN:
+
+- Today's Shiv Charcha content.
+- Mantra library.
+- Chalisa and prayer content.
+- Puja instructions.
+- Artwork and 3D assets.
+- Optional announcements.
+- Anonymous aggregate usage information.
+- Synchronization error monitoring.
+
+Keep personal devotional counts private to the account
+owner, except information individually chosen for public
+sharing.
+
+Do not create a combined political and religious
+person-level admin database.
+
+==================================================
+22. COMPLETE SHIV KNOWLEDGE LIBRARY
+==================================================
+
+Create premium illustrated content pages for:
+
+- Shiv Chalisa.
+- Shiva Aarti.
+- Shiv Tandav Stotram.
+- Rudrashtakam.
+- Lingashtakam.
+- Shiv Panchakshar Stotra.
+- Mahamrityunjaya Mantra.
+- Twelve Jyotirlingas.
+- Somvar Puja.
+- Pradosh Vrat.
+- Mahashivratri.
+- Shravan Maas.
+- Rudraksha information.
+- Jal Abhishek significance.
+- Belpatra significance.
+- Flower offerings.
+- Traditional stories of Mahadev.
+- Daily spiritual reflections.
+
+Use checked public-domain or authorized texts.
+Verify Sanskrit and Hindi spellings.
+
+Present spiritual benefits as traditional beliefs
+and devotional teachings, not medical guarantees.
+
+Include:
+
+- Large text reading mode.
+- Adjustable font size.
+- Bookmarking.
+- Optional audio from authorized sources.
+- Simple search.
+- Lightweight offline reading.
+
+==================================================
+23. PREMIUM MOTION DESIGN
+==================================================
+
+Implement restrained cinematic motion:
+
+- Temple diya flame movement.
+- Subtle incense smoke.
+- Soft environmental lighting changes.
+- Floating dust motes in sunlight.
+- Water reflections.
+- Natural flower motion.
+- Belpatra movement.
+- Realistic mala movement.
+- Smooth article transitions.
+- Subtle hover interactions.
+- Gentle loading transitions.
+
+Avoid:
+
+- Excessive glow.
+- Constant bouncing.
+- Distracting particle explosions.
+- Casino-like rewards.
+- Unnecessarily long intro animations.
+- Heavy animations throughout the civic homepage.
+
+Do not sacrifice readability or touch responsiveness
+for visual effects.
+
+Respect prefers-reduced-motion.
+
+==================================================
+24. MOBILE PWA EXPERIENCE
+==================================================
+
+Develop a proper installable Progressive Web App.
+
+Configure:
+
+- Valid manifest.json or webmanifest.
+- App name and short name.
+- 192px icon.
+- 512px icon.
+- Maskable icon.
+- Apple touch icon.
+- Original Dimple Singh photograph for the personal
+  website's authorized PWA app icon.
+- Standalone display mode.
+- Theme and background colors.
+- Service worker.
+- Offline app shell.
+- Asset caching.
+- Update management.
+- Home-screen installation instructions.
+
+Preserve the mobile layout without browser-like
+navigation inside standalone mode.
+
+Add quick-access shortcuts:
+
+- जनसंवाद
+- शिव चर्चा
+- नाम जप
+- मेरा जप
+
+Use mobile safe-area padding and responsive sizing.
+
+Do not automatically prompt repeatedly for installation.
+
+==================================================
+25. ACCESSIBILITY AND ELDERLY-FRIENDLY DESIGN
+==================================================
+
+Prioritize usability for people with limited technology
+experience, regardless of age or background.
+
+Requirements:
+
+- Large Hindi text.
+- Optional Marathi and English.
+- Touch targets of approximately 48px or larger.
+- High contrast.
+- No unnecessarily complex gestures.
+- Simple login.
+- Clear back navigation.
+- Tap-to-offer alternatives.
+- Screen reader labels.
+- Keyboard support.
+- Reduced motion support.
+- Clear offline message.
+- No complicated technical error messages.
+
+Ensure that the Naam Jap and puja screens remain
+fully usable without 3D rendering.
+
+==================================================
+26. PERFORMANCE ENGINEERING
+==================================================
+
+Create adaptive rendering for mobile devices.
+
+HIGH QUALITY:
+High-resolution textures, enhanced lighting, optimized
+reflections and additional visual detail.
+
+STANDARD:
+Balanced lighting, moderate textures, reduced particles.
+
+LOW QUALITY:
+Simplified geometry, baked lighting, minimal particles.
+
+FALLBACK:
+Beautiful 2D environment with all counting functionality,
+offering actions, account features and data storage.
+
+Use:
+
+- Lazy loading.
+- Texture compression.
+- Geometry compression.
+- Adaptive device pixel ratio.
+- Instanced geometry.
+- Object pooling.
+- GPU resource disposal.
+- Efficient render loops.
+- Reduced draw calls.
+- Asset preloading only where necessary.
+
+Performance targets, to be measured:
+
+- Responsive counting even during animations.
+- 60 FPS on capable devices where achievable.
+- Stable 30 FPS or better on supported lower-end devices.
+- Fast initial interactive load.
+- No major layout shifts.
+- No memory leak after switching mantras repeatedly.
+
+Never allow the WebGL engine to prevent someone from
+accessing basic website functionality.
+
+==================================================
+27. SECURITY AND PRIVACY
+==================================================
+
+Implement:
+
+- Secure authentication.
+- Owner-only access to personal records.
+- Server-side authorization.
+- Strict Firestore rules.
+- Input validation.
+- Rate limiting.
+- Idempotent writes.
+- Redaction of personal information in logs.
+- No private keys in frontend code.
+- Separate civic and devotional records.
+- User consent controls.
+- Data deletion and export.
+- Backup and recovery documentation.
+
+Do not hardcode working admin passwords.
+
+Do not create mock OTP login in production.
+
+Do not expose one individual's religious activity
+to another person without their explicit choice.
+
+==================================================
+28. COMPLETE QA AND VISUAL TESTING
+==================================================
+
+Before calling this upgrade complete, test:
+
+1. Desktop at 1920px, 1440px and 1280px.
+2. Mobile at 320px, 360px, 390px and 430px.
+3. Android Chrome.
+4. iPhone Safari.
+5. Installed standalone PWA.
+6. Low-end device fallback.
+7. Copper lota dragging and pouring.
+8. Belpatra dragging and offering.
+9. Flower dragging and offering.
+10. All tap-to-offer alternatives.
+11. Exactly 108 individual taps.
+12. Exactly 216 individual taps.
+13. Undo at a mala completion boundary.
+14. Mantra switching without lost progress.
+15. Refresh during an incomplete mala.
+16. App closure and relaunch.
+17. Offline Jap and later synchronization.
+18. Duplicate event submission.
+19. Multiple-device synchronization.
+20. Midnight date transition.
+21. Manual mala entry.
+22. OTP verification and resend.
+23. Persistent login.
+24. Account separation.
+25. Unauthorized record access.
+26. Public leaderboard opt-in and removal.
+27. Reduced-motion mode.
+28. Website transitions without empty flashes.
+29. Missing asset handling.
+30. Actual production build without console errors.
+
+Use automated unit and integration tests where possible.
+
+Do not falsely mark physical vibration or device
+performance as tested without physical device testing.
+
+==================================================
+29. FINAL DELIVERABLE
+==================================================
+
+Implement all applicable changes directly in the current
+Google AI Studio project.
+
+Return:
+
+1. Updated working frontend.
+2. Working interactive 3D puja components.
+3. Responsive full-screen Naam Jap.
+4. Multiple mantra environments.
+5. Verified counting logic.
+6. Persistent authentication integration.
+7. Firestore data model.
+8. Firestore security rules.
+9. Backend functions for reliable synchronization.
+10. Offline queue.
+11. PWA manifest and service worker.
+12. Updated administrator dashboard.
+13. Asset inventory.
+14. Setup and deployment documentation.
+15. Actual test results.
+16. List of remaining external configuration requirements.
+
+If Firebase credentials, deployment permissions or 3D
+asset files are unavailable, clearly document the
+missing dependency and implement a safe functional
+fallback.
+
+Never pretend a missing backend or asset has been
+configured.
+
+START BY AUDITING THE EXISTING PROJECT SOURCE.
+THEN EXECUTE THE UPGRADE IN PLACE.
+DO NOT JUST DESCRIBE THE CHANGES.

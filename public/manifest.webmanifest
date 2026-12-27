@@ -1,0 +1,59 @@
+{
+  "id": "/",
+  "name": "Dimple Singh – Ward 10",
+  "short_name": "Dimple Singh",
+  "description": "जनसंवाद नागरिक सेवा, शिव चर्चा, 3D पूजा एवं नाम जप — डिंपल सिंह, वार्ड 10 · भाजपा",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "lang": "hi",
+  "dir": "ltr",
+  "theme_color": "#780A1B",
+  "background_color": "#FFF7E6",
+  "categories": ["government", "lifestyle", "utilities"],
+  "icons": [
+    { "src": "/icons/icon-72.png", "sizes": "72x72", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-96.png", "sizes": "96x96", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-128.png", "sizes": "128x128", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-144.png", "sizes": "144x144", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-152.png", "sizes": "152x152", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-384.png", "sizes": "384x384", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "जनसंवाद",
+      "short_name": "जनसंवाद",
+      "description": "नागरिक सहायता और अपॉइंटमेंट",
+      "url": "/jan-samvad?source=pwa-shortcut",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "नाम जप",
+      "short_name": "नाम जप",
+      "description": "108 मनका रुद्राक्ष नाम जप शुरू करें",
+      "url": "/shiv-charcha/jap?source=pwa-shortcut",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "मेरा जप",
+      "short_name": "मेरा जप",
+      "description": "व्यक्तिगत जप प्रगति एवं मैनुअल प्रविष्टि",
+      "url": "/shiv-charcha/my-jap?source=pwa-shortcut",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "शिव चर्चा",
+      "short_name": "शिव चर्चा",
+      "description": "3D पूजा, शिव ज्ञान एवं चालीसा पाठ",
+      "url": "/shiv-charcha?source=pwa-shortcut",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

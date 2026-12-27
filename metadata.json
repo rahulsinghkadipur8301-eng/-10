@@ -1,0 +1,6 @@
+{
+  "name": "Dimple Singh – Ward 10",
+  "description": "Official personal website and installable PWA for Dimple Singh, BJP Nagarsevika, Ward 10, featuring Jan Samvad citizen services, Shiv Charcha devotional portal, multi-mantra 108-bead Naam Jap, gallery, and separated administration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
