@@ -73,7 +73,7 @@ export const AdminPage: React.FC = () => {
         <div className="flex items-start gap-3 rounded-xl border border-[#780A1B]/25 bg-[#FFFDF8] p-4 text-xs text-[#4B352A] sm:text-sm">
           <Lock className="mt-0.5 h-5 w-5 shrink-0 text-[#780A1B]" />
           <p>
-            <strong>सुरक्षा एवं पृथक्करण सूचना:</strong> यह प्रशासन दृश्य केवल विकास/परीक्षण पूर्वावलोकन है और सेवा कार्यकर्ता द्वारा ऑफ़लाइन कैश नहीं किया जाता। उत्पादन में यह स्वतः लॉक रहता है जब तक भूमिका-आधारित Firebase Auth + MFA कॉन्फ़िगर न हो। जनसंवाद नागरिक खाते और शिव चर्चा साधना रिकॉर्ड पूर्णतः अलग रखे जाते हैं।
+            <strong>सुरक्षा एवं पृथक्करण सूचना:</strong> यह प्रशासन दृश्य केवल विकास/परीक्षण पूर्वावलोकन है और सेवा कार्यकर्ता द्वारा ऑफ़लाइन कैश नहीं किया जाता। उत्पादन में यह स्वतः लॉक रहता है जब तक भूमिका-आधारित Firebase Auth + MFA कॉन्फ़िगर न हो। जनसंवाद नागरिक खाते और शिव जप साधना रिकॉर्ड पूर्णतः अलग रखे जाते हैं।
           </p>
         </div>
 
@@ -94,7 +94,7 @@ export const AdminPage: React.FC = () => {
               domain === 'devotional' ? 'bg-[#2D2118] text-[#F4D898]' : 'text-[#590C16] hover:bg-[#F9ECD5]'
             }`}
           >
-            <Flame className="h-4 w-4" /> शिव चर्चा प्रशासन
+            <Flame className="h-4 w-4" /> शिव जप प्रशासन
           </button>
         </div>
 
@@ -235,7 +235,7 @@ export const AdminPage: React.FC = () => {
             </div>
 
             <section className="space-y-4 rounded-2xl border border-[#780A1B]/15 bg-white p-5">
-              <h2 className="text-base font-bold text-[#2D2118]">शिव चर्चा कार्यक्रम अनुसूची (CMS)</h2>
+              <h2 className="text-base font-bold text-[#2D2118]">शिव जप कार्यक्रम अनुसूची (CMS)</h2>
               <form
                 onSubmit={(e) => {
                   e.preventDefault();

@@ -1,4 +1,5 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 
 interface NativeBottomSheetProps {
@@ -18,9 +19,9 @@ export const NativeBottomSheet: React.FC<NativeBottomSheetProps> = ({
 }) => {
   if (!open) return null;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-[2px]"
+      className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-[2px]"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -65,6 +66,7 @@ export const NativeBottomSheet: React.FC<NativeBottomSheetProps> = ({
 
         <div className="p-5 overflow-y-auto pb-safe">{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

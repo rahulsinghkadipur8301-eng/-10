@@ -1,16 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import {
-  Home,
-  Users,
-  Flame,
-  Image as ImageIcon,
-  Flower2,
-  Droplets,
-  BarChart3,
-  Trophy,
-  BookOpen,
-} from 'lucide-react';
+import { Home, Users, Flame, Image as ImageIcon, Flower2, BarChart3, BookOpen } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { UI_COPY } from '../data/translations';
 
@@ -28,10 +18,10 @@ export const CivicBottomNav: React.FC = () => {
       match: (p: string) => p.startsWith('/jan-samvad'),
     },
     {
-      to: '/shiv-charcha',
-      label: copy.navShivCharcha,
+      to: '/shiv-jap',
+      label: copy.navShivJap,
       icon: Flame,
-      match: (p: string) => p.startsWith('/shiv-charcha'),
+      match: (p: string) => p.startsWith('/shiv-jap'),
     },
     {
       to: '/gallery',
@@ -44,7 +34,7 @@ export const CivicBottomNav: React.FC = () => {
   return (
     <nav
       aria-label="मोबाइल नेविगेशन"
-      className="pb-safe fixed right-0 bottom-0 left-0 z-40 border-t border-[#780A1B]/15 bg-[#FFFDF8] shadow-[0_-4px_20px_rgba(89,12,22,0.08)] md:hidden"
+      className="pb-safe fixed right-0 bottom-0 left-0 z-40 border-t border-[#071E35]/15 bg-[#FBF8F0] shadow-[0_-4px_20px_rgba(7,30,53,0.14)] md:hidden"
     >
       <div className="mx-auto grid h-16 max-w-lg grid-cols-4">
         {items.map((item) => {
@@ -54,14 +44,15 @@ export const CivicBottomNav: React.FC = () => {
             <Link
               key={item.to}
               to={item.to}
+              aria-current={active ? 'page' : undefined}
               className={`relative flex min-h-[48px] flex-col items-center justify-center gap-0.5 transition ${
-                active ? 'font-bold text-[#780A1B]' : 'font-medium text-[#5B3E31]'
+                active ? 'font-bold text-[#751D2E]' : 'font-medium text-[#4B433C]'
               }`}
             >
               {active && (
-                <span className="absolute top-0 left-1/2 h-[3px] w-10 -translate-x-1/2 rounded-b-full bg-[#780A1B]" />
+                <span className="absolute top-0 left-1/2 h-[3px] w-10 -translate-x-1/2 rounded-b-full bg-[#EFA04A]" />
               )}
-              <Icon className={`h-5 w-5 ${active ? 'stroke-[2.4]' : 'stroke-[1.9]'}`} />
+              <Icon className={`h-5 w-5 ${active ? 'stroke-[2.4]' : 'stroke-[1.85]'}`} />
               <span className="text-[11px] leading-none whitespace-nowrap">{item.label}</span>
             </Link>
           );
@@ -78,44 +69,37 @@ export const DevotionalBottomNav: React.FC = () => {
 
   const items = [
     {
-      to: '/shiv-charcha/jap',
+      to: '/shiv-jap',
+      label: copy.japNavHome,
+      icon: Flame,
+      match: (p: string) => p === '/shiv-jap',
+    },
+    {
+      to: '/shiv-jap/jap',
       label: copy.japNavJap,
       icon: Flower2,
-      match: (p: string) => p === '/shiv-charcha/jap',
+      match: (p: string) => p === '/shiv-jap/jap',
     },
     {
-      to: '/shiv-charcha/puja',
-      label: copy.japNavPuja,
-      icon: Droplets,
-      match: (p: string) => p === '/shiv-charcha/puja',
-    },
-    {
-      to: '/shiv-charcha/my-jap',
+      to: '/shiv-jap/my-jap',
       label: copy.japNavMy,
       icon: BarChart3,
-      match: (p: string) => p === '/shiv-charcha/my-jap',
+      match: (p: string) => p === '/shiv-jap/my-jap' || p === '/shiv-jap/top-10',
     },
     {
-      to: '/shiv-charcha/top-10',
-      label: copy.japNavTop10,
-      icon: Trophy,
-      match: (p: string) => p === '/shiv-charcha/top-10',
-    },
-    {
-      to: '/shiv-charcha/knowledge',
+      to: '/shiv-jap/knowledge',
       label: copy.japNavKnowledge,
       icon: BookOpen,
-      match: (p: string) => p.startsWith('/shiv-charcha/knowledge'),
+      match: (p: string) => p.startsWith('/shiv-jap/knowledge'),
     },
   ];
 
   return (
     <nav
-      aria-label="शिव चर्चा नेविगेशन"
-      // Opaque dark bar (no backdrop-blur over WebGL <canvas>)
-      className="pb-safe fixed right-0 bottom-0 left-0 z-40 border-t border-[#DAB775]/35 bg-[#17120F] shadow-[0_-4px_24px_rgba(0,0,0,0.45)]"
+      aria-label="शिव जप नेविगेशन"
+      className="pb-safe fixed right-0 bottom-0 left-0 z-40 border-t border-[#E3BC72]/30 bg-[#14100C] shadow-[0_-4px_24px_rgba(0,0,0,0.5)]"
     >
-      <div className="mx-auto grid h-16 max-w-3xl grid-cols-5">
+      <div className="mx-auto grid h-16 max-w-2xl grid-cols-4">
         {items.map((item) => {
           const active = item.match(location.pathname);
           const Icon = item.icon;
@@ -123,17 +107,16 @@ export const DevotionalBottomNav: React.FC = () => {
             <Link
               key={item.to}
               to={item.to}
+              aria-current={active ? 'page' : undefined}
               className={`relative flex min-h-[48px] flex-col items-center justify-center gap-0.5 transition ${
-                active ? 'font-bold text-[#F4D898]' : 'text-[#C8B296] hover:text-[#FFF2DC]'
+                active ? 'font-bold text-[#F8E2B1]' : 'text-[#C8B296] hover:text-[#FFF7DD]'
               }`}
             >
               {active && (
-                <span className="absolute top-0 left-1/2 h-[3px] w-10 -translate-x-1/2 rounded-b-full bg-gradient-to-r from-[#B87943] via-[#F4D898] to-[#B87943]" />
+                <span className="absolute top-0 left-1/2 h-[3px] w-10 -translate-x-1/2 rounded-b-full bg-gradient-to-r from-[#BFA16C] via-[#F8E2B1] to-[#BFA16C]" />
               )}
               <Icon className={`h-5 w-5 ${active ? 'stroke-[2.3]' : 'stroke-[1.8]'}`} />
-              <span className="text-[10px] leading-none whitespace-nowrap sm:text-[11px]">
-                {item.label}
-              </span>
+              <span className="text-[11px] leading-none whitespace-nowrap">{item.label}</span>
             </Link>
           );
         })}

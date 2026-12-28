@@ -40,26 +40,30 @@ describe('Exact Jap Counting Engine (v2)', () => {
     state = tap108.nextState;
     assert.equal(tap108.completedMala, true);
     assert.equal(tap108.remainingJap, 0);
+    assert.equal(tap108.displayBead, 108);
     assert.equal(tap108.completedMalasForMantra, 1);
 
     stats = computeOverallJapStats(state, { now });
     shiva = getMantraBreakdown(stats, 'om-namah-shivaya');
     assert.equal(shiva.totalJap, 108);
     assert.equal(shiva.remainingJap, 0);
+    assert.equal(shiva.displayBead, 108);
     assert.equal(shiva.completedMalas, 1);
     assert.equal(stats.completedMalas, 1);
 
-    // 109th tap -> 1 completed + 1 remaining
+    // 109th tap -> 1 completed + bead 1/108
     const tap109 = recordSingleTap(state, 'om-namah-shivaya', now);
     state = tap109.nextState;
     assert.equal(tap109.completedMala, false);
+    assert.equal(tap109.displayBead, 1);
     stats = computeOverallJapStats(state, { now });
     shiva = getMantraBreakdown(stats, 'om-namah-shivaya');
     assert.equal(shiva.totalJap, 109);
     assert.equal(shiva.remainingJap, 1);
+    assert.equal(shiva.displayBead, 1);
     assert.equal(shiva.completedMalas, 1);
 
-    // Reach 216 -> 2 completed + 0 remaining
+    // Reach 216 -> 2 completed + bead 108/108
     for (let i = 110; i <= 216; i++) {
       state = recordSingleTap(state, 'om-namah-shivaya', now).nextState;
     }
@@ -67,6 +71,7 @@ describe('Exact Jap Counting Engine (v2)', () => {
     shiva = getMantraBreakdown(stats, 'om-namah-shivaya');
     assert.equal(shiva.totalJap, 216);
     assert.equal(shiva.remainingJap, 0);
+    assert.equal(shiva.displayBead, 108);
     assert.equal(shiva.completedMalas, 2);
     assert.equal(stats.completedMalas, 2);
   });

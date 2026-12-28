@@ -1,23 +1,52 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Eczar";
+  src: url("/fonts/Eczar-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans Devanagari";
+  src: url("/fonts/NotoSansDevanagari-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans Devanagari";
+  src: url("/fonts/NotoSansDevanagari-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   --font-sans: "Noto Sans Devanagari", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-devotional: "Tiro Devanagari Hindi", "Noto Sans Devanagari", Georgia, serif;
-  --font-display-en: "Cinzel", Georgia, serif;
+  --font-display: "Eczar", "Noto Sans Devanagari", Georgia, serif;
+  --font-devotional: "Eczar", "Noto Sans Devanagari", Georgia, serif;
 
-  --color-ivory: #FFF7E6;
-  --color-cream: #F9ECD5;
-  --color-maroon: #780A1B;
-  --color-burgundy: #590C16;
-  --color-saffron: #F28C18;
-  --color-ink: #30221E;
+  --color-ivory: #FBF8F0;
+  --color-ivory-warm: #FFF7DD;
+  --color-navy: #071E35;
+  --color-saffron: #EFA04A;
+  --color-burgundy: #751D2E;
+  --color-gold-muted: #BFA16C;
+  --color-charcoal: #282522;
+  --color-espresso: #14100C;
+  --color-temple: #241A12;
+  --color-gold: #E3BC72;
+  --color-gold-bright: #F8E2B1;
+}
 
-  --color-espresso: #17120F;
-  --color-temple: #2D2118;
-  --color-gold: #DAB775;
-  --color-gold-bright: #F4D898;
-  --color-devotional-ivory: #FFF2DC;
-  --color-copper: #B87943;
+:root {
+  --wall-top: calc(72px + env(safe-area-inset-top, 0px));
+  --wall-veil-opacity: 0.83;
+  --wall-track-opacity: 0.94;
+  --ds-nav-h: 68px;
 }
 
 @layer base {
@@ -32,8 +61,8 @@
     overflow-x: hidden;
     overscroll-behavior-y: contain;
     min-height: 100dvh;
-    background-color: #FFF7E6;
-    color: #30221E;
+    background-color: #071E35;
+    color: #282522;
   }
 
   button,
@@ -43,17 +72,28 @@
   textarea {
     touch-action: manipulation;
   }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2.5px solid #EFA04A;
+    outline-offset: 2px;
+  }
 }
 
-/* Safe area helpers for iPhone notch / Dynamic Island & Android gesture bars */
-.pt-safe {
-  padding-top: env(safe-area-inset-top, 0px);
-}
-.pb-safe {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-.pb-safe-nav {
-  padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+/* Safe area helpers */
+@layer utilities {
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .pb-safe-nav {
+    padding-bottom: calc(4.6rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 .h-screen-dvh {
   height: 100dvh;
@@ -62,7 +102,7 @@
   min-height: 100dvh;
 }
 
-/* Hide scrollbars nicely for horizontal carousels on mobile */
+/* Hide scrollbars nicely */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -71,11 +111,191 @@
   scrollbar-width: none;
 }
 
-/* Refined animations (GPU compositor only: transform / opacity) */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Display heading typography (reference-matched dimensional ivory relief) */
+.font-display-eczar {
+  font-family: "Eczar", "Noto Sans Devanagari", Georgia, serif;
+}
+
+.ds-hero-shadow {
+  text-shadow:
+    0 0.018em 0 #b6b1a7,
+    0 0.035em 0 #827c75,
+    0 0.055em 0 #363735,
+    0 4px 18px rgba(7, 30, 53, 0.72);
+}
+
+/* Bottom-only garment fade so transparent portrait blends seamlessly without touching face, hair or hands */
+.portrait-bottom-blend {
+  mask-image: linear-gradient(to bottom, #000 0%, #000 84%, rgba(0, 0, 0, 0.45) 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, rgba(0, 0, 0, 0.45) 95%, transparent 100%);
+  filter: drop-shadow(0 18px 34px rgba(3, 12, 24, 0.58));
+}
+
+/* Global 4-row alternating edge-to-edge photo wall */
+.global-photo-wall {
+  position: fixed;
+  top: var(--wall-top);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background: #071E35;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.global-photo-wall[data-visible="true"] {
+  visibility: visible;
+  opacity: 1;
+}
+
+.wall-row {
+  position: relative;
+  height: 25%;
+  width: 100%;
+  overflow: hidden;
+}
+
+.wall-track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  transform: translate3d(0, 0, 0);
+  opacity: var(--wall-track-opacity);
+  will-change: transform;
+}
+
+.wall-sequence {
+  display: flex;
+  flex: 0 0 auto;
+  height: 100%;
+  width: max-content;
+  gap: 0;
+}
+
+.wall-tile {
+  display: block;
+  flex: 0 0 auto;
+  object-fit: cover;
+  object-position: 50% 43%;
+  height: 100%;
+  max-width: none;
+  min-width: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.wall-tile.wide {
+  width: 23vw;
+}
+.wall-tile.medium {
+  width: 20.2vw;
+}
+.wall-tile.standard {
+  width: 16vw;
+}
+
+.wall-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(7, 30, 53, 0.733) 0%,
+    rgba(7, 30, 53, 0.667) 26%,
+    rgba(7, 30, 53, 0.314) 49%,
+    rgba(7, 30, 53, 0.667) 74%,
+    rgba(7, 30, 53, 0.733) 100%
+  );
+  opacity: var(--wall-veil-opacity);
+  pointer-events: none;
+}
+
+.wall-scroll-dim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 30, 53, 0.22) 0%,
+    rgba(7, 30, 53, 0.5) 55%,
+    rgba(7, 30, 53, 0.78) 100%
+  );
+  pointer-events: none;
+}
+
+@keyframes photoWallSlide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.global-photo-wall[data-ready="true"] .wall-row-1 .wall-track {
+  animation: photoWallSlide 55s linear infinite;
+}
+.global-photo-wall[data-ready="true"] .wall-row-2 .wall-track {
+  animation: photoWallSlide 62s linear infinite reverse;
+}
+.global-photo-wall[data-ready="true"] .wall-row-3 .wall-track {
+  animation: photoWallSlide 53s linear infinite;
+}
+.global-photo-wall[data-ready="true"] .wall-row-4 .wall-track {
+  animation: photoWallSlide 60s linear infinite reverse;
+}
+
+.global-photo-wall[data-paused="true"] .wall-track {
+  animation-play-state: paused !important;
+  will-change: auto;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --wall-top: calc(64px + env(safe-area-inset-top, 0px));
+    --wall-veil-opacity: 0.80;
+  }
+  .wall-tile.wide {
+    width: 57vw;
+  }
+  .wall-tile.medium {
+    width: 50vw;
+  }
+  .wall-tile.standard {
+    width: 42vw;
+  }
+}
+
+/* 108-bead photographic Rudraksha mala */
+.photo-mala-bead {
+  background-image: url("/assets/bead.webp");
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.72));
+  transition: filter 0.16s ease, transform 0.16s ease;
+}
+
+.photo-mala-bead-done {
+  filter: drop-shadow(0 0 5px rgba(245, 181, 75, 0.85)) brightness(1.5) saturate(1.18);
+}
+
+.photo-mala-bead-current {
+  transform: translate(-50%, -50%) scale(1.22);
+  filter: drop-shadow(0 0 10px rgba(255, 224, 130, 0.95)) brightness(1.65) saturate(1.25);
+}
+
 @keyframes ds-fade-in {
   from {
-    opacity: 1;
-    transform: translateY(4px);
+    opacity: 0;
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -101,83 +321,40 @@
   }
   100% {
     opacity: 0;
-    transform: scale(1.025);
+    transform: scale(1.02);
   }
 }
 
-@keyframes ds-aura-pulse {
-  0% {
-    opacity: 0.2;
-    transform: scale(0.95);
-  }
-  50% {
-    opacity: 0.72;
-    transform: scale(1.05);
-  }
-  100% {
-    opacity: 0.2;
-    transform: scale(0.95);
-  }
-}
-
-@keyframes ds-bead-pop {
-  0% {
+@keyframes ds-temple-breathe {
+  from {
     transform: scale(1);
   }
-  40% {
-    transform: scale(1.22);
-  }
-  100% {
-    transform: scale(1);
+  to {
+    transform: scale(1.045);
   }
 }
 
-@keyframes ds-water-drop {
+@keyframes ds-complete-glow {
   0% {
-    opacity: 0;
-    transform: translateY(-24px) scaleY(0.7);
-  }
-  25% {
-    opacity: 0.9;
-  }
-  85% {
-    opacity: 0.75;
+    box-shadow: 0 0 0 0 rgba(255, 214, 135, 0.65);
   }
   100% {
-    opacity: 0;
-    transform: translateY(110px) scaleY(1.25);
+    box-shadow: 0 0 0 28px rgba(255, 214, 135, 0);
   }
 }
 
-@keyframes ds-flame-flicker {
-  0%, 100% {
-    transform: scale(1, 1) rotate(-1deg);
-    opacity: 0.94;
+@keyframes ds-service-words {
+  0%, 4% {
+    opacity: 0;
+    transform: translateY(5px);
   }
-  33% {
-    transform: scale(0.95, 1.08) rotate(1.5deg);
+  10%, 44% {
     opacity: 1;
+    transform: translateY(0);
   }
-  66% {
-    transform: scale(1.04, 0.96) rotate(-0.5deg);
-    opacity: 0.9;
-  }
-}
-
-@keyframes ds-petal-fall {
-  0% {
+  50%, 100% {
     opacity: 0;
-    transform: translate3d(0, -10%, 0) rotate(0deg);
-  }
-  15% {
-    opacity: 0.85;
-  }
-  85% {
-    opacity: 0.75;
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(28px, 110vh, 0) rotate(220deg);
+    transform: translateY(-5px);
   }
 }
 
@@ -193,83 +370,59 @@
 .animate-ds-fade {
   animation: ds-fade-in 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-
 .animate-ds-sheet {
   animation: ds-sheet-up 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-
 .animate-ds-splash-exit {
   animation: ds-splash-out 0.42s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
-
-.animate-ds-aura {
-  animation: ds-aura-pulse 2.2s ease-in-out infinite;
+.animate-ds-temple-breathe {
+  animation: ds-temple-breathe 18s ease-in-out infinite alternate;
 }
-
-.animate-ds-bead-pop {
-  animation: ds-bead-pop 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+.animate-ds-complete-glow {
+  animation: ds-complete-glow 1.1s ease-out;
 }
-
-.animate-ds-water {
-  animation: ds-water-drop 1.4s ease-in infinite;
+.ds-rotator-item {
+  animation: ds-service-words 10s infinite;
 }
-
-.animate-ds-flame {
-  transform-origin: bottom center;
-  animation: ds-flame-flicker 1.9s ease-in-out infinite;
-}
-
-.animate-ds-petal {
-  animation: ds-petal-fall linear infinite;
+.ds-rotator-item-delay {
+  animation: ds-service-words 10s infinite 5s;
 }
 
 .skeleton-shimmer {
-  background: linear-gradient(90deg, #f5e6cc 25%, #fff3dd 50%, #f5e6cc 75%);
+  background: linear-gradient(90deg, #efe6d6 25%, #fbf8f0 50%, #efe6d6 75%);
   background-size: 200% 100%;
   animation: ds-shimmer 1.4s ease-in-out infinite;
 }
-
 .skeleton-shimmer-dark {
-  background: linear-gradient(90deg, #251a13 25%, #37281e 50%, #251a13 75%);
+  background: linear-gradient(90deg, #211811 25%, #34261a 50%, #211811 75%);
   background-size: 200% 100%;
   animation: ds-shimmer 1.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .global-photo-wall .wall-track {
+    animation-play-state: paused !important;
+    will-change: auto;
+  }
   .animate-ds-fade,
   .animate-ds-sheet,
-  .animate-ds-aura,
-  .animate-ds-bead-pop,
-  .animate-ds-water,
-  .animate-ds-flame,
-  .animate-ds-petal,
+  .animate-ds-temple-breathe,
+  .animate-ds-complete-glow,
+  .ds-rotator-item,
+  .ds-rotator-item-delay,
   .skeleton-shimmer,
   .skeleton-shimmer-dark {
     animation: none !important;
   }
+  .ds-rotator-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .ds-rotator-item-delay {
+    display: none !important;
+  }
   html {
     scroll-behavior: auto;
   }
-}
-
-/* Tactile Rudraksha 3D-like shading */
-.rudraksha-bead {
-  background: radial-gradient(circle at 35% 30%, #8d5832 0%, #5e351c 58%, #341b0c 100%);
-  box-shadow: inset -1px -2px 3px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.65);
-}
-.rudraksha-bead-lit {
-  background: radial-gradient(circle at 35% 30%, #fff4cf 0%, #f6bc49 42%, #d17c1a 82%, #7d3e08 100%);
-  box-shadow: 0 0 10px rgba(246, 188, 73, 0.85), inset 0 1px 2px rgba(255, 255, 255, 0.8);
-}
-.rudraksha-bead-rose {
-  background: radial-gradient(circle at 35% 30%, #ffe6ef 0%, #f28cb1 42%, #bf4e79 84%, #6a1f3d 100%);
-  box-shadow: 0 0 10px rgba(242, 140, 177, 0.85), inset 0 1px 2px rgba(255, 255, 255, 0.8);
-}
-.rudraksha-bead-amber {
-  background: radial-gradient(circle at 35% 30%, #fff2cc 0%, #f5b041 42%, #c96a16 84%, #6e2d04 100%);
-  box-shadow: 0 0 10px rgba(245, 176, 65, 0.88), inset 0 1px 2px rgba(255, 255, 255, 0.8);
-}
-
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
 }

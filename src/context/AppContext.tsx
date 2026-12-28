@@ -25,6 +25,15 @@ import {
   enqueuePendingEvents,
 } from '../utils/indexedDbQueue';
 import {
+  type LocalJapProfile,
+  loadActiveProfileContext,
+  createLocalJapProfile,
+  setActiveProfileId,
+  atomicRecordProfileEvent,
+  syncProfileEvents,
+  updateLocalProfileMeta,
+} from '../utils/japProfileStore';
+import {
   type HapticPreferences,
   DEFAULT_HAPTIC_PREFS,
 } from '../utils/haptics';
@@ -123,6 +132,24 @@ export interface AppContextValue {
   deleteProgramme: (id: string) => void;
   cloudConnected: boolean;
 
+  // Private multi-profile local Jap store (offline-first, strictly isolated from civic)
+  activeJapProfile: LocalJapProfile | null;
+  japProfiles: LocalJapProfile[];
+  needsFirstTimeSheet: boolean;
+  createOrUpdateJapProfile: (params: {
+    displayName?: string;
+    backupPhoneHint?: string;
+    isGuest: boolean;
+  }) => Promise<void>;
+  switchJapProfile: (profileId: string) => Promise<void>;
+
+  // 10-second top-right portrait session state on Shiv Jap entry
+  devotionalPortraitActive: boolean;
+  devotionalPortraitExpiresAt: number | null;
+  enterDevotionalVisit: () => void;
+  finishDevotionalPortrait: () => void;
+  leaveDevotionalVisit: () => void;
+
   // Civic Jan Samvad domain (strictly separated; fails closed when unconfigured in prod)
   citizenAccounts: CitizenAccount[];
   activeCitizen: CitizenAccount | null;
@@ -200,6 +227,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [lastSyncNotice, setLastSyncNotice] = useState<string | null>(null);
   const [isSyncing] = useState(false);
 
+  // Private devotional profile state
+  const [activeJapProfile, setActiveJapProfile] = useState<LocalJapProfile | null>(null);
+  const [japProfiles, setJapProfiles] = useState<LocalJapProfile[]>([]);
+  const [needsFirstTimeSheet, setNeedsFirstTimeSheet] = useState<boolean>(false);
+  const activeProfileIdRef = useRef<string | null>(null);
+  activeProfileIdRef.current = activeJapProfile?.id ?? null;
+
+  // 10-second devotional portrait visit tracking (monotonic; never resets on chant/subpage/rerender)
+  const devotionalVisitShownRef = useRef<boolean>(false);
+  const [devotionalPortraitActive, setDevotionalPortraitActive] = useState<boolean>(false);
+  const [devotionalPortraitExpiresAt, setDevotionalPortraitExpiresAt] = useState<number | null>(null);
+
   const [language, setLanguageState] = useState<Language>(() => {
     try {
       const saved = localStorage.getItem(LANG_KEY);
@@ -276,22 +315,48 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     safeReadJson<PublicNotice[]>(CIVIC_NOTICES_KEY, DEFAULT_NOTICES)
   );
 
-  // Reconcile IndexedDB durable ledger once on mount (if IDB has extra unsynced events, merge idempotently)
+  // Reconcile IndexedDB durable ledger & private multi-profile store once on mount
   useEffect(() => {
     let active = true;
-    loadLedgerFromStorage().then((idbState) => {
-      if (!active || idbState.events.length === 0) return;
-      setJapLedger((curr) => {
-        const seen = new Set(curr.events.map((e) => e.eventId));
-        const missing = idbState.events.filter((e) => !seen.has(e.eventId));
-        if (missing.length === 0) return curr;
-        return {
-          ...curr,
-          events: [...curr.events, ...missing],
-          migratedIds: Array.from(new Set([...curr.migratedIds, ...idbState.migratedIds])),
-        };
-      });
-    });
+    Promise.all([loadActiveProfileContext(), loadLedgerFromStorage()]).then(
+      ([profileCtx, idbState]) => {
+        if (!active) return;
+
+        if (profileCtx) {
+          setJapProfiles(profileCtx.allProfiles);
+          if (profileCtx.profile) {
+            setActiveJapProfile(profileCtx.profile);
+            setNeedsFirstTimeSheet(false);
+            if (profileCtx.events.length > 0) {
+              setJapLedger({
+                schemaVersion: 2,
+                events: profileCtx.events,
+                lastTapMantraId: profileCtx.profile.lastMantraId,
+                migratedIds: ['profile-v3'],
+              });
+            }
+            return;
+          }
+          // No active profile yet -> show compact optional sheet on first Jap entry
+          setNeedsFirstTimeSheet(!profileCtx.setupDismissed);
+        } else {
+          setNeedsFirstTimeSheet(true);
+        }
+
+        if (idbState.events.length > 0) {
+          setJapLedger((curr) => {
+            const seen = new Set(curr.events.map((e) => e.eventId));
+            const missing = idbState.events.filter((e) => !seen.has(e.eventId));
+            if (missing.length === 0) return curr;
+            return {
+              ...curr,
+              events: [...curr.events, ...missing],
+              migratedIds: Array.from(new Set([...curr.migratedIds, ...idbState.migratedIds])),
+            };
+          });
+        }
+      }
+    );
     return () => {
       active = false;
     };
@@ -389,11 +454,82 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   );
 
   // Devotional actions
+  const enterDevotionalVisit = useCallback(() => {
+    if (devotionalVisitShownRef.current) return;
+    devotionalVisitShownRef.current = true;
+    const expires = Date.now() + 10000;
+    setDevotionalPortraitExpiresAt(expires);
+    setDevotionalPortraitActive(true);
+  }, []);
+
+  const finishDevotionalPortrait = useCallback(() => {
+    setDevotionalPortraitActive(false);
+  }, []);
+
+  const leaveDevotionalVisit = useCallback(() => {
+    devotionalVisitShownRef.current = false;
+    setDevotionalPortraitActive(false);
+    setDevotionalPortraitExpiresAt(null);
+  }, []);
+
+  const createOrUpdateJapProfile = useCallback(
+    async (params: { displayName?: string; backupPhoneHint?: string; isGuest: boolean }) => {
+      const current = activeProfileIdRef.current;
+      if (current) {
+        const updated = await updateLocalProfileMeta(current, {
+          displayName: params.displayName?.trim() || 'अनाम साधक',
+          backupPhoneHint: params.backupPhoneHint || undefined,
+        });
+        if (updated) {
+          setActiveJapProfile(updated);
+          setJapProfiles((prev) => prev.map((p) => (p.id === updated.id ? updated : p)));
+        }
+        setNeedsFirstTimeSheet(false);
+        return;
+      }
+
+      const created = await createLocalJapProfile({
+        displayName: params.displayName,
+        backupPhoneHint: params.backupPhoneHint,
+        isGuest: params.isGuest,
+        lastMantraId: selectedMantraId,
+        seedEvents: japLedgerRef.current.events,
+      });
+      if (created) {
+        setActiveJapProfile(created);
+        setJapProfiles((prev) => [created, ...prev]);
+        setDevotionalProfile((prev) => ({ ...prev, displayName: created.displayName }));
+      }
+      setNeedsFirstTimeSheet(false);
+    },
+    [selectedMantraId]
+  );
+
+  const switchJapProfile = useCallback(async (profileId: string) => {
+    const events = await setActiveProfileId(profileId);
+    const nextProf = japProfiles.find((p) => p.id === profileId) ?? null;
+    if (nextProf) {
+      setActiveJapProfile(nextProf);
+      setSelectedMantraIdState(nextProf.lastMantraId || 'om-namah-shivaya');
+      const nextLedger: JapLedgerState = {
+        schemaVersion: 2,
+        events,
+        lastTapMantraId: nextProf.lastMantraId,
+        migratedIds: ['profile-v3'],
+      };
+      japLedgerRef.current = nextLedger;
+      setJapLedger(nextLedger);
+    }
+  }, [japProfiles]);
+
   const tapJap = useCallback((mantraId: string) => {
     const res = recordSingleTap(japLedgerRef.current, mantraId, new Date(), false);
     japLedgerRef.current = res.nextState;
     setJapLedger(res.nextState);
     enqueuePendingEvents([res.newEvent]).catch(() => undefined);
+    if (activeProfileIdRef.current) {
+      atomicRecordProfileEvent(activeProfileIdRef.current, res.newEvent).catch(() => undefined);
+    }
     return {
       completedMala: res.completedMala,
       remainingJap: res.remainingJap,
@@ -409,6 +545,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (res.correctionEvent) {
       enqueuePendingEvents([res.correctionEvent]).catch(() => undefined);
     }
+    if (activeProfileIdRef.current) {
+      syncProfileEvents(activeProfileIdRef.current, res.nextState).catch(() => undefined);
+    }
     return true;
   }, []);
 
@@ -417,6 +556,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (res.removedJap === 0) return 0;
     japLedgerRef.current = res.nextState;
     setJapLedger(res.nextState);
+    if (activeProfileIdRef.current) {
+      syncProfileEvents(activeProfileIdRef.current, res.nextState).catch(() => undefined);
+    }
     return res.removedJap;
   }, []);
 
@@ -435,6 +577,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       japLedgerRef.current = res.nextState;
       setJapLedger(res.nextState);
       enqueuePendingEvents([res.event]).catch(() => undefined);
+      if (activeProfileIdRef.current) {
+        atomicRecordProfileEvent(activeProfileIdRef.current, res.event).catch(() => undefined);
+      }
       return {};
     },
     []
@@ -449,6 +594,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (res.error) return { error: res.error };
       japLedgerRef.current = res.nextState;
       setJapLedger(res.nextState);
+      if (activeProfileIdRef.current) {
+        syncProfileEvents(activeProfileIdRef.current, res.nextState).catch(() => undefined);
+      }
       return {};
     },
     []
@@ -459,6 +607,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     japLedgerRef.current = next;
     setJapLedger(next);
     setLastSyncNotice(null);
+    if (activeProfileIdRef.current) {
+      syncProfileEvents(activeProfileIdRef.current, next).catch(() => undefined);
+    }
   }, []);
 
   const addCustomMantra = useCallback(
@@ -703,6 +854,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         addProgramme,
         deleteProgramme,
         cloudConnected: syncAdapter.isCloudConnected,
+        activeJapProfile,
+        japProfiles,
+        needsFirstTimeSheet,
+        createOrUpdateJapProfile,
+        switchJapProfile,
+        devotionalPortraitActive,
+        devotionalPortraitExpiresAt,
+        enterDevotionalVisit,
+        finishDevotionalPortrait,
+        leaveDevotionalVisit,
         citizenAccounts,
         activeCitizen,
         registerDemoCitizen,

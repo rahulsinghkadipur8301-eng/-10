@@ -136,7 +136,7 @@ export const MyJapPage: React.FC = () => {
       <header className="pt-safe sticky top-0 z-30 border-b border-[#DAB775]/25 bg-[#17120F]">
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
           <Link
-            to="/shiv-charcha"
+            to="/shiv-jap"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#DAB775]"
           >
             <ArrowLeft className="h-4 w-4" />

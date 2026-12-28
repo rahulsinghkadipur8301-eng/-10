@@ -1,20 +1,39 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Globe, ShieldCheck } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { UI_COPY } from '../data/translations';
 import type { Language } from '../data/content';
 
-export const CivicHeader: React.FC = () => {
+interface CivicHeaderProps {
+  onHeightChange?: (h: number) => void;
+}
+
+export const CivicHeader: React.FC<CivicHeaderProps> = ({ onHeightChange }) => {
   const { language, setLanguage } = useApp();
   const copy = UI_COPY[language];
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el || !onHeightChange) return;
+    const measure = () => onHeightChange(el.getBoundingClientRect().height);
+    measure();
+    if (typeof ResizeObserver === 'function') {
+      const ro = new ResizeObserver(measure);
+      ro.observe(el);
+      return () => ro.disconnect();
+    }
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [onHeightChange]);
 
   const navItems = [
     { to: '/', label: copy.navHome },
     { to: '/jan-samvad', label: copy.navJanSamvad },
-    { to: '/shiv-charcha', label: copy.navShivCharcha },
+    { to: '/shiv-jap', label: copy.navShivJap },
     { to: '/gallery', label: copy.navGallery },
   ];
 
@@ -22,52 +41,49 @@ export const CivicHeader: React.FC = () => {
     to === '/' ? location.pathname === '/' : location.pathname.startsWith(to);
 
   const langOptions: { code: Language; label: string }[] = [
-    { code: 'hi', label: 'हिन्दी' },
+    { code: 'hi', label: 'हिंदी' },
     { code: 'mr', label: 'मराठी' },
     { code: 'en', label: 'EN' },
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FFF7E6]/96 backdrop-blur-md pt-safe">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-[68px] flex items-center justify-between gap-4">
-        {/* Official BJP SVG Logo + Brand Lockup */}
+    <header
+      ref={headerRef}
+      className="sticky top-0 z-40 border-b border-[#071E35]/12 bg-[#FBF8F0] text-[#071E35] shadow-[0_2px_14px_rgba(7,30,53,0.08)] pt-safe"
+    >
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:h-[72px] sm:px-6 lg:px-8">
+        {/* Official unmodified BJP SVG Logo + Brand Lockup */}
         <Link
           to="/"
-          className="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#780A1B] rounded-lg"
+          className="flex min-w-0 shrink-0 items-center gap-2.5 rounded-lg focus-visible:outline-[#EFA04A] sm:gap-3"
         >
           <img
             src="/branding/BJP_Original_Logo.svg"
             alt="BJP Official Logo"
-            className="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0"
+            className="h-9 w-9 shrink-0 object-contain sm:h-10 sm:w-10"
           />
-          <div className="flex flex-col sm:flex-row sm:items-baseline sm:gap-2.5 min-w-0 leading-tight">
-            <span className="text-lg sm:text-[22px] font-extrabold text-[#590C16] whitespace-nowrap">
+          <div className="flex min-w-0 flex-col leading-tight">
+            <span className="font-display-eczar truncate text-xl font-bold text-[#071E35] sm:text-[23px]">
               {copy.brandName}
             </span>
-            <span className="hidden sm:inline text-[#780A1B]/35 font-light" aria-hidden="true">
-              |
-            </span>
-            <span className="text-[11px] sm:text-sm font-semibold text-[#590C16]/85 whitespace-nowrap">
+            <span className="truncate py-0.5 text-[11px] font-semibold leading-[1.35] tracking-wide text-[#751D2E] sm:text-xs">
               {copy.brandSub}
             </span>
           </div>
         </Link>
 
-        {/* Desktop Nav Pills (Exact Reference 03 Style) */}
-        <nav
-          aria-label="मुख्य नेविगेशन"
-          className="hidden md:flex items-center gap-2 shrink-0"
-        >
+        {/* Desktop Nav */}
+        <nav aria-label="मुख्य नेविगेशन" className="hidden items-center gap-1.5 md:flex">
           {navItems.map((item) => {
             const active = isActive(item.to);
             return (
               <Link
                 key={item.to}
                 to={item.to}
-                className={`px-4 py-1.5 rounded-full text-sm font-semibold transition whitespace-nowrap shrink-0 ${
+                className={`inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full px-4 text-sm font-semibold transition ${
                   active
-                    ? 'bg-[#780A1B] text-[#FFF7E6] shadow-sm'
-                    : 'text-[#30221E] hover:bg-[#F9ECD5] hover:text-[#780A1B]'
+                    ? 'bg-[#071E35] text-[#FFF7DD] shadow-sm'
+                    : 'text-[#282522] hover:bg-[#071E35]/8 hover:text-[#751D2E]'
                 }`}
               >
                 {item.label}
@@ -75,16 +91,16 @@ export const CivicHeader: React.FC = () => {
             );
           })}
 
-          <div className="ml-2 pl-3 border-l border-[#780A1B]/15 flex items-center gap-1">
+          <div className="ml-2 flex items-center gap-1 border-l border-[#071E35]/15 pl-3">
             {langOptions.map((opt) => (
               <button
                 key={opt.code}
                 type="button"
                 onClick={() => setLanguage(opt.code)}
-                className={`px-2 py-1 rounded text-xs font-semibold transition whitespace-nowrap ${
+                className={`min-h-[36px] rounded-full px-2.5 text-xs font-bold transition whitespace-nowrap ${
                   language === opt.code
-                    ? 'bg-[#F28C18]/20 text-[#590C16]'
-                    : 'text-[#6B4A3A] hover:text-[#590C16]'
+                    ? 'bg-[#EFA04A]/25 text-[#071E35] ring-1 ring-[#EFA04A]/60'
+                    : 'text-[#5D534A] hover:bg-[#071E35]/6 hover:text-[#071E35]'
                 }`}
                 aria-label={`Language ${opt.label}`}
               >
@@ -94,40 +110,51 @@ export const CivicHeader: React.FC = () => {
           </div>
         </nav>
 
-        {/* Mobile Hamburger */}
-        <button
-          type="button"
-          onClick={() => setMenuOpen((o) => !o)}
-          aria-label={menuOpen ? 'मेन्यू बंद करें' : 'मेन्यू खोलें'}
-          aria-expanded={menuOpen}
-          className="md:hidden min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center text-[#590C16] hover:bg-[#F9ECD5] transition shrink-0"
-        >
-          {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
+        {/* Mobile Tools */}
+        <div className="flex shrink-0 items-center gap-1.5 md:hidden">
+          <button
+            type="button"
+            onClick={() => setLanguage(language === 'hi' ? 'mr' : language === 'mr' ? 'en' : 'hi')}
+            className="inline-flex min-h-[40px] items-center gap-1 rounded-full border border-[#071E35]/20 bg-white px-3 text-xs font-bold text-[#071E35]"
+            aria-label="भाषा बदलें"
+          >
+            <Globe className="h-3.5 w-3.5 text-[#751D2E]" />
+            <span>{language === 'hi' ? 'हिंदी' : language === 'mr' ? 'मराठी' : 'EN'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-label={menuOpen ? 'मेन्यू बंद करें' : 'मेन्यू खोलें'}
+            aria-expanded={menuOpen}
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-[#071E35] transition hover:bg-[#071E35]/8"
+          >
+            {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
       </div>
 
-      {/* Thin Flowing Saffron Accent Line (Reference 03 Signature) */}
+      {/* Subtle Saffron Divider */}
       <div
-        className="w-full h-[3px]"
+        className="h-[2.5px] w-full"
         style={{
           background:
-            'linear-gradient(90deg, #F28C18 0%, #F9B855 45%, #F28C18 75%, #C9660B 100%)',
+            'linear-gradient(90deg, #751D2E 0%, #EFA04A 38%, #EFA04A 65%, #751D2E 100%)',
         }}
       />
 
-      {/* Mobile Drawer */}
+      {/* Mobile Navigation Drawer */}
       {menuOpen && (
-        <div className="md:hidden bg-[#FFFDF8] border-b border-[#780A1B]/15 px-4 py-4 shadow-lg animate-ds-fade">
-          <div className="grid grid-cols-2 gap-2 mb-4">
+        <div className="border-b border-[#071E35]/15 bg-[#FBF8F0] px-4 py-4 shadow-xl md:hidden animate-ds-fade">
+          <div className="grid grid-cols-2 gap-2.5">
             {navItems.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
                 onClick={() => setMenuOpen(false)}
-                className={`rounded-xl px-4 py-3 text-sm font-semibold text-center transition min-h-[44px] flex items-center justify-center ${
+                className={`flex min-h-[48px] items-center justify-center rounded-xl px-4 text-sm font-bold transition ${
                   isActive(item.to)
-                    ? 'bg-[#780A1B] text-[#FFF7E6]'
-                    : 'bg-[#F9ECD5] text-[#30221E]'
+                    ? 'bg-[#071E35] text-[#FFF7DD]'
+                    : 'bg-[#071E35]/6 text-[#282522]'
                 }`}
               >
                 {item.label}
@@ -135,9 +162,8 @@ export const CivicHeader: React.FC = () => {
             ))}
           </div>
 
-          <div className="flex items-center justify-between pt-3 border-t border-[#780A1B]/10">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-[#590C16]">
-              <Globe className="w-4 h-4" />
+          <div className="mt-4 flex items-center justify-between border-t border-[#071E35]/12 pt-3">
+            <div className="flex items-center gap-1.5">
               {langOptions.map((opt) => (
                 <button
                   key={opt.code}
@@ -146,10 +172,10 @@ export const CivicHeader: React.FC = () => {
                     setLanguage(opt.code);
                     setMenuOpen(false);
                   }}
-                  className={`px-2.5 py-1.5 rounded-lg ${
+                  className={`min-h-[36px] rounded-full px-3 text-xs font-bold ${
                     language === opt.code
-                      ? 'bg-[#780A1B] text-white'
-                      : 'bg-[#F9ECD5] text-[#30221E]'
+                      ? 'bg-[#751D2E] text-[#FFF7DD]'
+                      : 'bg-[#071E35]/8 text-[#282522]'
                   }`}
                 >
                   {opt.label}
@@ -159,10 +185,10 @@ export const CivicHeader: React.FC = () => {
             <Link
               to="/admin"
               onClick={() => setMenuOpen(false)}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#6B4A3A] hover:text-[#590C16] px-2 py-1.5"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold text-[#5D534A] hover:text-[#071E35]"
             >
-              <ShieldCheck className="w-4 h-4" />
-              Admin
+              <ShieldCheck className="h-4 w-4 text-[#751D2E]" />
+              <span>Admin</span>
             </Link>
           </div>
         </div>

@@ -3,16 +3,20 @@ import type { Language } from './content';
 export interface UiCopyShape {
   brandName: string;
   brandSub: string;
+  roleKicker: string;
+  wardLabel: string;
+  rotatorLine1: string;
+  rotatorLine2: string;
   navHome: string;
   navJanSamvad: string;
-  navShivCharcha: string;
+  navShivJap: string;
   navGallery: string;
   janSamvadTitle: string;
   janSamvadDesc: string;
+  janSamvadHeroNote: string;
   janSamvadCta: string;
-  shivCharchaTitle: string;
-  shivCharchaDesc: string;
-  openPuja: string;
+  shivJapTitle: string;
+  shivJapDesc: string;
   openKnowledge: string;
   startNaamJap: string;
   galleryTitle: string;
@@ -23,11 +27,13 @@ export interface UiCopyShape {
   offlineBadge: string;
   updateReady: string;
   updateNow: string;
+  pauseWall: string;
+  playWall: string;
+  japNavHome: string;
   japNavJap: string;
-  japNavPuja: string;
   japNavMy: string;
-  japNavTop10: string;
   japNavKnowledge: string;
+  japNavTop10: string;
   todayJap: string;
   totalJap: string;
   completedMalasLabel: string;
@@ -42,6 +48,13 @@ export interface UiCopyShape {
   galleryFilterPersonal: string;
   galleryFilterDevotional: string;
   illustrativeTag: string;
+  firstTimeSheetTitle: string;
+  firstTimeSheetSub: string;
+  firstTimeNameLabel: string;
+  firstTimePhoneLabel: string;
+  firstTimeStart: string;
+  firstTimeGuest: string;
+  firstTimeOfflineNote: string;
   syncLabels: Record<
     'local-only' | 'offline-saved' | 'syncing' | 'pending-sync' | 'cloud-synced',
     string
@@ -53,32 +66,38 @@ export interface UiCopyShape {
 export const UI_COPY: Record<Language, UiCopyShape> = {
   hi: {
     brandName: 'डिंपल सिंह',
-    brandSub: 'वार्ड 10 · भाजपा',
+    brandSub: 'वार्ड 10 · नगरसेविका',
+    roleKicker: 'नगरसेविका',
+    wardLabel: 'वार्ड 10 · भाजपा',
+    rotatorLine1: 'नागरिक सहायता',
+    rotatorLine2: 'शिव जप एवं शिव ज्ञान',
     navHome: 'होम',
     navJanSamvad: 'जनसंवाद',
-    navShivCharcha: 'शिव चर्चा',
+    navShivJap: 'शिव जप',
     navGallery: 'गैलरी',
     janSamvadTitle: 'जनसंवाद',
-    janSamvadDesc: 'नागरिक पंजीकरण, शिकायत एवं सहायता अनुरोध व भेंट समय बुकिंग।',
-    janSamvadCta: 'नागरिक सहायता',
-    shivCharchaTitle: 'शिव चर्चा',
-    shivCharchaDesc: '108 मनका रुद्राक्ष नाम जप, 3D जल अभिषेक पूजा एवं शिव ज्ञान पुस्तकालय।',
-    openPuja: '3D पूजा एवं अभिषेक',
-    openKnowledge: 'शिव ज्ञान एवं पाठ',
-    startNaamJap: 'नाम जप शुरू करें',
+    janSamvadDesc: 'नागरिक सहायता, स्थानीय शिकायत एवं भेंट समय का अनुरोध।',
+    janSamvadHeroNote: 'स्थानीय समस्या और भेंट का अनुरोध',
+    janSamvadCta: 'सहायता अनुरोध',
+    shivJapTitle: 'शिव जप',
+    shivJapDesc: '108 मनकों की रुद्राक्ष माला, मंत्र जप और शिव ज्ञान पुस्तकालय।',
+    openKnowledge: 'शिव ज्ञान',
+    startNaamJap: 'जप शुरू करें',
     galleryTitle: 'गैलरी',
     gallerySub: 'वार्ड 10 के मूल छायाचित्र एवं प्रतीकात्मक भक्ति चित्रण',
     viewAllGallery: 'सभी देखें',
     installApp: 'ऐप डाउनलोड करें',
-    installSub: 'डिंपल सिंह ऐप अपने मोबाइल में जोड़ें।',
+    installSub: 'डिंपल सिंह ऐप अपने मोबाइल होम स्क्रीन पर जोड़ें।',
     offlineBadge: 'ऑफ़लाइन मोड — कैश सामग्री एवं नाम जप उपलब्ध',
     updateReady: 'नया संस्करण उपलब्ध है',
     updateNow: 'अपडेट करें',
-    japNavJap: 'जप',
-    japNavPuja: 'पूजा',
+    pauseWall: 'चित्र रोकें',
+    playWall: 'चित्र चलाएँ',
+    japNavHome: 'शिव जप',
+    japNavJap: 'जप करें',
     japNavMy: 'मेरा जप',
-    japNavTop10: 'शीर्ष 10',
     japNavKnowledge: 'शिव ज्ञान',
+    japNavTop10: 'शीर्ष 10',
     todayJap: 'आज का जप',
     totalJap: 'कुल जप',
     completedMalasLabel: 'पूर्ण मालाएँ',
@@ -93,12 +112,19 @@ export const UI_COPY: Record<Language, UiCopyShape> = {
     galleryFilterPersonal: 'वार्ड 10 छायाचित्र',
     galleryFilterDevotional: 'भक्ति चित्रण',
     illustrativeTag: 'प्रतीकात्मक कला',
+    firstTimeSheetTitle: 'अपना जप सुरक्षित रखें',
+    firstTimeSheetSub: 'नाम और मोबाइल नंबर से अपने जप का बैकअप रख सकते हैं।',
+    firstTimeNameLabel: 'पहला नाम (वैकल्पिक)',
+    firstTimePhoneLabel: 'मोबाइल नंबर (+91, वैकल्पिक)',
+    firstTimeStart: 'जप शुरू करें',
+    firstTimeGuest: 'बिना नंबर के शुरू करें',
+    firstTimeOfflineNote: 'बिना लॉगिन के आपका जप इस डिवाइस पर निजी एवं ऑफ़लाइन सुरक्षित रहता है। क्लाउड OTP बैकअप अभी सक्रिय नहीं है।',
     syncLabels: {
-      'local-only': 'स्थानीय रूप से सुरक्षित',
-      'offline-saved': 'ऑफलाइन — इस फोन पर सुरक्षित',
+      'local-only': 'डिवाइस पर सुरक्षित',
+      'offline-saved': 'ऑफ़लाइन — डिवाइस पर सुरक्षित',
       syncing: 'सिंक हो रहा है',
-      'pending-sync': 'सिंक बाकी है',
-      'cloud-synced': 'क्लाउड में सुरक्षित',
+      'pending-sync': 'सिंक लंबित',
+      'cloud-synced': 'सिंक पूरा',
     },
     portraitAlt: 'डिंपल सिंह, वार्ड 10 · भाजपा — नमस्ते मुद्रा में मूल छायाचित्र',
     galleryItems: {
@@ -118,7 +144,7 @@ export const UI_COPY: Record<Language, UiCopyShape> = {
         alt: 'स्थानीय कार्यक्रम में पारंपरिक तिलक एवं स्वागत समारोह',
       },
       'g-temple': {
-        title: 'शिव मंदिर अभिषेक (प्रतीकात्मक कला)',
+        title: 'शिव मंदिर दर्शन (प्रतीकात्मक कला)',
         caption: 'ध्यान और नाम जप के लिए प्रतीकात्मक चित्रण।',
         alt: 'शिवलिंग और दीपक का प्रतीकात्मक भक्ति चित्रण',
       },
@@ -136,32 +162,38 @@ export const UI_COPY: Record<Language, UiCopyShape> = {
   },
   mr: {
     brandName: 'डिंपल सिंह',
-    brandSub: 'प्रभाग 10 · भाजप',
+    brandSub: 'प्रभाग 10 · नगरसेविका',
+    roleKicker: 'नगरसेविका',
+    wardLabel: 'प्रभाग क्र. 10 · भाजप',
+    rotatorLine1: 'नागरिक सेवा',
+    rotatorLine2: 'शिव जप आणि शिव ज्ञान',
     navHome: 'होम',
     navJanSamvad: 'जनसंवाद',
-    navShivCharcha: 'शिव चर्चा',
+    navShivJap: 'शिव जप',
     navGallery: 'गॅलरी',
     janSamvadTitle: 'जनसंवाद',
-    janSamvadDesc: 'नागरिक नोंदणी, सहाय्य विनंती आणि भेटीची वेळ नोंदवा.',
-    janSamvadCta: 'नागरिक सहाय्य',
-    shivCharchaTitle: 'शिव चर्चा',
-    shivCharchaDesc: '108 मणी रुद्राक्ष नाम जप, 3D जल अभिषेक पूजा आणि शिव ज्ञान ग्रंथालय.',
-    openPuja: '3D पूजा आणि अभिषेक',
-    openKnowledge: 'शिव ज्ञान व पाठ',
-    startNaamJap: 'नाम जप सुरू करा',
+    janSamvadDesc: 'नागरिक सहाय्य, स्थानिक तक्रारी व भेटीची विनंती.',
+    janSamvadHeroNote: 'स्थानिक समस्या आणि भेटीची विनंती',
+    janSamvadCta: 'सहाय्य विनंती',
+    shivJapTitle: 'शिव जप',
+    shivJapDesc: '108 मण्यांची रुद्राक्ष माळ, मंत्र जप आणि शिव ज्ञान ग्रंथालय.',
+    openKnowledge: 'शिव ज्ञान',
+    startNaamJap: 'जप सुरू करा',
     galleryTitle: 'गॅलरी',
     gallerySub: 'प्रभाग 10 ची मूळ छायाचित्रे व प्रतीकात्मक भक्तिचित्रे',
     viewAllGallery: 'सर्व पहा',
     installApp: 'ॲप डाउनलोड करा',
-    installSub: 'डिंपल सिंह ॲप तुमच्या मोबाईलमध्ये जोडा.',
+    installSub: 'डिंपल सिंह ॲप तुमच्या मोबाईल होम स्क्रीनवर जोडा.',
     offlineBadge: 'ऑफलाइन मोड — जतन माहिती व नाम जप उपलब्ध',
     updateReady: 'नवीन आवृत्ती उपलब्ध आहे',
     updateNow: 'अपडेट करा',
-    japNavJap: 'जप',
-    japNavPuja: 'पूजा',
+    pauseWall: 'चित्र थांबवा',
+    playWall: 'चित्र सुरू करा',
+    japNavHome: 'शिव जप',
+    japNavJap: 'जप करा',
     japNavMy: 'माझा जप',
-    japNavTop10: 'शीर्ष 10',
     japNavKnowledge: 'शिव ज्ञान',
+    japNavTop10: 'शीर्ष 10',
     todayJap: 'आजचा जप',
     totalJap: 'एकूण जप',
     completedMalasLabel: 'पूर्ण माळा',
@@ -176,12 +208,19 @@ export const UI_COPY: Record<Language, UiCopyShape> = {
     galleryFilterPersonal: 'प्रभाग 10 छायाचित्रे',
     galleryFilterDevotional: 'भक्तिचित्रे',
     illustrativeTag: 'प्रतीकात्मक कला',
+    firstTimeSheetTitle: 'तुमचा जप सुरक्षित ठेवा',
+    firstTimeSheetSub: 'नाव आणि मोबाईल नंबरने तुमच्या जपाचा बॅकअप ठेवू शकता.',
+    firstTimeNameLabel: 'पहिले नाव (ऐच्छिक)',
+    firstTimePhoneLabel: 'मोबाईल नंबर (+91, ऐच्छिक)',
+    firstTimeStart: 'जप सुरू करा',
+    firstTimeGuest: 'नंबरशिवाय सुरू करा',
+    firstTimeOfflineNote: 'लॉगिनशिवाय तुमचा जप या डिव्हाइसवर खाजगी व ऑफलाइन सुरक्षित राहतो. क्लाउड OTP बॅकअप अद्याप सक्रिय नाही.',
     syncLabels: {
-      'local-only': 'या फोनवर सुरक्षित',
-      'offline-saved': 'ऑफलाइन — या फोनवर सुरक्षित',
+      'local-only': 'डिव्हाइसवर सुरक्षित',
+      'offline-saved': 'ऑफलाइन — डिव्हाइसवर सुरक्षित',
       syncing: 'सिंक होत आहे',
       'pending-sync': 'सिंक प्रलंबित',
-      'cloud-synced': 'क्लाउडमध्ये सुरक्षित',
+      'cloud-synced': 'सिंक पूर्ण',
     },
     portraitAlt: 'डिंपल सिंह, प्रभाग 10 · भाजप — नमस्ते मुद्रेतील मूळ छायाचित्र',
     galleryItems: {
@@ -201,7 +240,7 @@ export const UI_COPY: Record<Language, UiCopyShape> = {
         alt: 'स्थानिक कार्यक्रमातील पारंपरिक स्वागत समारंभ',
       },
       'g-temple': {
-        title: 'शिव मंदिर अभिषेक (प्रतीकात्मक कला)',
+        title: 'शिव मंदिर दर्शन (प्रतीकात्मक कला)',
         caption: 'ध्यान व नाम जपासाठी प्रतीकात्मक चित्रण.',
         alt: 'शिवलिंग आणि दिव्याचे प्रतीकात्मक चित्रण',
       },
@@ -219,32 +258,38 @@ export const UI_COPY: Record<Language, UiCopyShape> = {
   },
   en: {
     brandName: 'Dimple Singh',
-    brandSub: 'Ward 10 · BJP',
+    brandSub: 'Ward 10 · Nagarsevak',
+    roleKicker: 'Nagarsevak',
+    wardLabel: 'Ward 10 · BJP',
+    rotatorLine1: 'Citizen Help',
+    rotatorLine2: 'Shiv Jap & Knowledge',
     navHome: 'Home',
     navJanSamvad: 'Jan Samvad',
-    navShivCharcha: 'Shiv Charcha',
+    navShivJap: 'Shiv Jap',
     navGallery: 'Gallery',
     janSamvadTitle: 'Jan Samvad',
-    janSamvadDesc: 'Citizen registration, assistance requests, and appointment booking.',
-    janSamvadCta: 'Citizen Help',
-    shivCharchaTitle: 'Shiv Charcha',
-    shivCharchaDesc: '108-bead Rudraksha Naam Jap, interactive 3D Jal Abhishek Puja, and sacred library.',
-    openPuja: '3D Puja & Abhishek',
-    openKnowledge: 'Knowledge & Texts',
-    startNaamJap: 'Start Naam Jap',
+    janSamvadDesc: 'Citizen assistance, local requests, and appointment booking.',
+    janSamvadHeroNote: 'Local issues and meeting requests',
+    janSamvadCta: 'Request Help',
+    shivJapTitle: 'Shiv Jap',
+    shivJapDesc: '108-bead Rudraksha mala, mantra chanting, and sacred Shiv knowledge.',
+    openKnowledge: 'Shiv Knowledge',
+    startNaamJap: 'Start Jap',
     galleryTitle: 'Gallery',
     gallerySub: 'Original Ward 10 photographs and illustrative devotional artwork',
     viewAllGallery: 'View All',
     installApp: 'Install App',
-    installSub: 'Add the Dimple Singh app to your phone.',
+    installSub: 'Add the Dimple Singh app to your home screen.',
     offlineBadge: 'Offline Mode — Cached content & Naam Jap available',
     updateReady: 'New update available',
     updateNow: 'Update',
-    japNavJap: 'Jap',
-    japNavPuja: 'Puja',
+    pauseWall: 'Pause wall',
+    playWall: 'Play wall',
+    japNavHome: 'Shiv Jap',
+    japNavJap: 'Chant',
     japNavMy: 'My Jap',
-    japNavTop10: 'Top 10',
     japNavKnowledge: 'Knowledge',
+    japNavTop10: 'Top 10',
     todayJap: "Today's Jap",
     totalJap: 'Total Jap',
     completedMalasLabel: 'Completed Malas',
@@ -259,12 +304,19 @@ export const UI_COPY: Record<Language, UiCopyShape> = {
     galleryFilterPersonal: 'Ward 10 Photos',
     galleryFilterDevotional: 'Devotional Art',
     illustrativeTag: 'Illustrative Art',
+    firstTimeSheetTitle: 'Keep Your Jap Safe',
+    firstTimeSheetSub: 'Add an optional name and mobile number to prepare backup.',
+    firstTimeNameLabel: 'First name (optional)',
+    firstTimePhoneLabel: 'Mobile number (+91, optional)',
+    firstTimeStart: 'Start Jap',
+    firstTimeGuest: 'Start Offline Without Number',
+    firstTimeOfflineNote: 'Without login, your jap stays private and offline on this device. Cloud OTP backup is not yet configured.',
     syncLabels: {
-      'local-only': 'Saved locally on this device',
-      'offline-saved': 'Offline — Saved on this phone',
+      'local-only': 'Saved on device',
+      'offline-saved': 'Offline — Saved on device',
       syncing: 'Syncing...',
-      'pending-sync': 'Pending sync',
-      'cloud-synced': 'Synced to cloud',
+      'pending-sync': 'Sync pending',
+      'cloud-synced': 'Sync complete',
     },
     portraitAlt: 'Dimple Singh, Ward 10 · BJP — Original Namaste portrait photograph',
     galleryItems: {
@@ -284,7 +336,7 @@ export const UI_COPY: Record<Language, UiCopyShape> = {
         alt: 'Traditional welcome ceremony in Ward 10',
       },
       'g-temple': {
-        title: 'Shiva Temple Abhishek (Illustrative Art)',
+        title: 'Shiva Temple Darshan (Illustrative Art)',
         caption: 'Illustrative devotional artwork for meditation and Naam Jap.',
         alt: 'Illustrative artwork of a Shivling and oil lamp',
       },

@@ -2,15 +2,11 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
-  CalendarDays,
-  Layers,
-  Lock,
+  Box,
   Plus,
   RotateCcw,
   SlidersHorizontal,
-  Sparkles,
   Undo2,
-  Unlock,
   Volume2,
   VolumeX,
 } from 'lucide-react';
@@ -27,24 +23,30 @@ import {
   playSoftTempleBell,
   supportsVibration,
   triggerCompletionHaptic,
-  triggerStartHaptic,
   triggerTapHaptic,
   type HapticStrength,
 } from '../utils/haptics';
-import { RudrakshaMala3D } from '../components/RudrakshaMala3D';
+import { PhotoMala108 } from '../components/PhotoMala108';
+import { TenSecondPortrait } from '../components/TenSecondPortrait';
+import { FirstTimeJapSheet } from '../components/FirstTimeJapSheet';
 import { NativeBottomSheet } from '../components/NativeBottomSheet';
-import type { QualityTier } from '../three/webglUtils';
 
-const THEME_STYLES: Record<string, string> = {
-  'shiva-temple':
-    'radial-gradient(circle at 50% 34%, rgba(218,183,117,0.22), rgba(23,18,15,0.88) 65%)',
-  kailash:
-    'radial-gradient(circle at 50% 34%, rgba(164,198,235,0.24), rgba(16,22,30,0.9) 68%)',
-  'radha-krishna':
-    'radial-gradient(circle at 50% 34%, rgba(242,140,177,0.24), rgba(28,14,22,0.9) 68%)',
-  'sita-ram':
-    'radial-gradient(circle at 50% 34%, rgba(245,176,65,0.25), rgba(30,18,10,0.9) 68%)',
-};
+const LazyRudrakshaMala3D = React.lazy(() =>
+  import('../components/RudrakshaMala3D').then((m) => ({ default: m.RudrakshaMala3D }))
+);
+
+function resolveBackdrop(mantraId: string, bgImage: string): string {
+  if (mantraId === 'radhe-radhe' || mantraId === 'hare-krishna' || mantraId === 'om-namo-bhagavate') {
+    return '/assets/radha.webp';
+  }
+  if (mantraId === 'sita-ram' || mantraId === 'jai-shri-ram' || mantraId === 'om-gam-ganapataye') {
+    return '/assets/ram.webp';
+  }
+  if (mantraId === 'om-namah-shivaya') return '/assets/shrine.jpg';
+  if (bgImage.includes('radha')) return '/assets/radha.webp';
+  if (bgImage.includes('ram')) return '/assets/ram.webp';
+  return '/assets/temple.webp';
+}
 
 export const NaamJapPage: React.FC = () => {
   const {
@@ -59,6 +61,9 @@ export const NaamJapPage: React.FC = () => {
     recordManualEntry,
     hapticPrefs,
     updateHapticPrefs,
+    needsFirstTimeSheet,
+    activeJapProfile,
+    addCustomMantra,
   } = useApp();
   const copy = UI_COPY[language];
 
@@ -72,12 +77,14 @@ export const NaamJapPage: React.FC = () => {
     [japStats, activeMantra.id]
   );
 
+  // Default to ultra-fast, photo-textured 108-bead concentric mala (optional WebGL 3D toggle)
+  const [use3DMode, setUse3DMode] = useState(false);
   const [tapPulseKey, setTapPulseKey] = useState(0);
   const [celebrating, setCelebrating] = useState(false);
-  const [focusLock, setFocusLock] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [showManualSheet, setShowManualSheet] = useState(false);
-  const [quality, setQuality] = useState<QualityTier>('standard');
+  const [customMantraName, setCustomMantraName] = useState('');
+  const [sheetOpen, setSheetOpen] = useState(false);
 
   // Manual entry sheet state
   const [manualMalas, setManualMalas] = useState('1');
@@ -90,16 +97,20 @@ export const NaamJapPage: React.FC = () => {
   const feedbackTimer = useRef<number | null>(null);
   const wakeLockRef = useRef<{ release: () => Promise<void> } | null>(null);
 
+  // Open first-time sheet once when user enters Jap screen without a profile
+  useEffect(() => {
+    if (needsFirstTimeSheet && !activeJapProfile) {
+      setSheetOpen(true);
+    }
+  }, [needsFirstTimeSheet, activeJapProfile]);
+
   const showNotice = useCallback((msg: string) => {
     if (feedbackTimer.current) window.clearTimeout(feedbackTimer.current);
     setFeedback(msg);
     feedbackTimer.current = window.setTimeout(() => setFeedback(null), 2600);
   }, []);
 
-  // Gentle start haptic on session entry
   useEffect(() => {
-    triggerStartHaptic(hapticPrefs);
-    // Request Screen Wake Lock while actively chanting
     const requestWakeLock = async () => {
       try {
         const nav = navigator as unknown as {
@@ -109,11 +120,10 @@ export const NaamJapPage: React.FC = () => {
           wakeLockRef.current = await nav.wakeLock.request('screen');
         }
       } catch {
-        // unsupported or denied — graceful no-op
+        // unsupported
       }
     };
     requestWakeLock();
-
     const onVisChange = () => {
       if (document.visibilityState === 'hidden') {
         wakeLockRef.current?.release().catch(() => undefined);
@@ -123,7 +133,6 @@ export const NaamJapPage: React.FC = () => {
       }
     };
     document.addEventListener('visibilitychange', onVisChange);
-
     return () => {
       document.removeEventListener('visibilitychange', onVisChange);
       wakeLockRef.current?.release().catch(() => undefined);
@@ -139,8 +148,8 @@ export const NaamJapPage: React.FC = () => {
       triggerCompletionHaptic(hapticPrefs);
       playSoftTempleBell(hapticPrefs.soundEnabled);
       setCelebrating(true);
-      showNotice(`108 पूर्ण — कुल ${formatIndianNumber(res.completedMalasForMantra)} माला`);
-      window.setTimeout(() => setCelebrating(false), 1800);
+      showNotice(`108 / 108 · ${formatIndianNumber(res.completedMalasForMantra)} माला पूर्ण 🙏`);
+      window.setTimeout(() => setCelebrating(false), 1600);
     } else {
       triggerTapHaptic(hapticPrefs);
       playSoftTapChime(hapticPrefs.soundEnabled);
@@ -155,7 +164,7 @@ export const NaamJapPage: React.FC = () => {
   const handleReset = () => {
     const removed = resetJap(activeMantra.id);
     if (removed > 0) {
-      showNotice(`चालू अधूरी माला रीसेट (${removed} जप) — पूर्ण मालाएँ सुरक्षित हैं।`);
+      showNotice(`अधूरी माला रीसेट (${removed}) — पूर्ण मालाएँ सुरक्षित हैं।`);
     }
   };
 
@@ -182,410 +191,370 @@ export const NaamJapPage: React.FC = () => {
     showNotice(`मैनुअल जप जोड़ा गया (+${formatIndianNumber(malas * MALA_SIZE + extra)})।`);
   };
 
-  const accentText =
-    activeMantra.accent === 'rose'
-      ? 'text-[#f9b5cd]'
-      : activeMantra.accent === 'amber'
-        ? 'text-[#ffd080]'
-        : 'text-[#F4D898]';
-
-  const buttonGrad =
-    activeMantra.accent === 'rose'
-      ? 'from-[#f49ab9] via-[#e26d97] to-[#b53e6a] text-[#280b17]'
-      : activeMantra.accent === 'amber'
-        ? 'from-[#ffe19c] via-[#f5b041] to-[#c96a16] text-[#2a1404]'
-        : 'from-[#fff0c4] via-[#e7be6a] to-[#b98229] text-[#231606]';
+  const backdropSrc = resolveBackdrop(activeMantra.id, activeMantra.bgImage);
 
   return (
-    <div
-      className="relative flex min-h-screen-dvh w-full flex-col overflow-hidden bg-[#140e0b] text-[#FFF2DC]"
-      onClick={() => {
-        if (focusLock) handleTap();
-      }}
-    >
-      {/* Background artwork per mantra theme (solid dark vignette, no blur over WebGL) */}
-      <img
-        src={activeMantra.bgImage}
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{ background: THEME_STYLES[activeMantra.themeId] || THEME_STYLES['shiva-temple'] }}
-      />
+    <div className="relative flex min-h-screen-dvh w-full flex-col overflow-hidden bg-[#110F0C] pb-safe-nav text-[#FFF7DD]">
+      {/* Shrine Theme Backdrop */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <img
+          src={backdropSrc}
+          alt=""
+          aria-hidden="true"
+          className="h-full w-full object-cover object-center opacity-55 animate-ds-temple-breathe"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-[#110D08]/80 via-[#110D08]/60 to-[#110D08]/92"
+        />
+      </div>
 
-      {/* Top Navigation & Mantra Picker (hidden behind minimal unlock button when Focus Lock active) */}
-      <header
-        className="pt-safe relative z-20 flex items-center justify-between gap-2 px-4 py-3"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <Link
-          to="/shiv-charcha"
-          className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-[#DAB775]/45 bg-[#1B130E]/95 px-3 text-sm font-medium text-[#FFF2DC]"
-        >
-          <ArrowLeft className="h-4 w-4 text-[#F4D898]" />
-          <span className="hidden sm:inline">{copy.back}</span>
-        </Link>
+      {/* Top Bar with 10s reserved portrait */}
+      <header className="pt-safe relative z-20 border-b border-[#E3BC72]/20 bg-[#17120D]/90">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:h-[76px]">
+          <Link
+            to="/shiv-jap"
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border border-[#E3BC72]/35 bg-[#241A12] px-3 text-sm font-semibold text-[#FFF7DD]"
+          >
+            <ArrowLeft className="h-4 w-4 text-[#F8E2B1]" />
+            <span className="hidden sm:inline">{copy.back}</span>
+          </Link>
 
-        {!focusLock ? (
-          <select
-            value={activeMantra.id}
-            onChange={(e) => setSelectedMantraId(e.target.value)}
-            aria-label="मंत्र चुनें"
-            className="h-10 max-w-[205px] flex-1 truncate rounded-full border border-[#DAB775]/45 bg-[#1B130E]/95 px-3 text-center text-sm font-semibold text-[#F4D898] outline-none sm:max-w-xs"
-          >
-            {mantras.map((m) => (
-              <option key={m.id} value={m.id} className="bg-[#1B130E] text-[#FFF2DC]">
-                {m.name}
-              </option>
-            ))}
-          </select>
-        ) : (
-          <span className="rounded-full border border-[#F4D898]/50 bg-[#2A1D12] px-3 py-1 text-xs font-semibold text-[#F4D898]">
-            फोकस मोड — कहीं भी स्पर्श करें
-          </span>
-        )}
+          <div className="flex min-w-0 flex-1 items-center justify-center gap-2">
+            <select
+              value={activeMantra.id}
+              onChange={(e) => setSelectedMantraId(e.target.value)}
+              aria-label="मंत्र चुनें"
+              className="h-11 w-full max-w-[260px] truncate rounded-full border border-[#755C3D] bg-[#21190F] px-3.5 text-center text-sm font-bold text-[#F8E2B1] outline-none sm:max-w-sm sm:text-base"
+            >
+              {mantras.map((m) => (
+                <option key={m.id} value={m.id} className="bg-[#1B130E] text-[#FFF7DD]">
+                  {m.name}
+                </option>
+              ))}
+            </select>
+          </div>
 
-        <div className="flex shrink-0 items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => setFocusLock((v) => !v)}
-            className={`flex h-10 w-10 items-center justify-center rounded-full border ${
-              focusLock
-                ? 'border-[#F4D898] bg-[#46301b] text-[#F4D898]'
-                : 'border-[#DAB775]/40 bg-[#1B130E]/95 text-[#FFF2DC]'
-            }`}
-            aria-label={focusLock ? 'फोकस लॉक खोलें' : 'फोकस लॉक चालू करें'}
-            title="फोकस लॉक / कहीं भी स्पर्श करें"
-          >
-            {focusLock ? <Lock className="h-4 w-4" /> : <Unlock className="h-4 w-4" />}
-          </button>
-          <button
-            type="button"
-            onClick={() => updateHapticPrefs({ soundEnabled: !hapticPrefs.soundEnabled })}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DAB775]/40 bg-[#1B130E]/95 text-[#F4D898]"
-            aria-label={hapticPrefs.soundEnabled ? 'ध्वनि बंद करें' : 'ध्वनि चालू करें'}
-          >
-            {hapticPrefs.soundEnabled ? (
-              <Volume2 className="h-4 w-4" />
-            ) : (
-              <VolumeX className="h-4 w-4 opacity-70" />
-            )}
-          </button>
-          <button
-            type="button"
-            onClick={() => setShowSettings(true)}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DAB775]/40 bg-[#1B130E]/95 text-[#F4D898]"
-            aria-label="जप सेटिंग"
-          >
-            <SlidersHorizontal className="h-4 w-4" />
-          </button>
+          <div className="flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => updateHapticPrefs({ soundEnabled: !hapticPrefs.soundEnabled })}
+              aria-label={hapticPrefs.soundEnabled ? 'ध्वनि बंद करें' : 'ध्वनि चालू करें'}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E3BC72]/30 bg-[#241A12] text-[#F8E2B1]"
+            >
+              {hapticPrefs.soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4 opacity-70" />}
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowSettings(true)}
+              aria-label="सेटिंग"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E3BC72]/30 bg-[#241A12] text-[#F8E2B1]"
+            >
+              <SlidersHorizontal className="h-4 w-4" />
+            </button>
+            <TenSecondPortrait />
+          </div>
         </div>
       </header>
 
-      {/* Main Content Layout: 3D Mala Centerpiece + Clear Side / Footer Counters */}
-      <main className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center gap-3 px-4 pb-[calc(5.1rem+env(safe-area-inset-bottom,0px))] lg:flex-row lg:gap-10">
-        {/* Center: 3D Grooved 108 + Meru Rudraksha Mala */}
-        <div
-          className="relative flex w-full max-w-[390px] flex-col items-center"
-          onClick={(e) => {
-            if (!focusLock) e.stopPropagation();
-          }}
-        >
-          {celebrating && (
-            <div className="mb-1 inline-flex items-center gap-1.5 rounded-full border border-[#F4D898] bg-[#3C2812] px-3 py-1 text-xs font-bold text-[#F4D898]">
-              <Sparkles className="h-3.5 w-3.5" />
-              एक माला पूर्ण (108 जप)
+      {/* Main Layout: Centered 108-bead Mala + Stats Sidebar on Desktop */}
+      <main className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 items-center gap-6 px-4 py-5 lg:grid-cols-[minmax(0,1fr)_310px] lg:gap-10 lg:px-8">
+        <div className="flex flex-col items-center">
+          {/* Optional 3D Mode vs Default Photo-Textured 108 Beads */}
+          {use3DMode ? (
+            <div className="relative flex w-full max-w-[440px] flex-col items-center">
+              <React.Suspense
+                fallback={
+                  <PhotoMala108
+                    mantraName={activeMantra.name}
+                    displayBead={mantraStats.displayBead}
+                    completedMalas={mantraStats.completedMalas}
+                    justCompletedMala={celebrating}
+                    onTap={handleTap}
+                  />
+                }
+              >
+                <div className="relative aspect-square w-full">
+                  <LazyRudrakshaMala3D
+                    remainingJap={mantraStats.displayBead}
+                    accent={activeMantra.accent}
+                    tapPulseKey={tapPulseKey}
+                    quality="standard"
+                    onTap={handleTap}
+                  />
+                  <button
+                    type="button"
+                    onClick={handleTap}
+                    aria-label={`${activeMantra.name} — ${mantraStats.displayBead} / 108`}
+                    className="absolute inset-[22%] z-20 flex flex-col items-center justify-center rounded-full bg-[#18110B]/88 text-center"
+                  >
+                    <span className="font-devotional text-lg font-bold text-[#F8E2B1]">
+                      {activeMantra.name}
+                    </span>
+                    <span className="mt-1 tabular-nums text-5xl font-bold text-[#FFF7DD]">
+                      {mantraStats.displayBead}
+                      <span className="text-xl text-[#C8B296]"> / 108</span>
+                    </span>
+                    <span className="mt-1 text-xs font-bold text-[#E3BC72]">
+                      {formatIndianNumber(mantraStats.completedMalas)} माला पूर्ण
+                    </span>
+                  </button>
+                </div>
+              </React.Suspense>
             </div>
+          ) : (
+            <PhotoMala108
+              mantraName={activeMantra.name}
+              displayBead={mantraStats.displayBead}
+              completedMalas={mantraStats.completedMalas}
+              justCompletedMala={celebrating}
+              onTap={handleTap}
+            />
           )}
 
-          <RudrakshaMala3D
-            remainingJap={mantraStats.remainingJap}
-            tapPulseKey={tapPulseKey}
-            accent={activeMantra.accent}
-            quality={quality}
-            onTap={handleTap}
-          >
-            <div className="px-6 text-center">
-              <div className={`font-devotional text-2xl font-bold leading-snug sm:text-[26px] ${accentText}`}>
-                {activeMantra.name}
-              </div>
-              <div className="mt-2 tabular-nums text-4xl font-extrabold tracking-tight text-[#FFF8E6] sm:text-[42px]">
-                {mantraStats.remainingJap}{' '}
-                <span className="text-xl font-semibold text-[#F4D898]/80">/ {MALA_SIZE}</span>
-              </div>
-              <div className="mt-1 text-xs font-medium text-[#F4D898]">
-                {copy.completedMalasLabel}:{' '}
-                <strong className="tabular-nums text-sm text-[#FFF8E6]">
-                  {formatIndianNumber(mantraStats.completedMalas)}
-                </strong>
-              </div>
-            </div>
-          </RudrakshaMala3D>
-
-          {feedback && (
-            <div
-              role="status"
-              className="mt-1 rounded-full border border-[#DAB775]/45 bg-[#2A1D13] px-3.5 py-1 text-xs font-medium text-[#F4D898]"
-            >
-              {feedback}
-            </div>
-          )}
-
-          {/* Primary Tap Button + Undo/Reset */}
-          <div className="mt-2 flex w-full max-w-[330px] items-center gap-2">
+          {/* Thumb-Friendly Chant Controls */}
+          <div className="mt-4 flex w-full max-w-[440px] items-center gap-2.5">
             <button
               type="button"
               onClick={handleUndo}
-              className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl border border-[#DAB775]/40 bg-[#221811] text-[#F4D898] active:scale-95"
-              aria-label="एक जप वापस लें"
-              title="वापस लें (Undo)"
+              aria-label="अंतिम जप वापस लें"
+              className="flex h-[62px] w-[54px] shrink-0 items-center justify-center rounded-2xl border border-[#755C3D] bg-[#21190F]/95 text-[#F8E2B1] transition hover:bg-[#2F2416]"
             >
               <Undo2 className="h-5 w-5" />
             </button>
 
             <button
               type="button"
+              data-action="chant"
               onClick={handleTap}
-              className={`h-13 flex-1 rounded-2xl bg-gradient-to-b font-devotional text-xl font-bold shadow-lg transition-transform active:scale-[0.97] ${buttonGrad}`}
+              className="flex h-[64px] flex-1 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#F6DF9C] via-[#E3BC72] to-[#C9963B] text-xl font-extrabold text-[#241605] shadow-[0_8px_24px_rgba(0,0,0,0.45)] transition active:scale-[0.985]"
             >
-              {copy.tapToChant} (+1)
+              <span>{copy.tapToChant} +1</span>
             </button>
-
-            <button
-              type="button"
-              onClick={handleReset}
-              className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl border border-[#DAB775]/40 bg-[#221811] text-[#F4D898] active:scale-95"
-              aria-label="अधूरी माला रीसेट करें"
-              title="चालू माला रीसेट"
-            >
-              <RotateCcw className="h-5 w-5" />
-            </button>
-          </div>
-        </div>
-
-        {/* Right / Bottom Permanent Stats Column (distinct Selected Mantra vs All-Mantra totals!) */}
-        {!focusLock && (
-          <aside
-            className="grid w-full max-w-sm grid-cols-2 gap-2.5 lg:grid-cols-1"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="rounded-2xl border border-[#DAB775]/35 bg-[#1D150F]/95 p-3">
-              <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#F4D898]">
-                <CalendarDays className="h-3.5 w-3.5" />
-                {copy.todayJap} ({activeMantra.shortLabel})
-              </div>
-              <div className="mt-1 tabular-nums text-xl font-extrabold text-[#FFF8E6]">
-                {formatIndianNumber(mantraStats.todayJap)}
-              </div>
-              <div className="text-[11px] text-[#FFF2DC]/70">
-                पूर्ण मालाएँ: {formatIndianNumber(mantraStats.todayCompletedMalas)}
-              </div>
-            </div>
-
-            <div className="rounded-2xl border border-[#DAB775]/35 bg-[#1D150F]/95 p-3">
-              <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#F4D898]">
-                <Layers className="h-3.5 w-3.5" />
-                {copy.totalJap} ({activeMantra.shortLabel})
-              </div>
-              <div className="mt-1 tabular-nums text-xl font-extrabold text-[#FFF8E6]">
-                {formatIndianNumber(mantraStats.totalJap)}
-              </div>
-              <div className="text-[11px] text-[#FFF2DC]/70">
-                पूर्ण मालाएँ: {formatIndianNumber(mantraStats.completedMalas)}
-              </div>
-            </div>
-
-            <div className="col-span-2 rounded-2xl border border-[#DAB775]/30 bg-[#18110C]/95 p-3 lg:col-span-1">
-              <div className="text-[11px] font-semibold text-[#DAB775]">
-                {copy.allMantrasTotalLabel}
-              </div>
-              <div className="mt-1 flex items-baseline justify-between gap-2">
-                <span className="tabular-nums text-lg font-bold text-[#FFF8E6]">
-                  {formatIndianNumber(japStats.totalJap)} जप
-                </span>
-                <span className="tabular-nums text-xs font-semibold text-[#F4D898]">
-                  {formatIndianNumber(japStats.completedMalas)} पूर्ण मालाएँ
-                </span>
-              </div>
-              <div className="mt-1 text-[10px] text-[#FFF2DC]/60">
-                {copy.syncLabels[japStats.syncStatus]}
-              </div>
-            </div>
 
             <button
               type="button"
               onClick={() => setShowManualSheet(true)}
-              className="col-span-2 inline-flex h-11 items-center justify-center gap-1.5 rounded-2xl border border-[#DAB775]/45 bg-[#2B1D13] text-sm font-semibold text-[#F4D898] hover:bg-[#3A2719] lg:col-span-1"
+              aria-label={copy.recordMala}
+              className="flex h-[62px] w-[54px] shrink-0 items-center justify-center rounded-2xl border border-[#755C3D] bg-[#21190F]/95 text-[#F8E2B1] transition hover:bg-[#2F2416]"
             >
-              <Plus className="h-4 w-4" />
-              {copy.recordMala}
+              <Plus className="h-5 w-5" />
             </button>
-          </aside>
-        )}
+          </div>
+
+          <p className="mt-2.5 text-center text-xs text-[#C8B296]">
+            108 रुद्राक्ष · प्रत्येक स्पर्श पर एक मनका · {copy.syncLabels[japStats.syncStatus]}
+          </p>
+
+          {feedback && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="mt-2.5 rounded-full border border-[#E3BC72]/45 bg-[#241A12]/95 px-4 py-1.5 text-xs font-semibold text-[#F8E2B1]"
+            >
+              {feedback}
+            </div>
+          )}
+        </div>
+
+        {/* Side / Bottom Stats Column */}
+        <aside className="grid grid-cols-3 gap-2.5 lg:grid-cols-1 lg:gap-3">
+          <div className="rounded-2xl border border-[#4C3B28] bg-[#1E1710]/94 p-3.5 text-center lg:p-5 lg:text-left">
+            <small className="block text-[11px] text-[#C8B296] lg:text-xs">{copy.todayJap}</small>
+            <strong className="mt-1 block tabular-nums text-2xl font-bold text-[#F8E2B1] lg:text-3xl">
+              {formatIndianNumber(mantraStats.todayJap)}
+            </strong>
+            <small className="hidden text-xs text-[#C8B296] lg:block">इस मंत्र के जप</small>
+          </div>
+
+          <div className="rounded-2xl border border-[#4C3B28] bg-[#1E1710]/94 p-3.5 text-center lg:p-5 lg:text-left">
+            <small className="block text-[11px] text-[#C8B296] lg:text-xs">{copy.totalJap}</small>
+            <strong className="mt-1 block tabular-nums text-2xl font-bold text-[#F8E2B1] lg:text-3xl">
+              {formatIndianNumber(mantraStats.totalJap)}
+            </strong>
+            <small className="hidden text-xs text-[#C8B296] lg:block">इस मंत्र का कुल योग</small>
+          </div>
+
+          <div className="rounded-2xl border border-[#4C3B28] bg-[#1E1710]/94 p-3.5 text-center lg:p-5 lg:text-left">
+            <small className="block text-[11px] text-[#C8B296] lg:text-xs">
+              {copy.completedMalasLabel}
+            </small>
+            <strong className="mt-1 block tabular-nums text-2xl font-bold text-[#F8E2B1] lg:text-3xl">
+              {formatIndianNumber(mantraStats.completedMalas)}
+            </strong>
+            <small className="hidden text-xs text-[#C8B296] lg:block">
+              {activeJapProfile?.displayName || 'निजी ऑफ़लाइन रिकॉर्ड'}
+            </small>
+          </div>
+
+          <div className="col-span-3 hidden flex-col gap-2.5 lg:flex">
+            <Link
+              to="/shiv-jap/my-jap"
+              className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-[#8A7045] bg-[#21190F]/90 text-sm font-bold text-[#F8E2B1] transition hover:bg-[#2F2416]"
+            >
+              मेरा जप देखें →
+            </Link>
+            <Link
+              to="/shiv-jap/knowledge"
+              className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-[#8A7045] bg-[#21190F]/90 text-sm font-bold text-[#F8E2B1] transition hover:bg-[#2F2416]"
+            >
+              शिव ज्ञान →
+            </Link>
+          </div>
+        </aside>
       </main>
 
-      {/* Manual Mala + Extra Jap Bottom Sheet */}
+      {/* First-Time Optional Profile Sheet */}
+      <FirstTimeJapSheet open={sheetOpen} onClose={() => setSheetOpen(false)} />
+
+      {/* Manual Mala Entry Sheet */}
       <NativeBottomSheet
         open={showManualSheet}
         onClose={() => setShowManualSheet(false)}
-        title="मैनुअल माला / जप दर्ज करें"
+        title={copy.recordMala}
         dark
       >
-        <form onSubmit={handleSaveManual} className="space-y-3.5 text-[#FFF2DC]">
-          <p className="text-xs text-[#F4D898]">
-            चयनित मंत्र: <strong>{activeMantra.name}</strong>
-          </p>
+        <form onSubmit={handleSaveManual} className="space-y-3">
+          {manualError && (
+            <p className="rounded-xl bg-[#751D2E]/40 p-2.5 text-xs text-[#FFE5E5]">{manualError}</p>
+          )}
           <div className="grid grid-cols-2 gap-3">
-            <label className="block text-xs">
-              <span className="mb-1 block text-[#FFF2DC]/80">पूर्ण मालाएँ (×108)</span>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-[#E8D5B3]">पूर्ण माला (×108)</label>
               <input
                 type="number"
                 min={0}
                 max={1008}
                 value={manualMalas}
                 onChange={(e) => setManualMalas(e.target.value)}
-                className="h-11 w-full rounded-xl border border-[#DAB775]/35 bg-[#140E0B] px-3 text-base font-bold text-[#FFF8E6]"
+                className="min-h-[46px] w-full rounded-xl border border-[#6E563B] bg-[#261D15] px-3 text-sm text-[#FFF7DD]"
               />
-            </label>
-            <label className="block text-xs">
-              <span className="mb-1 block text-[#FFF2DC]/80">अतिरिक्त जप (0–107)</span>
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-[#E8D5B3]">अतिरिक्त जप (0–107)</label>
               <input
                 type="number"
                 min={0}
                 max={107}
                 value={manualExtra}
                 onChange={(e) => setManualExtra(e.target.value)}
-                className="h-11 w-full rounded-xl border border-[#DAB775]/35 bg-[#140E0B] px-3 text-base font-bold text-[#FFF8E6]"
+                className="min-h-[46px] w-full rounded-xl border border-[#6E563B] bg-[#261D15] px-3 text-sm text-[#FFF7DD]"
               />
-            </label>
+            </div>
           </div>
-          <div className="rounded-xl bg-[#2A1D13] px-3 py-2 text-center text-xs text-[#F4D898]">
-            कुल जोड़ा जाने वाला जप:{' '}
-            <strong className="tabular-nums">
-              {formatIndianNumber(
-                Math.max(0, Number(manualMalas || 0)) * MALA_SIZE +
-                  Math.max(0, Number(manualExtra || 0))
-              )}
-            </strong>
-          </div>
-          <label className="block text-xs">
-            <span className="mb-1 block text-[#FFF2DC]/80">तिथि</span>
+          <div>
+            <label className="mb-1 block text-xs font-semibold text-[#E8D5B3]">तिथि (IST)</label>
             <input
               type="date"
               max={getIstDateKey()}
               value={manualDate}
               onChange={(e) => setManualDate(e.target.value)}
-              className="h-11 w-full rounded-xl border border-[#DAB775]/35 bg-[#140E0B] px-3 text-sm text-[#FFF8E6]"
+              className="min-h-[46px] w-full rounded-xl border border-[#6E563B] bg-[#261D15] px-3 text-sm text-[#FFF7DD]"
             />
-          </label>
-          <label className="block text-xs">
-            <span className="mb-1 block text-[#FFF2DC]/80">टिप्पणी (वैकल्पिक)</span>
+          </div>
+          <div>
+            <label className="mb-1 block text-xs font-semibold text-[#E8D5B3]">टिप्पणी (वैकल्पिक)</label>
             <input
               type="text"
               maxLength={80}
-              placeholder="जैसे: प्रातःकालीन साधना"
               value={manualNote}
               onChange={(e) => setManualNote(e.target.value)}
-              className="h-11 w-full rounded-xl border border-[#DAB775]/35 bg-[#140E0B] px-3 text-sm text-[#FFF8E6]"
+              placeholder="प्रातः साधना"
+              className="min-h-[46px] w-full rounded-xl border border-[#6E563B] bg-[#261D15] px-3 text-sm text-[#FFF7DD]"
             />
-          </label>
-          {manualError && <p className="text-xs font-medium text-rose-400">{manualError}</p>}
+          </div>
           <button
             type="submit"
-            className="h-12 w-full rounded-xl bg-[#F4D898] text-sm font-bold text-[#241608]"
+            className="min-h-[48px] w-full rounded-full bg-gradient-to-r from-[#F6DF9C] to-[#D6AA55] text-sm font-bold text-[#241605]"
           >
-            जप सुरक्षित करें
+            जप दर्ज करें (+{formatIndianNumber(Number(manualMalas || 0) * 108 + Number(manualExtra || 0))})
           </button>
         </form>
       </NativeBottomSheet>
 
-      {/* Haptics, Audio & 3D Quality Settings Sheet */}
+      {/* Settings Bottom Sheet */}
       <NativeBottomSheet
         open={showSettings}
         onClose={() => setShowSettings(false)}
-        title="जप एवं कंपन सेटिंग्स"
+        title="जप सेटिंग"
         dark
       >
-        <div className="space-y-4 text-[#FFF2DC]">
-          <div>
-            <div className="mb-2 text-xs font-semibold text-[#F4D898]">
-              कंपन तीव्रता (Vibration / Haptics)
+        <div className="space-y-4">
+          <div className="flex items-center justify-between rounded-xl border border-[#4C3B28] bg-[#241A12] p-3">
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#F8E2B1]">
+              <Box className="h-4 w-4 text-[#EFA04A]" />
+              <span>3D WebGL माला दृश्य (वैकल्पिक)</span>
             </div>
-            <div className="grid grid-cols-4 gap-2">
-              {([
-                ['off', 'बंद'],
-                ['light', 'हल्का'],
-                ['normal', 'सामान्य'],
-                ['strong', 'गहरा'],
-              ] as Array<[HapticStrength, string]>).map(([mode, label]) => (
-                <button
-                  key={mode}
-                  type="button"
-                  onClick={() => updateHapticPrefs({ strength: mode })}
-                  className={`rounded-xl border py-2 text-xs font-semibold ${
-                    hapticPrefs.strength === mode
-                      ? 'border-[#F4D898] bg-[#452F1A] text-[#F4D898]'
-                      : 'border-[#DAB775]/25 bg-[#17120F] text-[#FFF2DC]/80'
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-            {!supportsVibration() && (
-              <p className="mt-1.5 text-[11px] text-[#FFF2DC]/60">
-                इस ब्राउज़र/डिवाइस पर हार्डवेयर कंपन समर्थित नहीं है (iPhone Safari सहित) — दृश्य प्रतिक्रिया चालू रहेगी।
-              </p>
-            )}
+            <button
+              type="button"
+              onClick={() => setUse3DMode((v) => !v)}
+              className={`min-h-[34px] rounded-full px-3.5 text-xs font-bold ${
+                use3DMode ? 'bg-[#EFA04A] text-[#17120F]' : 'border border-[#755C3D] text-[#C8B296]'
+              }`}
+            >
+              {use3DMode ? 'चालू' : 'फ़ोटो माला'}
+            </button>
           </div>
 
-          <label className="flex items-center justify-between rounded-xl border border-[#DAB775]/25 bg-[#17120F] px-3 py-2.5 text-sm">
-            <span>केवल 108 पूर्ण होने पर कंपन</span>
-            <input
-              type="checkbox"
-              checked={hapticPrefs.completionOnly}
-              onChange={(e) => updateHapticPrefs({ completionOnly: e.target.checked })}
-              className="h-4 w-4 accent-[#F4D898]"
-            />
-          </label>
+          {supportsVibration() && (
+            <div className="rounded-xl border border-[#4C3B28] bg-[#241A12] p-3">
+              <p className="mb-2 text-xs font-semibold text-[#C8B296]">स्पर्श कंपन (Haptics)</p>
+              <div className="grid grid-cols-3 gap-2">
+                {(['light', 'normal', 'strong'] as HapticStrength[]).map((st) => (
+                  <button
+                    key={st}
+                    type="button"
+                    onClick={() => updateHapticPrefs({ strength: st })}
+                    className={`min-h-[36px] rounded-lg text-xs font-bold ${
+                      hapticPrefs.strength === st
+                        ? 'bg-[#E3BC72] text-[#1C140B]'
+                        : 'border border-[#4C3B28] text-[#C8B296]'
+                    }`}
+                  >
+                    {st === 'light' ? 'हल्का' : st === 'normal' ? 'मध्यम' : 'स्पष्ट'}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
-          <label className="flex items-center justify-between rounded-xl border border-[#DAB775]/25 bg-[#17120F] px-3 py-2.5 text-sm">
-            <span>सौम्य घंटी / जप ध्वनि</span>
-            <input
-              type="checkbox"
-              checked={hapticPrefs.soundEnabled}
-              onChange={(e) => updateHapticPrefs({ soundEnabled: e.target.checked })}
-              className="h-4 w-4 accent-[#F4D898]"
-            />
-          </label>
-
-          <div>
-            <div className="mb-2 text-xs font-semibold text-[#F4D898]">3D रुद्राक्ष माला गुणवत्ता</div>
-            <div className="grid grid-cols-4 gap-2">
-              {([
-                ['high', 'उच्च'],
-                ['standard', 'मानक'],
-                ['low', 'कम'],
-                ['2d', '2D'],
-              ] as Array<[QualityTier, string]>).map(([tier, label]) => (
-                <button
-                  key={tier}
-                  type="button"
-                  onClick={() => setQuality(tier)}
-                  className={`rounded-xl border py-2 text-xs font-semibold ${
-                    quality === tier
-                      ? 'border-[#F4D898] bg-[#452F1A] text-[#F4D898]'
-                      : 'border-[#DAB775]/25 bg-[#17120F] text-[#FFF2DC]/80'
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
+          <div className="rounded-xl border border-[#4C3B28] bg-[#241A12] p-3">
+            <label className="mb-1.5 block text-xs font-semibold text-[#E8D5B3]">
+              नया निजी मंत्र जोड़ें
+            </label>
+            <div className="flex gap-2">
+              <input
+                type="text"
+                value={customMantraName}
+                onChange={(e) => setCustomMantraName(e.target.value)}
+                placeholder="अपना मंत्र लिखें"
+                maxLength={50}
+                className="min-h-[40px] flex-1 rounded-lg border border-[#6E563B] bg-[#18120C] px-3 text-sm text-[#FFF7DD]"
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  if (customMantraName.trim()) {
+                    addCustomMantra(customMantraName.trim());
+                    setCustomMantraName('');
+                    showNotice('नया मंत्र जोड़ा गया।');
+                  }
+                }}
+                className="min-h-[40px] rounded-lg bg-[#E3BC72] px-3.5 text-xs font-bold text-[#1C140B]"
+              >
+                जोड़ें
+              </button>
             </div>
           </div>
+
+          <button
+            type="button"
+            onClick={handleReset}
+            className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#751D2E] bg-[#751D2E]/25 text-xs font-bold text-[#FFD5D5]"
+          >
+            <RotateCcw className="h-4 w-4" />
+            <span>केवल अधूरी माला रीसेट करें</span>
+          </button>
         </div>
       </NativeBottomSheet>
     </div>

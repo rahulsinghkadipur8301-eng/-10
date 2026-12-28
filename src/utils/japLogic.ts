@@ -62,6 +62,8 @@ export interface MantraBreakdown {
   totalJap: number;
   completedMalas: number;
   remainingJap: number;
+  /** Exact bead position shown on the 108-bead mala: 0 at 0, 108 at exact 108/216 boundary, 1 at 109. */
+  displayBead: number;
   todayJap: number;
   todayCompletedMalas: number;
   weekJap: number;
@@ -70,6 +72,12 @@ export interface MantraBreakdown {
   manualJap: number;
   digitalCompletedMalas: number;
   manualCompletedMalas: number;
+}
+
+export function getDisplayBead(total: number): number {
+  if (!Number.isFinite(total) || total <= 0) return 0;
+  const safe = Math.floor(total);
+  return safe % MALA_SIZE || MALA_SIZE;
 }
 
 export interface OverallJapStats {
@@ -138,7 +146,7 @@ export function recordSingleTap(
   mantraId: string,
   now: Date = new Date(),
   synced: boolean = false
-): { nextState: JapLedgerState; completedMala: boolean; newEvent: JapEvent; mantraTotalJap: number; remainingJap: number; completedMalasForMantra: number } {
+): { nextState: JapLedgerState; completedMala: boolean; newEvent: JapEvent; mantraTotalJap: number; remainingJap: number; displayBead: number; completedMalasForMantra: number } {
   const prevTotal = getMantraTotalJap(state, mantraId);
   const event: JapEvent = {
     eventId: createEventId('tap'),
@@ -159,6 +167,7 @@ export function recordSingleTap(
     newEvent: event,
     mantraTotalJap: nextTotal,
     remainingJap: nextTotal % MALA_SIZE,
+    displayBead: getDisplayBead(nextTotal),
     completedMalasForMantra: Math.floor(nextTotal / MALA_SIZE),
     nextState: {
       ...state,
@@ -504,6 +513,7 @@ export function computeOverallJapStats(
       totalJap: safeTotal,
       completedMalas: mCompleted,
       remainingJap: mRemaining,
+      displayBead: getDisplayBead(safeTotal),
       todayJap: safeToday,
       todayCompletedMalas: mTodayCompleted,
       weekJap: safeWeek,
@@ -562,6 +572,7 @@ export function getMantraBreakdown(
       totalJap: 0,
       completedMalas: 0,
       remainingJap: 0,
+      displayBead: 0,
       todayJap: 0,
       todayCompletedMalas: 0,
       weekJap: 0,

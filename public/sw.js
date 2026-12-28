@@ -1,8 +1,8 @@
-/* Service Worker — Dimple Singh – Ward 10
+/* Service Worker — Dimple Singh | Nagarsevak · Ward 10
  * Versioned offline application shell & revisioned public bundle precaching.
  * SECURITY: NEVER caches /admin, /api/*, auth, or civic PII endpoints.
  */
-const APP_VERSION = 'ds-ward10-v2.0.0';
+const APP_VERSION = 'ds-ward10-v3.0.0';
 const STATIC_CACHE = `${APP_VERSION}-static`;
 const RUNTIME_CACHE = `${APP_VERSION}-runtime`;
 
@@ -21,13 +21,39 @@ const BASE_PRECACHE_URLS = [
   '/icons/icon-512.png',
   '/icons/icon-maskable-192.png',
   '/icons/icon-maskable-512.png',
-  '/images/dimple-portrait.webp',
-  '/images/group-photo.webp',
-  '/images/raksha-bandhan.webp',
-  '/images/welcome-ceremony.webp',
-  '/images/temple.webp',
-  '/images/radha.webp',
-  '/images/ram.webp',
+  '/fonts/Eczar-Bold.ttf',
+  '/fonts/NotoSansDevanagari-Regular.ttf',
+  '/fonts/NotoSansDevanagari-Bold.ttf',
+  '/assets/portrait.webp',
+  '/assets/bead.webp',
+  '/assets/shrine.jpg',
+  '/assets/shrine-mobile.jpg',
+  '/assets/temple.webp',
+  '/assets/radha.webp',
+  '/assets/ram.webp',
+  '/assets/group.webp',
+  '/assets/rakhi.webp',
+  '/assets/welcome.webp',
+  '/assets/flow/01.webp',
+  '/assets/flow/02.webp',
+  '/assets/flow/03.webp',
+  '/assets/flow/04.webp',
+  '/assets/flow/05.webp',
+  '/assets/flow/06.webp',
+  '/assets/flow/07.webp',
+  '/assets/flow/08.webp',
+  '/assets/flow/09.webp',
+  '/assets/flow/10.webp',
+  '/assets/flow/11.webp',
+  '/assets/flow/12.webp',
+  '/assets/flow/13.webp',
+  '/assets/flow/14.webp',
+  '/assets/flow/15.webp',
+  '/assets/flow/16.webp',
+  '/assets/flow/17.webp',
+  '/assets/flow/18.webp',
+  '/assets/flow/19.webp',
+  '/assets/flow/20.webp',
 ];
 
 const SENSITIVE_PATH_PATTERNS = [
@@ -49,11 +75,13 @@ self.addEventListener('install', (event) => {
         if (res.ok) {
           const data = await res.json();
           if (Array.isArray(data.urls)) {
-            dynamicUrls = data.urls.filter((u) => typeof u === 'string' && u.startsWith('/') && !/admin/i.test(u));
+            dynamicUrls = data.urls.filter(
+              (u) => typeof u === 'string' && u.startsWith('/') && !/admin/i.test(u)
+            );
           }
         }
       } catch {
-        // Safe in dev mode when precache-manifest.json is not emitted
+        // Safe in dev mode when precache-manifest.json is absent
       }
       const allUrls = Array.from(new Set([...BASE_PRECACHE_URLS, ...dynamicUrls]));
       await Promise.allSettled(
@@ -99,7 +127,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
 
-  // Never cache sensitive/admin/api/auth requests
   if (url.origin === self.location.origin && isSensitiveRequest(url)) {
     event.respondWith(
       fetch(request).catch(
@@ -116,11 +143,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Never cache cross-origin auth/Firestore API traffic
-  if (
-    url.hostname.endsWith('googleapis.com') &&
-    !url.hostname.startsWith('fonts.')
-  ) {
+  if (url.hostname.endsWith('googleapis.com') && !url.hostname.startsWith('fonts.')) {
     return;
   }
 
@@ -139,7 +162,7 @@ self.addEventListener('fetch', (event) => {
           const cached = await caches.match('/index.html');
           if (cached) return cached;
           return new Response(
-            '<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dimple Singh – Ward 10</title><style>body{font-family:sans-serif;background:#FFF7E6;color:#30221E;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;text-align:center;padding:24px}</style></head><body><div><h1>ऑफ़लाइन मोड</h1><p>इंटरनेट कनेक्शन उपलब्ध नहीं है। कृपया पुन: प्रयास करें।</p></div></body></html>',
+            '<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dimple Singh | Nagarsevak · Ward 10</title><style>body{font-family:sans-serif;background:#071E35;color:#FFF7DD;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;text-align:center;padding:24px}</style></head><body><div><h1>ऑफ़लाइन मोड</h1><p>इंटरनेट कनेक्शन उपलब्ध नहीं है। कृपया पुन: प्रयास करें।</p></div></body></html>',
             { headers: { 'Content-Type': 'text/html; charset=utf-8' } }
           );
         })
@@ -147,34 +170,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Google Fonts: Cache-first
-  if (
-    url.origin === 'https://fonts.googleapis.com' ||
-    url.origin === 'https://fonts.gstatic.com'
-  ) {
-    event.respondWith(
-      caches.open(RUNTIME_CACHE).then(async (cache) => {
-        const cached = await cache.match(request);
-        if (cached) return cached;
-        try {
-          const res = await fetch(request);
-          if (res.ok || res.type === 'opaque') {
-            cache.put(request, res.clone());
-          }
-          return res;
-        } catch {
-          return cached || Response.error();
-        }
-      })
-    );
-    return;
-  }
-
-  // Public same-origin static assets: Stale-while-revalidate (strictly excluding admin)
+  // Public same-origin static assets & fonts: Stale-while-revalidate
   if (url.origin === self.location.origin) {
     const isStaticAsset =
-      /\.(js|mjs|css|webp|png|jpg|jpeg|svg|ico|woff2?|webmanifest|json)$/i.test(url.pathname) ||
+      /\.(js|mjs|css|webp|png|jpg|jpeg|svg|ico|ttf|woff2?|webmanifest|json)$/i.test(url.pathname) ||
       url.pathname.startsWith('/assets/') ||
+      url.pathname.startsWith('/fonts/') ||
       url.pathname.startsWith('/images/') ||
       url.pathname.startsWith('/icons/') ||
       url.pathname.startsWith('/branding/');

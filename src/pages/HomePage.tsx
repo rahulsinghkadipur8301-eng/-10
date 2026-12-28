@@ -1,251 +1,288 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Users, ChevronRight, Bell, ShieldCheck } from 'lucide-react';
+import { Users, Flame, ChevronRight, Bell, Pause, Play, ArrowRight } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { UI_COPY } from '../data/translations';
-import { GALLERY_PHOTOS } from '../data/content';
 import { PWAInstallBanner } from '../components/PWAInstallBanner';
+import { SiteFooter } from '../components/SiteFooter';
 
-export const HomePage: React.FC = () => {
+interface HomePageProps {
+  wallPaused: boolean;
+  onToggleWall: () => void;
+}
+
+const HOME_PREVIEW_PHOTOS = [
+  { id: 'g-group', src: '/assets/group.webp' },
+  { id: 'g-raksha', src: '/assets/rakhi.webp' },
+  { id: 'g-welcome', src: '/assets/welcome.webp' },
+];
+
+export const HomePage: React.FC<HomePageProps> = ({ wallPaused, onToggleWall }) => {
   const { language, notices } = useApp();
   const copy = UI_COPY[language];
-  const personalPhotos = GALLERY_PHOTOS.filter((p) => p.domain === 'personal').slice(0, 3);
 
   return (
-    <main className="bg-[#FFF7E6] animate-ds-fade">
-      {/* HERO — Exact Reference 03 warm ivory & saffron wave framing, balanced across desktop & mobile */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#FFF9EE] via-[#FFF4DF] to-[#F7E3BE]">
-        {/* Top subtle saffron edge accent */}
+    <main className="relative z-10 min-h-[100dvh] bg-transparent">
+      {/* HERO: 3 reserved grid columns on desktop (identity | isolated portrait | CTAs).
+          Strictly stacked on mobile/tablet (<lg / <900px) so ZERO text overlaps portrait. */}
+      <section className="relative flex min-h-[calc(100svh-var(--wall-top)-var(--ds-nav-h))] flex-col justify-end overflow-x-clip lg:min-h-[calc(100svh-var(--wall-top))]">
+        {/* Subtle bottom atmospheric grounding behind portrait base only */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#F28C18]/18 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-20 bottom-4 h-64 w-64 rounded-full bg-[#F5B041]/14 blur-3xl"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#071E35]/78 via-[#071E35]/35 to-transparent"
         />
 
-        <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-end gap-4 px-4 pt-5 sm:px-6 md:grid-cols-12 md:gap-8 md:pt-8">
-          {/* Brand Title Block (desktop left, mobile compact centered) */}
-          <div className="z-10 flex flex-col justify-center pb-2 text-center md:col-span-6 md:self-center md:pb-12 md:text-left lg:col-span-5">
-            <h1 className="text-[2.15rem] leading-[1.08] font-extrabold tracking-tight text-[#590C16] sm:text-5xl lg:text-[3.4rem]">
+        <div className="relative mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 items-center gap-2.5 px-4 pt-3 pb-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_minmax(0,1fr)] lg:items-end lg:gap-4 lg:px-10 lg:pt-4 lg:pb-0">
+          {/* Column 1: Identity */}
+          <div className="z-20 flex flex-col items-center justify-center text-center lg:self-center lg:pb-14">
+            <div className="inline-flex items-center gap-2.5 text-sm font-bold tracking-wide text-[#EFA04A] drop-shadow-[0_2px_8px_rgba(7,30,53,0.95)] sm:text-base lg:text-lg">
+              <span className="h-[1px] w-6 bg-[#EFA04A]" aria-hidden="true" />
+              <span>{copy.roleKicker}</span>
+              <span className="h-[1px] w-6 bg-[#EFA04A]" aria-hidden="true" />
+            </div>
+
+            <h1 className="font-display-eczar ds-hero-shadow mt-2 text-[clamp(2.55rem,6vw,4.9rem)] leading-[1.08] font-bold tracking-[-0.015em] text-[#FFF7DD]">
               {copy.brandName}
             </h1>
-            <p className="mt-2 text-base font-bold text-[#6E1A22] sm:text-xl">
-              {copy.brandSub}
-            </p>
-            <div className="mx-auto mt-3 h-[4px] w-28 rounded-full bg-gradient-to-r from-[#F28C18] to-[#F5B041] md:mx-0" />
-            <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-[#4E342A] sm:text-[15px] md:mx-0">
-              {copy.janSamvadDesc}
-            </p>
-          </div>
 
-          {/* Original Namaste Portrait — natural warm framing, zero face distortion/cropping */}
-          <div className="relative flex justify-center md:col-span-6 md:justify-end lg:col-span-7">
-            <div className="relative w-full max-w-[340px] sm:max-w-[410px] md:max-w-[470px] lg:max-w-[520px]">
-              <img
-                src="/images/dimple-portrait.webp"
-                alt={copy.portraitAlt}
-                width={520}
-                height={520}
-                className="relative z-10 block aspect-[4/4] w-full rounded-t-3xl object-cover object-top shadow-[0_12px_32px_rgba(89,12,22,0.12)] md:aspect-[5/4.4] md:rounded-t-[2rem]"
-              />
+            <p className="mt-1.5 text-base font-bold text-[#FFF7DD] drop-shadow-[0_2px_10px_rgba(7,30,53,0.9)] sm:text-lg lg:text-xl">
+              {copy.wardLabel}
+            </p>
+
+            {/* Subtle rotating civic line */}
+            <div className="relative mt-3 h-7 w-full max-w-xs overflow-hidden text-sm font-semibold text-[#F3C48D] sm:text-base">
+              <span className="ds-rotator-item absolute inset-0 flex items-center justify-center">
+                {copy.rotatorLine1}
+              </span>
+              <span className="ds-rotator-item-delay absolute inset-0 flex items-center justify-center opacity-0">
+                {copy.rotatorLine2}
+              </span>
             </div>
           </div>
-        </div>
 
-        {/* Flowing saffron bottom wave matching Reference 03 */}
-        <svg
-          viewBox="0 0 1440 72"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-          className="relative z-20 -mt-1 block h-8 w-full sm:h-11"
-        >
-          <path
-            d="M0,28 C280,68 580,-10 920,34 C1140,62 1320,24 1440,36 L1440,72 L0,72 Z"
-            fill="#F28C18"
-            opacity="0.88"
-          />
-          <path
-            d="M0,44 C320,8 680,76 1040,42 C1220,26 1360,52 1440,48 L1440,72 L0,72 Z"
-            fill="#FFF7E6"
-          />
-        </svg>
-      </section>
-
-      {/* Mobile Prominent Install Button Banner (auto-hides in standalone mode) */}
-      <div className="mx-auto max-w-6xl px-4 pt-4 sm:px-6">
-        <PWAInstallBanner />
-      </div>
-
-      {/* EQUAL-HEIGHT FLAGSHIP PORTAL CARDS (Jan Samvad & Shiv Charcha) */}
-      <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
-        <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2">
-          {/* Card 1: जनसंवाद (Civic Assistance) */}
-          <div className="flex h-full flex-col items-center justify-between rounded-[24px] border-2 border-[#780A1B]/18 bg-gradient-to-b from-[#FFFDF8] to-[#F9ECD5] p-6 text-center shadow-[0_6px_22px_rgba(89,12,22,0.06)] transition hover:shadow-[0_10px_28px_rgba(89,12,22,0.11)] sm:p-8">
-            <div className="flex flex-col items-center">
-              <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-[#780A1B]/10 text-[#780A1B]">
-                <Users className="h-7 w-7 stroke-[2]" />
-              </div>
-              <h2 className="text-3xl font-extrabold text-[#590C16] sm:text-4xl">
-                {copy.janSamvadTitle}
-              </h2>
-              <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#5B3E31]">
-                {copy.janSamvadDesc}
-              </p>
-            </div>
-            <Link
-              to="/jan-samvad"
-              className="mt-6 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#780A1B] px-7 py-3 text-base font-bold text-[#FFF7E6] shadow-md transition hover:bg-[#590C16]"
-            >
-              <span>{copy.janSamvadCta}</span>
-              <ChevronRight className="h-5 w-5" />
-            </Link>
-          </div>
-
-          {/* Card 2: शिव चर्चा (Devotional — honest CTAs pointing directly to real Puja, Knowledge & Naam Jap) */}
-          <div className="relative flex h-full min-h-[260px] flex-col justify-between overflow-hidden rounded-[24px] bg-[#1E1510] p-6 text-[#FFF2DC] shadow-[0_10px_28px_rgba(23,18,15,0.22)] sm:p-8">
-            <img
-              src="/images/temple.webp"
-              alt=""
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 h-full w-full scale-x-[-1] object-cover object-left opacity-80"
-            />
+          {/* Column 2: Centered Isolated Original Transparent Portrait (NEVER overlapped by text) */}
+          <div className="relative z-10 flex w-full items-end justify-center self-end">
+            {/* Soft radial warmth solely behind shoulders — keeps original face lighting untouched */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#17120F]/92 via-[#17120F]/72 to-[#17120F]/35"
+              className="pointer-events-none absolute bottom-6 h-[68%] w-[82%] max-w-[460px] rounded-full bg-[#EFA04A]/14 blur-3xl"
             />
+            <img
+              src="/assets/portrait.webp"
+              alt={copy.portraitAlt}
+              fetchPriority="high"
+              className="portrait-bottom-blend relative z-10 block h-auto w-[min(86%,390px)] max-h-[42svh] object-contain object-bottom lg:w-full lg:max-h-[calc(100svh-var(--wall-top)-12px)] lg:max-w-[540px]"
+            />
+          </div>
 
-            <div className="relative z-10 flex h-full flex-col justify-between">
-              <div className="max-w-sm">
-                <h2 className="font-devotional text-3xl font-extrabold text-[#F4D898] sm:text-4xl">
-                  {copy.shivCharchaTitle}
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#FFF2DC]/90">
-                  {copy.shivCharchaDesc}
+          {/* Column 3: Civic Jan Samvad & Shiv Jap Actions */}
+          <div className="z-20 flex flex-col items-center justify-center pb-2 text-center lg:self-center lg:pb-14">
+            <div className="hidden items-center gap-2.5 text-sm font-bold text-[#EFA04A] lg:inline-flex lg:text-base">
+              <span className="h-[1px] w-6 bg-[#EFA04A]" aria-hidden="true" />
+              <span>{copy.rotatorLine1}</span>
+              <span className="h-[1px] w-6 bg-[#EFA04A]" aria-hidden="true" />
+            </div>
+
+            <h2 className="font-display-eczar ds-hero-shadow mt-1 hidden text-[clamp(2.1rem,4vw,3.9rem)] leading-[1.1] font-bold text-[#FFF7DD] lg:block">
+              {copy.janSamvadTitle}
+            </h2>
+
+            <p className="mt-2 hidden max-w-[290px] text-sm font-semibold leading-relaxed text-[#FFF7DD]/92 drop-shadow-[0_2px_10px_rgba(7,30,53,0.9)] lg:block lg:text-base">
+              {copy.janSamvadHeroNote}
+            </p>
+
+            <div className="mt-1.5 flex w-full max-w-md flex-nowrap items-center justify-center gap-2.5 sm:flex-wrap sm:gap-3 lg:mt-5">
+              <Link
+                to="/jan-samvad"
+                className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#EFA04A] px-4 text-sm font-bold text-[#071E35] shadow-[0_8px_24px_rgba(7,30,53,0.45)] transition hover:bg-[#f6b164] sm:min-h-[52px] sm:flex-initial sm:gap-2 sm:px-6 sm:text-base"
+              >
+                <span>{copy.janSamvadCta}</span>
+                <ChevronRight className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
+              </Link>
+              <Link
+                to="/shiv-jap"
+                className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#FFF7DD]/75 bg-[#071E35]/80 px-4 text-sm font-bold text-[#FFF7DD] transition hover:bg-[#071E35] sm:min-h-[52px] sm:flex-initial sm:gap-2 sm:px-6 sm:text-base"
+              >
+                <Flame className="h-4 w-4 shrink-0 text-[#EFA04A]" />
+                <span>{copy.navShivJap}</span>
+              </Link>
+            </div>
+
+            <button
+              type="button"
+              onClick={onToggleWall}
+              aria-pressed={wallPaused}
+              className="mt-2 inline-flex min-h-[38px] items-center gap-2 rounded-full border border-[#FFF7DD]/35 bg-[#071E35]/78 px-4 text-xs font-semibold text-[#FFF7DD]/92 transition hover:bg-[#071E35] lg:mt-3 lg:min-h-[40px]"
+            >
+              {wallPaused ? <Play className="h-3.5 w-3.5 text-[#EFA04A]" /> : <Pause className="h-3.5 w-3.5 text-[#EFA04A]" />}
+              <span>{wallPaused ? copy.playWall : copy.pauseWall}</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* BELOW-THE-FOLD SECTIONS over the slightly faded GlobalPhotoWall */}
+      <div className="relative z-10 mx-auto max-w-6xl space-y-10 px-4 pt-10 pb-8 sm:px-6 lg:space-y-12 lg:pt-14">
+
+        {/* PWA Install Banner (auto-hidden when installed) */}
+        <PWAInstallBanner />
+
+        {/* Section 1: Flagship Services (Jan Samvad & Shiv Jap) */}
+        <section>
+          <div className="mb-5 flex items-end justify-between gap-3">
+            <div>
+              <p className="text-xs font-bold tracking-widest text-[#EFA04A] uppercase">
+                {copy.wardLabel}
+              </p>
+              <h2 className="font-display-eczar mt-1 text-3xl font-bold text-[#FFF7DD] drop-shadow-[0_2px_10px_rgba(7,30,53,0.85)] sm:text-4xl">
+                {language === 'en' ? 'Services' : 'सेवाएँ'}
+              </h2>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2">
+            {/* Jan Samvad Civic Card */}
+            <article className="flex h-full flex-col justify-between rounded-[24px] border border-[#071E35]/12 bg-[#FBF8F0]/96 p-6 text-[#282522] shadow-[0_14px_38px_rgba(4,16,30,0.34)] sm:p-8">
+              <div>
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#751D2E]/10 text-[#751D2E]">
+                  <Users className="h-6 w-6" />
+                </div>
+                <h3 className="font-display-eczar text-3xl font-bold text-[#071E35]">
+                  {copy.janSamvadTitle}
+                </h3>
+                <p className="mt-2.5 max-w-md text-sm leading-relaxed text-[#4E463F] sm:text-[15px]">
+                  {copy.janSamvadDesc}
                 </p>
               </div>
-
-              <div className="mt-6 flex flex-wrap gap-2.5">
+              <div className="mt-6">
                 <Link
-                  to="/shiv-charcha/jap"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#F4D898] px-5 py-2 text-sm font-bold text-[#221506] shadow transition hover:bg-[#ffe7b3]"
+                  to="/jan-samvad"
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#751D2E] px-6 text-sm font-bold text-[#FFF7DD] shadow-md transition hover:bg-[#5b1523]"
+                >
+                  <span>{copy.janSamvadCta}</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </article>
+
+            {/* Shiv Jap Devotional Card (NO Jal Abhishek) */}
+            <article className="relative flex h-full min-h-[250px] flex-col justify-between overflow-hidden rounded-[24px] border border-[#E3BC72]/35 bg-[#18120C] p-6 text-[#FFF7DD] shadow-[0_14px_38px_rgba(4,16,30,0.42)] sm:p-8">
+              <img
+                src="/assets/shrine.jpg"
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-70"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#14100C]/95 via-[#14100C]/78 to-[#14100C]/35"
+              />
+              <div className="relative z-10">
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E3BC72]/18 text-[#F8E2B1]">
+                  <Flame className="h-6 w-6" />
+                </div>
+                <h3 className="font-display-eczar text-3xl font-bold text-[#F8E2B1]">
+                  {copy.shivJapTitle}
+                </h3>
+                <p className="mt-2.5 max-w-md text-sm leading-relaxed text-[#FFF7DD]/88 sm:text-[15px]">
+                  {copy.shivJapDesc}
+                </p>
+              </div>
+              <div className="relative z-10 mt-6 flex flex-wrap gap-2.5">
+                <Link
+                  to="/shiv-jap/jap"
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-gradient-to-r from-[#F6DF9C] to-[#D6AA55] px-6 text-sm font-bold text-[#241605] shadow-md transition hover:brightness-105"
                 >
                   <span>{copy.startNaamJap}</span>
-                  <ChevronRight className="h-4 w-4" />
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
-                  to="/shiv-charcha/puja"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#F4D898]/60 bg-[#2C1E14]/95 px-4 py-2 text-sm font-semibold text-[#FFF2DC] transition hover:bg-[#3e2b1d]"
-                >
-                  <span>{copy.openPuja}</span>
-                </Link>
-                <Link
-                  to="/shiv-charcha/knowledge"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#FFF7E6] px-4 py-2 text-sm font-semibold text-[#590C16] transition hover:bg-[#f6e8ce]"
+                  to="/shiv-jap/knowledge"
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#F8E2B1]/55 bg-[#14100C]/70 px-5 text-sm font-bold text-[#FFF7DD] transition hover:bg-[#2A2015]"
                 >
                   <span>{copy.openKnowledge}</span>
                 </Link>
               </div>
-            </div>
+            </article>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* GALLERY PREVIEW (Localized Titles, Captions & Alt Text) */}
-      <section className="mx-auto max-w-6xl px-4 pb-8 sm:px-6">
-        <div className="mb-4 flex items-end justify-between gap-3">
-          <div>
-            <h2 className="text-2xl font-extrabold text-[#590C16]">{copy.galleryTitle}</h2>
-            <p className="mt-0.5 text-xs text-[#6B4A3A]">{copy.gallerySub}</p>
-          </div>
-          <Link
-            to="/gallery"
-            className="inline-flex shrink-0 items-center gap-1 text-sm font-bold text-[#780A1B] hover:underline"
-          >
-            <span>{copy.viewAllGallery}</span>
-            <ChevronRight className="h-4 w-4" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          {personalPhotos.map((photo) => {
-            const loc = copy.galleryItems[photo.id];
-            return (
-              <Link
-                key={photo.id}
-                to="/gallery"
-                className="group overflow-hidden rounded-2xl border border-[#780A1B]/12 bg-[#FFFDF8] shadow-sm transition hover:shadow-md"
-              >
-                <div className="aspect-[16/10] w-full overflow-hidden bg-[#F9ECD5]">
-                  <img
-                    src={photo.src}
-                    alt={loc?.alt || photo.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="p-3.5">
-                  <h3 className="text-sm font-bold text-[#590C16]">{loc?.title || photo.title}</h3>
-                  <p className="mt-0.5 line-clamp-2 text-xs text-[#6B4A3A]">
-                    {loc?.caption || photo.caption}
-                  </p>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* PUBLIC NOTICES */}
-      {notices.length > 0 && (
-        <section className="mx-auto max-w-6xl px-4 pb-8 sm:px-6">
-          <div className="rounded-2xl border border-[#780A1B]/15 bg-[#FFFDF8] p-5">
-            <div className="mb-3 flex items-center gap-2 text-base font-bold text-[#590C16]">
-              <Bell className="h-4 w-4 text-[#F28C18]" />
-              <h2>{copy.publicNoticesTitle}</h2>
+        {/* Section 2: Original Ward 10 Gallery Preview */}
+        <section>
+          <div className="mb-5 flex items-end justify-between gap-3">
+            <div>
+              <h2 className="font-display-eczar text-3xl font-bold text-[#FFF7DD] drop-shadow-[0_2px_10px_rgba(7,30,53,0.85)] sm:text-4xl">
+                {copy.galleryTitle}
+              </h2>
+              <p className="mt-1 text-sm text-[#FFF7DD]/82">{copy.gallerySub}</p>
             </div>
-            <div className="space-y-2.5">
-              {notices.slice(0, 3).map((n) => (
+            <Link
+              to="/gallery"
+              className="inline-flex min-h-[40px] shrink-0 items-center gap-1 rounded-full bg-[#FBF8F0]/14 px-4 text-sm font-bold text-[#EFA04A] transition hover:bg-[#FBF8F0]/22"
+            >
+              <span>{copy.viewAllGallery}</span>
+              <ChevronRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+            {HOME_PREVIEW_PHOTOS.map((item) => {
+              const loc = copy.galleryItems[item.id];
+              return (
+                <Link
+                  key={item.id}
+                  to="/gallery"
+                  className="group overflow-hidden rounded-[20px] border border-[#071E35]/10 bg-[#FBF8F0]/96 text-[#282522] shadow-[0_10px_28px_rgba(4,16,30,0.32)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(4,16,30,0.42)]"
+                >
+                  <div className="aspect-[16/10] w-full overflow-hidden bg-[#071E35]/10">
+                    <img
+                      src={item.src}
+                      alt={loc?.alt || ''}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top transition duration-300 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="p-4">
+                    <h3 className="text-base font-bold text-[#071E35]">
+                      {loc?.title}
+                    </h3>
+                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#5A5047]">
+                      {loc?.caption}
+                    </p>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Section 3: Public Notices */}
+        {notices.length > 0 && (
+          <section className="rounded-[24px] border border-[#071E35]/10 bg-[#FBF8F0]/96 p-6 text-[#282522] shadow-[0_12px_32px_rgba(4,16,30,0.32)] sm:p-7">
+            <div className="mb-4 flex items-center gap-2.5 text-lg font-bold text-[#071E35]">
+              <Bell className="h-5 w-5 text-[#EFA04A]" />
+              <h2 className="font-display-eczar text-2xl">{copy.publicNoticesTitle}</h2>
+            </div>
+            <div className={`grid grid-cols-1 gap-3 ${notices.length > 1 ? 'md:grid-cols-2' : ''}`}>
+              {notices.slice(0, 4).map((n) => (
                 <div
                   key={n.id}
-                  className="rounded-xl border border-[#780A1B]/10 bg-[#FFF7E6] px-4 py-3 text-sm"
+                  className="rounded-2xl border border-[#071E35]/10 bg-white px-4 py-3.5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-bold text-[#590C16]">{n.title}</span>
-                    <span className="text-[11px] font-medium text-[#7A594A]">{n.publishedAt}</span>
+                    <span className="font-bold text-[#071E35]">{n.title}</span>
+                    <span className="text-xs font-medium text-[#751D2E]">{n.publishedAt}</span>
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-[#4B352A]">{n.body}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#4E463F]">{n.body}</p>
                 </div>
               ))}
             </div>
-          </div>
-        </section>
-      )}
+          </section>
+        )}
+      </div>
 
-      {/* FOOTER */}
-      <footer className="border-t border-[#780A1B]/15 bg-[#F9ECD5] px-4 py-6 text-center text-xs text-[#5B3E31] sm:px-6">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 sm:flex-row sm:text-left">
-          <div className="flex items-center gap-2.5">
-            <img
-              src="/branding/BJP_Original_Logo.svg"
-              alt="BJP Official Logo"
-              className="h-7 w-7 object-contain"
-            />
-            <div>
-              <div className="font-bold text-[#590C16]">{copy.footerRights}</div>
-              <div className="mt-0.5 text-[11px] text-[#6B4A3A]">{copy.privacyNote}</div>
-            </div>
-          </div>
-          <Link
-            to="/admin"
-            className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#6B4A3A] hover:text-[#590C16]"
-          >
-            <ShieldCheck className="h-3.5 w-3.5" />
-            <span>Admin</span>
-          </Link>
-        </div>
-      </footer>
+      {/* Proper Full-Width Footer */}
+      <SiteFooter />
     </main>
   );
 };

@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {display,apply,emptySnapshot,manualDelta,localDay} from './jap-core.mjs';
+let s=emptySnapshot();
+for(let i=1;i<=67;i++)s=apply(s,{type:'chant',delta:1,eventId:'c'+i});
+s=JSON.parse(JSON.stringify(s)); // exact serialized snapshot resume
+assert.deepEqual(display(s.total),{total:67,malas:0,remainder:67,bead:67});
+for(let i=68;i<=108;i++)s=apply(s,{type:'chant',delta:1,eventId:'c'+i});
+assert.deepEqual(display(s.total),{total:108,malas:1,remainder:0,bead:108});
+s=apply(s,{type:'chant',delta:1,eventId:'c109'});
+assert.equal(display(s.total).bead,1);
+assert.equal(display(s.total).malas,1);
+s=apply(s,{type:'undo',delta:-1,eventId:'u1',reversesEventId:'c109'});
+assert.equal(display(s.total).bead,108);
+s=apply(s,{type:'manual',delta:manualDelta(1,2),eventId:'m1'});
+assert.equal(display(s.total).malas,2);
+assert.equal(display(s.total).bead,2);
+assert.throws(()=>apply(s,{type:'undo',delta:-1,eventId:'u2',reversesEventId:'fake'}));
+assert.throws(()=>manualDelta(1,108));
+assert.equal(display(0).bead,0);
+assert.equal(display(215).bead,107);
+assert.equal(display(216).bead,108);
+assert.equal(localDay(new Date('2026-12-28T18:30:00Z')), '2026-12-29');
+console.log('PASS: 67 serialized resume, 108 completion, 109 next cycle, undo, manual, validation, 216 and IST day rollover.');

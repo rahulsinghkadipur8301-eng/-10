@@ -19,6 +19,7 @@ import {
   countBookedSlots,
 } from '../utils/civicLogic';
 import { QRCodeBox } from '../components/QRCodeBox';
+import { SiteFooter } from '../components/SiteFooter';
 import { isDemoModeEnabled, isPhoneOtpConfigured } from '../utils/envConfig';
 
 const CATEGORIES: { value: AssistanceCategory; label: string }[] = [
@@ -222,12 +223,13 @@ export const JanSamvadPage: React.FC = () => {
   };
 
   return (
-    <main className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 animate-ds-fade">
+    <main className="relative z-10 min-h-[100dvh] bg-transparent">
+      <div className="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-6 sm:py-10 animate-ds-fade">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-extrabold text-[#590C16]">जनसंवाद</h1>
-          <p className="text-sm text-[#5B3E31] mt-1">
+          <h1 className="font-display-eczar ds-hero-shadow text-3xl font-bold text-[#FFF7DD] sm:text-4xl">जनसंवाद</h1>
+          <p className="text-sm text-[#FFF7DD]/85 mt-1">
             वार्ड 10 के प्रत्येक निवासी के लिए समान, स्वैच्छिक और गोपनीय नागरिक सहायता मंच।
           </p>
         </div>
@@ -236,8 +238,8 @@ export const JanSamvadPage: React.FC = () => {
           onClick={speakGuidance}
           className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold border transition self-start min-h-[42px] ${
             voiceActive
-              ? 'bg-[#780A1B] text-white border-[#780A1B]'
-              : 'bg-[#FFFDF8] text-[#590C16] border-[#780A1B]/25 hover:bg-[#F9ECD5]'
+              ? 'bg-[#EFA04A] text-[#071E35] border-[#EFA04A]'
+              : 'bg-[#FBF8F0] text-[#071E35] border-[#FBF8F0]/40 hover:bg-white'
           }`}
         >
           <Volume2 className="w-4 h-4" />
@@ -283,7 +285,7 @@ export const JanSamvadPage: React.FC = () => {
             {step === 'form' ? 'स्वैच्छिक नागरिक पंजीकरण' : 'सत्यापन कोड दर्ज करें'}
           </h2>
           <p className="text-xs text-[#6B4A3A] mb-5">
-            धार्मिक नाम जप और शिव चर्चा के लिए पंजीकरण की आवश्यकता नहीं है।
+            धार्मिक नाम जप और शिव जप के लिए पंजीकरण की आवश्यकता नहीं है।
           </p>
 
           {formError && (
@@ -680,6 +682,8 @@ export const JanSamvadPage: React.FC = () => {
           )}
         </div>
       )}
+      </div>
+      <SiteFooter />
     </main>
   );
 };

@@ -60,10 +60,10 @@ export const ShivKnowledgePage: React.FC = () => {
       <header className="pt-safe sticky top-0 z-30 border-b border-[#DAB775]/25 bg-[#17120F]">
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
           <Link
-            to="/shiv-charcha"
+            to="/shiv-jap"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#DAB775]"
           >
-            <ArrowLeft className="h-4 w-4" /> शिव चर्चा
+            <ArrowLeft className="h-4 w-4" /> शिव जप
           </Link>
           <h1 className="text-lg font-bold text-[#F4D898]">शिव ज्ञान एवं पाठ</h1>
           <div className="flex items-center gap-1">
