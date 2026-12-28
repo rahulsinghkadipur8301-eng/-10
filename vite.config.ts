@@ -37,7 +37,10 @@ export default defineConfig(() => {
           const urls: string[] = [];
           if (fs.existsSync(assetsDir)) {
             for (const file of fs.readdirSync(assetsDir)) {
-              if (/\.(js|css|woff2?)$/i.test(file) && !/admin/i.test(file)) {
+              if (
+                /\.(js|css|woff2?)$/i.test(file) &&
+                !/admin|RudrakshaMala3D/i.test(file)
+              ) {
                 urls.push(`/assets/${file}`);
               }
             }

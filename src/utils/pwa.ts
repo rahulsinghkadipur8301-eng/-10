@@ -63,10 +63,20 @@ export function registerServiceWorker(
     });
   };
 
-  if (document.readyState === 'complete' || document.readyState === 'interactive') {
-    doRegister();
+  const scheduleRegister = () => {
+    const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => void })
+      .requestIdleCallback;
+    if (typeof ric === 'function') {
+      ric(doRegister, { timeout: 2500 });
+    } else {
+      window.setTimeout(doRegister, 1200);
+    }
+  };
+
+  if (document.readyState === 'complete') {
+    scheduleRegister();
   } else {
-    window.addEventListener('load', doRegister, { once: true });
+    window.addEventListener('load', scheduleRegister, { once: true });
   }
 }
 

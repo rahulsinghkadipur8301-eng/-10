@@ -191,6 +191,7 @@
   min-width: 0;
   border-right: 1px solid rgba(255, 255, 255, 0.08);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  contain: layout style;
 }
 
 .wall-tile.wide {
@@ -252,7 +253,8 @@
   animation: photoWallSlide 60s linear infinite reverse;
 }
 
-.global-photo-wall[data-paused="true"] .wall-track {
+.global-photo-wall[data-paused="true"] .wall-track,
+.global-photo-wall[data-visible="false"] .wall-track {
   animation-play-state: paused !important;
   will-change: auto;
 }
@@ -281,6 +283,7 @@
   background-repeat: no-repeat;
   filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.72));
   transition: filter 0.16s ease, transform 0.16s ease;
+  contain: layout style;
 }
 
 .photo-mala-bead-done {

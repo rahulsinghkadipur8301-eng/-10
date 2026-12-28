@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import { formatIndianNumber } from '../utils/japLogic';
 
 interface PhotoMala108Props {
@@ -16,9 +16,47 @@ interface BeadCoord {
   sizePct: number;
 }
 
+// Compute 108 bead coordinates once at module load instead of on every mount
+const BEADS_108: readonly BeadCoord[] = Array.from({ length: 108 }, (_, i) => {
+  const ring = i < 54 ? 0 : 1;
+  const j = i % 54;
+  const angle = (j / 54) * Math.PI * 2 - Math.PI / 2;
+  const r = ring === 0 ? 0.455 : 0.355;
+  return {
+    index: i + 1,
+    leftPct: (0.5 + r * Math.cos(angle)) * 100,
+    topPct: (0.5 + r * Math.sin(angle)) * 100,
+    sizePct: (ring === 0 ? 0.048 : 0.039) * 100,
+  };
+});
+
+interface MalaBeadProps {
+  bead: BeadCoord;
+  done: boolean;
+  current: boolean;
+}
+
+const MalaBead = React.memo<MalaBeadProps>(({ bead, done, current }) => (
+  <i
+    data-bead={bead.index}
+    style={{
+      left: `${bead.leftPct}%`,
+      top: `${bead.topPct}%`,
+      width: `${bead.sizePct}%`,
+      transform: 'translate(-50%, -50%)',
+    }}
+    className={`photo-mala-bead absolute aspect-square rounded-full ${
+      current ? 'photo-mala-bead-current z-20' : done ? 'photo-mala-bead-done' : ''
+    }`}
+  />
+));
+
+MalaBead.displayName = 'MalaBead';
+
 /**
  * Exact 108 individually visible beads in two concentric rings of 54,
  * textured with real photographic `/assets/bead.webp` (zero WebGL overhead).
+ * Individual beads are memoized so each chant tap only updates the changed bead(s).
  */
 export const PhotoMala108: React.FC<PhotoMala108Props> = ({
   mantraName,
@@ -27,21 +65,6 @@ export const PhotoMala108: React.FC<PhotoMala108Props> = ({
   justCompletedMala,
   onTap,
 }) => {
-  const beads = useMemo<BeadCoord[]>(() => {
-    return Array.from({ length: 108 }, (_, i) => {
-      const ring = i < 54 ? 0 : 1;
-      const j = i % 54;
-      const angle = (j / 54) * Math.PI * 2 - Math.PI / 2;
-      const r = ring === 0 ? 0.455 : 0.355;
-      return {
-        index: i + 1,
-        leftPct: (0.5 + r * Math.cos(angle)) * 100,
-        topPct: (0.5 + r * Math.sin(angle)) * 100,
-        sizePct: (ring === 0 ? 0.048 : 0.039) * 100,
-      };
-    });
-  }, []);
-
   const progressPct = Math.max(0, Math.min(100, (displayBead / 108) * 100));
   const isFull = displayBead === 108;
 
@@ -63,26 +86,18 @@ export const PhotoMala108: React.FC<PhotoMala108Props> = ({
       />
 
       {/* 108 individual photo-textured beads */}
-      <div className="absolute inset-0 z-10 pointer-events-none" aria-hidden="true">
-        {beads.map((b) => {
-          const done = b.index <= displayBead;
-          const current = displayBead > 0 && b.index === displayBead;
-          return (
-            <i
-              key={b.index}
-              data-bead={b.index}
-              style={{
-                left: `${b.leftPct}%`,
-                top: `${b.topPct}%`,
-                width: `${b.sizePct}%`,
-                transform: 'translate(-50%, -50%)',
-              }}
-              className={`photo-mala-bead absolute aspect-square rounded-full ${
-                current ? 'photo-mala-bead-current z-20' : done ? 'photo-mala-bead-done' : ''
-              }`}
-            />
-          );
-        })}
+      <div
+        className="pointer-events-none absolute inset-0 z-10 [contain:layout_style]"
+        aria-hidden="true"
+      >
+        {BEADS_108.map((b) => (
+          <MalaBead
+            key={b.index}
+            bead={b}
+            done={b.index <= displayBead}
+            current={displayBead > 0 && b.index === displayBead}
+          />
+        ))}
       </div>
 
       {/* Central Interactive Tap Medallion */}

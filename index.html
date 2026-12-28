@@ -40,6 +40,23 @@
     <meta name="apple-mobile-web-app-title" content="Dimple Singh" />
     <meta name="application-name" content="Dimple Singh" />
     <meta name="format-detection" content="telephone=no" />
+
+    <!-- Critical LCP & Typography Preloads (shared by / and /shiv-jap/jap) -->
+    <link rel="preload" as="image" href="/assets/portrait.webp" fetchpriority="high" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/ttf"
+      href="/fonts/NotoSansDevanagari-Regular.ttf"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/ttf"
+      href="/fonts/Eczar-Bold.ttf"
+      crossorigin
+    />
   </head>
   <body class="bg-[#071E35] text-[#282522] antialiased selection:bg-[#EFA04A]/35 selection:text-[#071E35]">
     <div id="root"></div>

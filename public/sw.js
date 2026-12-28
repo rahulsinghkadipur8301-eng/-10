@@ -2,10 +2,11 @@
  * Versioned offline application shell & revisioned public bundle precaching.
  * SECURITY: NEVER caches /admin, /api/*, auth, or civic PII endpoints.
  */
-const APP_VERSION = 'ds-ward10-v3.2.0';
+const APP_VERSION = 'ds-ward10-v3.3.0';
 const STATIC_CACHE = `${APP_VERSION}-static`;
 const RUNTIME_CACHE = `${APP_VERSION}-runtime`;
 
+// Lean core shell for instant cold install; gallery/flow/theme photos cache lazily on first view.
 const BASE_PRECACHE_URLS = [
   '/',
   '/index.html',
@@ -15,12 +16,6 @@ const BASE_PRECACHE_URLS = [
   '/favicon-16.png',
   '/apple-touch-icon.png',
   '/branding/BJP_Original_Logo.svg',
-  '/branding/logo-192.png',
-  '/branding/logo-512.png',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png',
-  '/icons/icon-maskable-192.png',
-  '/icons/icon-maskable-512.png',
   '/fonts/Eczar-Bold.ttf',
   '/fonts/NotoSansDevanagari-Regular.ttf',
   '/fonts/NotoSansDevanagari-Bold.ttf',
@@ -28,32 +23,6 @@ const BASE_PRECACHE_URLS = [
   '/assets/bead.webp',
   '/assets/shrine.jpg',
   '/assets/shrine-mobile.jpg',
-  '/assets/temple.webp',
-  '/assets/radha.webp',
-  '/assets/ram.webp',
-  '/assets/group.webp',
-  '/assets/rakhi.webp',
-  '/assets/welcome.webp',
-  '/assets/flow/01.webp',
-  '/assets/flow/02.webp',
-  '/assets/flow/03.webp',
-  '/assets/flow/04.webp',
-  '/assets/flow/05.webp',
-  '/assets/flow/06.webp',
-  '/assets/flow/07.webp',
-  '/assets/flow/08.webp',
-  '/assets/flow/09.webp',
-  '/assets/flow/10.webp',
-  '/assets/flow/11.webp',
-  '/assets/flow/12.webp',
-  '/assets/flow/13.webp',
-  '/assets/flow/14.webp',
-  '/assets/flow/15.webp',
-  '/assets/flow/16.webp',
-  '/assets/flow/17.webp',
-  '/assets/flow/18.webp',
-  '/assets/flow/19.webp',
-  '/assets/flow/20.webp',
 ];
 
 const SENSITIVE_PATH_PATTERNS = [
@@ -76,7 +45,10 @@ self.addEventListener('install', (event) => {
           const data = await res.json();
           if (Array.isArray(data.urls)) {
             dynamicUrls = data.urls.filter(
-              (u) => typeof u === 'string' && u.startsWith('/') && !/admin/i.test(u)
+              (u) =>
+                typeof u === 'string' &&
+                u.startsWith('/') &&
+                !/admin|RudrakshaMala3D/i.test(u)
             );
           }
         }
@@ -85,9 +57,7 @@ self.addEventListener('install', (event) => {
       }
       const allUrls = Array.from(new Set([...BASE_PRECACHE_URLS, ...dynamicUrls]));
       await Promise.allSettled(
-        allUrls.map((url) =>
-          cache.add(new Request(url, { cache: 'reload' })).catch(() => undefined)
-        )
+        allUrls.map((url) => cache.add(url).catch(() => undefined))
       );
     })
   );
@@ -181,12 +151,36 @@ self.addEventListener('fetch', (event) => {
       url.pathname.startsWith('/branding/');
 
     if (isStaticAsset && !/admin|precache-manifest/i.test(url.pathname)) {
+      const isImmutable =
+        (url.pathname.startsWith('/assets/') && /\.(js|mjs|css)$/i.test(url.pathname)) ||
+        url.pathname.startsWith('/fonts/');
+
+      // Cache-first for Vite-hashed JS/CSS & immutable fonts (zero redundant network round-trips)
+      if (isImmutable) {
+        event.respondWith(
+          caches.match(request).then((cached) => {
+            if (cached) return cached;
+            return fetch(request).then((networkResponse) => {
+              if (networkResponse.ok) {
+                const copy = networkResponse.clone();
+                caches.open(RUNTIME_CACHE).then((cache) => cache.put(request, copy));
+              }
+              return networkResponse;
+            });
+          })
+        );
+        return;
+      }
+
       event.respondWith(
         caches.open(RUNTIME_CACHE).then(async (cache) => {
           const cached =
             (await caches.match(request, { ignoreSearch: false })) ||
             (await cache.match(request));
-          const fetchPromise = fetch(request)
+          if (cached) {
+            return cached;
+          }
+          return fetch(request)
             .then((networkResponse) => {
               if (networkResponse.ok) {
                 cache.put(request, networkResponse.clone());
@@ -194,7 +188,6 @@ self.addEventListener('fetch', (event) => {
               return networkResponse;
             })
             .catch(() => cached);
-          return cached || fetchPromise;
         })
       );
     }

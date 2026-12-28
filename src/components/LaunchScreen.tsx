@@ -8,8 +8,8 @@ export const LaunchScreen: React.FC<LaunchScreenProps> = ({ onDone }) => {
   const [exiting, setExiting] = useState(false);
 
   useEffect(() => {
-    const startExit = window.setTimeout(() => setExiting(true), 680);
-    const finish = window.setTimeout(() => onDone(), 1080);
+    const startExit = window.setTimeout(() => setExiting(true), 320);
+    const finish = window.setTimeout(() => onDone(), 580);
     return () => {
       window.clearTimeout(startExit);
       window.clearTimeout(finish);
@@ -42,8 +42,10 @@ export const LaunchScreen: React.FC<LaunchScreenProps> = ({ onDone }) => {
         />
         <div className="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1.5 bg-gradient-to-br from-[#FFFDF8] via-[#F9DFB4] to-[#F28C18] shadow-[0_14px_36px_rgba(120,10,27,0.18)]">
           <img
-            src="/images/dimple-portrait.webp"
+            src="/assets/portrait.webp"
             alt="डिंपल सिंह"
+            decoding="async"
+            fetchPriority="high"
             className="w-full h-full rounded-full object-cover object-[50%_18%] border-2 border-[#FFF7E6]"
           />
         </div>

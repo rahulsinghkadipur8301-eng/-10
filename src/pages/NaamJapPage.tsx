@@ -225,12 +225,26 @@ export const NaamJapPage: React.FC = () => {
     <div className="relative flex min-h-screen-dvh w-full flex-col overflow-hidden bg-[#110F0C] pb-safe-nav text-[#FFF7DD]">
       {/* Shrine Theme Backdrop */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <img
-          src={backdropSrc}
-          alt=""
-          aria-hidden="true"
-          className="h-full w-full object-cover object-center opacity-55 animate-ds-temple-breathe"
-        />
+        {backdropSrc === '/assets/shrine.jpg' ? (
+          <picture>
+            <source media="(max-width: 768px)" srcSet="/assets/shrine-mobile.jpg" />
+            <img
+              src="/assets/shrine.jpg"
+              alt=""
+              aria-hidden="true"
+              decoding="async"
+              className="h-full w-full object-cover object-center opacity-55 animate-ds-temple-breathe will-change-transform"
+            />
+          </picture>
+        ) : (
+          <img
+            src={backdropSrc}
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+            className="h-full w-full object-cover object-center opacity-55 animate-ds-temple-breathe will-change-transform"
+          />
+        )}
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-b from-[#110D08]/80 via-[#110D08]/60 to-[#110D08]/92"

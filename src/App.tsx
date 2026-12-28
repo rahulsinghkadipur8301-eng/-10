@@ -10,30 +10,53 @@ import { PWAInstallStatusWatcher } from './components/PWAInstallBanner';
 import { HomePage } from './pages/HomePage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
-const JanSamvadPage = React.lazy(() =>
-  import('./pages/JanSamvadPage').then((m) => ({ default: m.JanSamvadPage }))
-);
-const GalleryPage = React.lazy(() =>
-  import('./pages/GalleryPage').then((m) => ({ default: m.GalleryPage }))
-);
-const ShivJapHomePage = React.lazy(() =>
-  import('./pages/ShivCharchaHomePage').then((m) => ({ default: m.ShivCharchaHomePage }))
-);
-const NaamJapPage = React.lazy(() =>
-  import('./pages/NaamJapPage').then((m) => ({ default: m.NaamJapPage }))
-);
-const MyJapPage = React.lazy(() =>
-  import('./pages/MyJapPage').then((m) => ({ default: m.MyJapPage }))
-);
-const Top10Page = React.lazy(() =>
-  import('./pages/Top10Page').then((m) => ({ default: m.Top10Page }))
-);
-const ShivKnowledgePage = React.lazy(() =>
-  import('./pages/ShivKnowledgePage').then((m) => ({ default: m.ShivKnowledgePage }))
-);
-const AdminPage = React.lazy(() =>
-  import('./pages/AdminPage').then((m) => ({ default: m.AdminPage }))
-);
+const loadJanSamvadPage = () =>
+  import('./pages/JanSamvadPage').then((m) => ({ default: m.JanSamvadPage }));
+const loadGalleryPage = () =>
+  import('./pages/GalleryPage').then((m) => ({ default: m.GalleryPage }));
+const loadShivJapHomePage = () =>
+  import('./pages/ShivCharchaHomePage').then((m) => ({ default: m.ShivCharchaHomePage }));
+const loadNaamJapPage = () =>
+  import('./pages/NaamJapPage').then((m) => ({ default: m.NaamJapPage }));
+const loadMyJapPage = () =>
+  import('./pages/MyJapPage').then((m) => ({ default: m.MyJapPage }));
+const loadTop10Page = () =>
+  import('./pages/Top10Page').then((m) => ({ default: m.Top10Page }));
+const loadShivKnowledgePage = () =>
+  import('./pages/ShivKnowledgePage').then((m) => ({ default: m.ShivKnowledgePage }));
+const loadAdminPage = () =>
+  import('./pages/AdminPage').then((m) => ({ default: m.AdminPage }));
+
+// Warm the exact active lazy route chunk immediately on direct deep-link/QR load
+if (typeof window !== 'undefined') {
+  const p = window.location.pathname;
+  if (p.startsWith('/shiv-jap/jap') || p.startsWith('/shiv-charcha/jap')) {
+    void loadNaamJapPage();
+  } else if (p === '/shiv-jap' || p === '/shiv-charcha') {
+    void loadShivJapHomePage();
+  } else if (p.startsWith('/shiv-jap/my-jap')) {
+    void loadMyJapPage();
+  } else if (p.startsWith('/shiv-jap/knowledge')) {
+    void loadShivKnowledgePage();
+  } else if (p.startsWith('/shiv-jap/top-10')) {
+    void loadTop10Page();
+  } else if (p.startsWith('/jan-samvad')) {
+    void loadJanSamvadPage();
+  } else if (p.startsWith('/gallery')) {
+    void loadGalleryPage();
+  } else if (p.startsWith('/admin')) {
+    void loadAdminPage();
+  }
+}
+
+const JanSamvadPage = React.lazy(loadJanSamvadPage);
+const GalleryPage = React.lazy(loadGalleryPage);
+const ShivJapHomePage = React.lazy(loadShivJapHomePage);
+const NaamJapPage = React.lazy(loadNaamJapPage);
+const MyJapPage = React.lazy(loadMyJapPage);
+const Top10Page = React.lazy(loadTop10Page);
+const ShivKnowledgePage = React.lazy(loadShivKnowledgePage);
+const AdminPage = React.lazy(loadAdminPage);
 
 const WALL_PAUSED_KEY = 'ds_wall_paused_v1';
 

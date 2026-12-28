@@ -67,6 +67,7 @@ export const HomePage: React.FC = () => {
               src="/assets/portrait.webp"
               alt={copy.portraitAlt}
               fetchPriority="high"
+              decoding="async"
               className="portrait-bottom-blend relative z-10 block h-auto w-[min(86%,390px)] max-h-[42svh] object-contain object-bottom lg:w-full lg:max-h-[calc(100svh-var(--wall-top)-12px)] lg:max-w-[540px]"
             />
           </div>
@@ -157,6 +158,8 @@ export const HomePage: React.FC = () => {
                 src="/assets/shrine.jpg"
                 alt=""
                 aria-hidden="true"
+                loading="lazy"
+                decoding="async"
                 className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-70"
               />
               <div
@@ -225,6 +228,7 @@ export const HomePage: React.FC = () => {
                       src={item.src}
                       alt={loc?.alt || ''}
                       loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover object-top transition duration-300 group-hover:scale-[1.03]"
                     />
                   </div>
