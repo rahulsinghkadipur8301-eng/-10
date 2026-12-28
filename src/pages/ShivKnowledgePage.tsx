@@ -318,7 +318,7 @@ export const ShivKnowledgePage: React.FC = () => {
                     id={`text-${t.id}`}
                     open={open}
                     onToggle={() => setOpenTextId((prev) => (prev === t.id ? null : t.id))}
-                    eyebrow={`${t.category} · ${t.sourceNote}`}
+                    eyebrow={t.category}
                     title={t.title}
                     subtitle={t.subtitle}
                     icon={<BookOpen className="h-4.5 w-4.5 text-[#D8B475]" />}
@@ -337,6 +337,7 @@ export const ShivKnowledgePage: React.FC = () => {
                       </button>
                     }
                   >
+                    <p className="mb-4 text-xs text-[#C8B296]">{t.sourceNote}</p>
                     <div
                       className="space-y-5 font-devotional leading-[1.95] text-[#FFF6E5]"
                       style={{ fontSize: `${readerPx}px` }}

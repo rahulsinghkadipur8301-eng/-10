@@ -27,9 +27,11 @@ import {
   type HapticStrength,
 } from '../utils/haptics';
 import { PhotoMala108 } from '../components/PhotoMala108';
-import { TenSecondPortrait } from '../components/TenSecondPortrait';
+import { FloatingProfileOverlay } from '../components/FloatingProfileOverlay';
 import { FirstTimeJapSheet } from '../components/FirstTimeJapSheet';
 import { NativeBottomSheet } from '../components/NativeBottomSheet';
+
+const PROFILE_OVERLAY_DISMISSED_KEY = 'ds_jap_profile_overlay_dismissed_v1';
 
 const LazyRudrakshaMala3D = React.lazy(() =>
   import('../components/RudrakshaMala3D').then((m) => ({ default: m.RudrakshaMala3D }))
@@ -85,6 +87,32 @@ export const NaamJapPage: React.FC = () => {
   const [showManualSheet, setShowManualSheet] = useState(false);
   const [customMantraName, setCustomMantraName] = useState('');
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [profileOverlayOpen, setProfileOverlayOpen] = useState<boolean>(() => {
+    try {
+      return sessionStorage.getItem(PROFILE_OVERLAY_DISMISSED_KEY) !== '1';
+    } catch {
+      return true;
+    }
+  });
+
+  const handleDismissOverlay = useCallback(() => {
+    setProfileOverlayOpen(false);
+    try {
+      sessionStorage.setItem(PROFILE_OVERLAY_DISMISSED_KEY, '1');
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const handleReopenOverlay = useCallback(() => {
+    setShowSettings(false);
+    setProfileOverlayOpen(true);
+    try {
+      sessionStorage.removeItem(PROFILE_OVERLAY_DISMISSED_KEY);
+    } catch {
+      // ignore
+    }
+  }, []);
 
   // Manual entry sheet state
   const [manualMalas, setManualMalas] = useState('1');
@@ -252,7 +280,6 @@ export const NaamJapPage: React.FC = () => {
             >
               <SlidersHorizontal className="h-4 w-4" />
             </button>
-            <TenSecondPortrait />
           </div>
         </div>
       </header>
@@ -357,29 +384,33 @@ export const NaamJapPage: React.FC = () => {
           )}
         </div>
 
-        {/* Side / Bottom Stats Column */}
-        <aside className="grid grid-cols-3 gap-2.5 lg:grid-cols-1 lg:gap-3">
-          <div className="rounded-2xl border border-[#4C3B28] bg-[#1E1710]/94 p-3.5 text-center lg:p-5 lg:text-left">
-            <small className="block text-[11px] text-[#C8B296] lg:text-xs">{copy.todayJap}</small>
-            <strong className="mt-1 block tabular-nums text-2xl font-bold text-[#F8E2B1] lg:text-3xl">
+        {/* Side / Bottom Stats Column (grid minmax prevents any card overlap) */}
+        <aside className="grid w-full min-w-0 grid-cols-3 gap-2 sm:gap-3 lg:grid-cols-1 lg:gap-3">
+          <div className="min-w-0 rounded-2xl border border-[#4C3B28] bg-[#1E1710]/94 p-3 text-center sm:p-4 lg:p-5 lg:text-left">
+            <small className="block break-words text-[11px] leading-snug text-[#C8B296] lg:text-xs">
+              {copy.todayJap}
+            </small>
+            <strong className="mt-1 block tabular-nums text-xl font-bold text-[#F8E2B1] sm:text-2xl lg:text-3xl">
               {formatIndianNumber(mantraStats.todayJap)}
             </strong>
             <small className="hidden text-xs text-[#C8B296] lg:block">इस मंत्र के जप</small>
           </div>
 
-          <div className="rounded-2xl border border-[#4C3B28] bg-[#1E1710]/94 p-3.5 text-center lg:p-5 lg:text-left">
-            <small className="block text-[11px] text-[#C8B296] lg:text-xs">{copy.totalJap}</small>
-            <strong className="mt-1 block tabular-nums text-2xl font-bold text-[#F8E2B1] lg:text-3xl">
+          <div className="min-w-0 rounded-2xl border border-[#4C3B28] bg-[#1E1710]/94 p-3 text-center sm:p-4 lg:p-5 lg:text-left">
+            <small className="block break-words text-[11px] leading-snug text-[#C8B296] lg:text-xs">
+              {copy.totalJap}
+            </small>
+            <strong className="mt-1 block tabular-nums text-xl font-bold text-[#F8E2B1] sm:text-2xl lg:text-3xl">
               {formatIndianNumber(mantraStats.totalJap)}
             </strong>
             <small className="hidden text-xs text-[#C8B296] lg:block">इस मंत्र का कुल योग</small>
           </div>
 
-          <div className="rounded-2xl border border-[#4C3B28] bg-[#1E1710]/94 p-3.5 text-center lg:p-5 lg:text-left">
-            <small className="block text-[11px] text-[#C8B296] lg:text-xs">
+          <div className="min-w-0 rounded-2xl border border-[#4C3B28] bg-[#1E1710]/94 p-3 text-center sm:p-4 lg:p-5 lg:text-left">
+            <small className="block break-words text-[11px] leading-snug text-[#C8B296] lg:text-xs">
               {copy.completedMalasLabel}
             </small>
-            <strong className="mt-1 block tabular-nums text-2xl font-bold text-[#F8E2B1] lg:text-3xl">
+            <strong className="mt-1 block tabular-nums text-xl font-bold text-[#F8E2B1] sm:text-2xl lg:text-3xl">
               {formatIndianNumber(mantraStats.completedMalas)}
             </strong>
             <small className="hidden text-xs text-[#C8B296] lg:block">
@@ -387,7 +418,7 @@ export const NaamJapPage: React.FC = () => {
             </small>
           </div>
 
-          <div className="col-span-3 hidden flex-col gap-2.5 lg:flex">
+          <div className="col-span-3 hidden flex-col gap-2.5 lg:col-span-1 lg:flex">
             <Link
               to="/shiv-jap/my-jap"
               className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-[#8A7045] bg-[#21190F]/90 text-sm font-bold text-[#F8E2B1] transition hover:bg-[#2F2416]"
@@ -404,8 +435,11 @@ export const NaamJapPage: React.FC = () => {
         </aside>
       </main>
 
-      {/* First-Time Optional Profile Sheet */}
-      <FirstTimeJapSheet open={sheetOpen} onClose={() => setSheetOpen(false)} />
+      {/* Dismissible Floating Profile Overlay (session-scoped, independent of Jap state) */}
+      <FloatingProfileOverlay open={profileOverlayOpen} onClose={handleDismissOverlay} />
+
+      {/* First-Time Optional Profile Sheet (hidden while profile overlay is dismissed only when user explicitly closed sheet) */}
+      <FirstTimeJapSheet open={sheetOpen && !profileOverlayOpen} onClose={() => setSheetOpen(false)} />
 
       {/* Manual Mala Entry Sheet */}
       <NativeBottomSheet
@@ -546,6 +580,14 @@ export const NaamJapPage: React.FC = () => {
               </button>
             </div>
           </div>
+
+          <button
+            type="button"
+            onClick={handleReopenOverlay}
+            className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#D8B475]/40 bg-[#241A12] text-xs font-bold text-[#F4E6CB]"
+          >
+            <span>डिंपल सिंह — प्रोफ़ाइल जानकारी देखें</span>
+          </button>
 
           <button
             type="button"

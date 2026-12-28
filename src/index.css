@@ -415,9 +415,45 @@
   overflow: hidden;
 }
 
+/* Floating profile overlay animations (GPU transform + opacity only) */
+@keyframes ds-overlay-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes ds-overlay-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(34px);
+  }
+}
+.ds-profile-overlay-enter {
+  animation: ds-overlay-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.ds-profile-overlay-exit {
+  animation: ds-overlay-out 0.28s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ds-accordion-grid {
     transition: none !important;
+  }
+  .ds-profile-overlay-enter,
+  .ds-profile-overlay-exit {
+    animation: none !important;
+  }
+  .ds-profile-overlay-exit {
+    opacity: 0 !important;
   }
   .global-photo-wall .wall-track {
     animation-play-state: paused !important;
