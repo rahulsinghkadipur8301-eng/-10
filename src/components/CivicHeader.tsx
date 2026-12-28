@@ -1,15 +1,21 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Globe, ShieldCheck } from 'lucide-react';
+import { Menu, X, Globe, ShieldCheck, Pause, Play } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { UI_COPY } from '../data/translations';
 import type { Language } from '../data/content';
 
 interface CivicHeaderProps {
   onHeightChange?: (h: number) => void;
+  wallPaused?: boolean;
+  onToggleWall?: () => void;
 }
 
-export const CivicHeader: React.FC<CivicHeaderProps> = ({ onHeightChange }) => {
+export const CivicHeader: React.FC<CivicHeaderProps> = ({
+  onHeightChange,
+  wallPaused = false,
+  onToggleWall,
+}) => {
   const { language, setLanguage } = useApp();
   const copy = UI_COPY[language];
   const location = useLocation();
@@ -107,6 +113,22 @@ export const CivicHeader: React.FC<CivicHeaderProps> = ({ onHeightChange }) => {
                 {opt.label}
               </button>
             ))}
+            {onToggleWall && (
+              <button
+                type="button"
+                onClick={onToggleWall}
+                aria-pressed={wallPaused}
+                aria-label={wallPaused ? copy.playWall : copy.pauseWall}
+                title={wallPaused ? copy.playWall : copy.pauseWall}
+                className="ml-1 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#071E35]/18 bg-white text-[#071E35] transition hover:bg-[#071E35]/8"
+              >
+                {wallPaused ? (
+                  <Play className="h-3.5 w-3.5 text-[#751D2E]" />
+                ) : (
+                  <Pause className="h-3.5 w-3.5 text-[#751D2E]" />
+                )}
+              </button>
+            )}
           </div>
         </nav>
 
@@ -191,6 +213,22 @@ export const CivicHeader: React.FC<CivicHeaderProps> = ({ onHeightChange }) => {
               <span>Admin</span>
             </Link>
           </div>
+
+          {onToggleWall && (
+            <button
+              type="button"
+              onClick={onToggleWall}
+              aria-pressed={wallPaused}
+              className="mt-3 flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl border border-[#071E35]/15 bg-white px-4 text-xs font-bold text-[#071E35]"
+            >
+              {wallPaused ? (
+                <Play className="h-3.5 w-3.5 text-[#751D2E]" />
+              ) : (
+                <Pause className="h-3.5 w-3.5 text-[#751D2E]" />
+              )}
+              <span>{wallPaused ? copy.playWall : copy.pauseWall}</span>
+            </button>
+          )}
         </div>
       )}
     </header>

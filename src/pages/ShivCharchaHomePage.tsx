@@ -4,7 +4,6 @@ import {
   ArrowLeft,
   BookOpen,
   Calendar,
-  Flame,
   Sparkles,
   Trophy,
   BarChart3,
@@ -15,6 +14,7 @@ import { UI_COPY } from '../data/translations';
 import { DEVOTIONAL_TAGLINES } from '../data/content';
 import { formatIndianNumber } from '../utils/japLogic';
 import { TenSecondPortrait } from '../components/TenSecondPortrait';
+import { TrishulIcon } from '../components/ShivIcons';
 
 const MANTRA_IMAGE_MAP: Record<string, string> = {
   'om-namah-shivaya': '/assets/shrine.jpg',
@@ -42,7 +42,7 @@ export const ShivCharchaHomePage: React.FC = () => {
           </Link>
 
           <div className="flex items-center gap-2 text-base font-bold text-[#F8E2B1] sm:text-lg">
-            <Flame className="h-4 w-4 text-[#EFA04A]" />
+            <TrishulIcon className="h-4.5 w-4.5 text-[#EFA04A]" />
             <span>{copy.shivJapTitle}</span>
           </div>
 

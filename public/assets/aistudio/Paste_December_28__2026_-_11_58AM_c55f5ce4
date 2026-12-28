@@ -1,0 +1,1323 @@
+# DIMPLE SINGH — COMPLETE PRODUCTION WEBSITE REFINEMENT
+# FINAL MOBILE-FIRST CLIENT PRESENTATION BUILD
+
+Act as a senior frontend architect, full-stack engineer, PWA specialist, accessibility engineer, UI/UX designer and quality assurance lead.
+
+Improve the existing website:
+
+https://ekta-singh-bjp.vercel.app/
+
+This is an existing website, not a new project.
+
+The website represents Dimple Singh, Nagarsevika, Ward 10, BJP.
+
+The objective is to deliver a professional, premium, reliable, mobile-first website and installable PWA suitable for a real client presentation and eventual public deployment.
+
+Perform a complete source-code, architecture, responsive design, functionality, database, security, PWA and visual audit before making changes.
+
+Do not simply describe improvements.
+
+Implement them, test them and fix the actual issues.
+
+Preserve existing photographs, verified information, branding, records, routes, database integrations and working functionality.
+
+Do not replace the original photographs with generated depictions of Dimple Singh.
+
+---
+
+## 1. CRITICAL DEPLOYMENT ROUTING FIX
+
+Fix this before any visual work.
+
+The following URLs have returned Vercel 404 errors when accessed directly:
+
+/shiv-jap/jap
+/jan-samvad
+
+However, the same pages can open through internal navigation.
+
+Investigate the framework, Vercel deployment configuration and client-side routing architecture.
+
+Implement the correct SPA fallback or framework-native routing solution.
+
+Preserve API routes, assets, manifest files, service worker files and actual static resources.
+
+Verify all public routes work through:
+
+- Direct browser URL
+- New browser tab
+- Hard refresh
+- Incognito browser
+- WhatsApp shared link
+- QR code scan
+- Installed PWA
+- Browser back and forward buttons
+
+The Shiv Jap QR destination must directly open the correct Jap counter.
+
+Ensure valid routes return a working page and genuine invalid routes display a useful 404 page.
+
+Do not deploy a solution that only works through homepage navigation.
+
+---
+
+## 2. GLOBAL DESIGN SYSTEM
+
+Create a consistent premium design system.
+
+Public website colours:
+
+Warm ivory: #F8F4EB
+Midnight navy: #102437
+Premium saffron: #EA963F
+Deep maroon: #701E25
+
+Devotional colours:
+
+Temple obsidian: #191510
+Antique gold: #D8B475
+Warm ivory: #F4E6CB
+Rudraksha brown: #85502A
+
+Use Eczar or another suitable Devanagari display font for headings.
+
+Use Noto Sans Devanagari for readable Hindi and Marathi body text.
+
+Use a complementary premium typeface for English.
+
+Apply consistent:
+
+- Typography scale
+- Font weights
+- Line heights
+- Spacing
+- Border radii
+- Icon stroke widths
+- Button dimensions
+- Card padding
+- Active states
+- Focus states
+
+Mobile body text should generally be 15–17px.
+
+Important controls should have a minimum 44px touch target.
+
+Do not use excessive gradients, heavy shadows, neon colours, cheap animation effects or excessive glassmorphism.
+
+Use visual hierarchy and whitespace instead of unnecessary decoration.
+
+---
+
+## 3. HOMEPAGE PORTRAIT AND COMPOSITION
+
+Preserve the actual transparent-background photograph of Dimple Singh in her saffron saree with folded hands.
+
+Her face and original appearance must not be modified.
+
+DESKTOP:
+
+Create a balanced three-part hero composition:
+
+Left: name and designation.
+Centre: large actual portrait.
+Right: public service actions and relevant information.
+
+The portrait must be positioned exactly at the horizontal centre of the hero.
+
+Do not leave excessive empty space above the portrait.
+
+Do not overlay text over her face, hands or body.
+
+Keep the foreground portrait sharp and stationary.
+
+MOBILE:
+
+Arrange the homepage vertically:
+
+1. Premium navigation header.
+2. Designation.
+3. Dimple Singh's name.
+4. Ward 10 and BJP identification.
+5. Short supporting line.
+6. Large centrally positioned portrait.
+7. Jan Samvad and Shiv Jap buttons.
+8. Bottom navigation.
+
+Reduce the unnecessary gap between the text and the portrait.
+
+Maintain natural body proportions.
+
+The photograph should appear integrated into the scene.
+
+Remove transparency that makes background photographs visible through her body or saree.
+
+If an edge fade is needed, apply it only to the bottom edge, not the main body.
+
+Use a subtle natural depth shadow.
+
+Do not make her portrait bounce, rotate or move with the photographic background.
+
+---
+
+## 4. FOUR-ROW MOVING PHOTOGRAPHIC BACKGROUND
+
+Preserve the existing photographs and continuous background concept.
+
+Create a reusable fixed GlobalPhotoWall component.
+
+Use four horizontal rows, each occupying approximately 25 percent of the background height.
+
+Row 1: right to left, 55 seconds.
+Row 2: left to right, 62 seconds.
+Row 3: right to left, 53 seconds.
+Row 4: left to right, 60 seconds.
+
+Duplicate complete image sequences for seamless loops.
+
+Use GPU-accelerated translate3d transforms.
+
+Each original sequence must exceed viewport width.
+
+Ensure:
+
+- No visible restarting
+- No blank areas
+- No flickering
+- No white gaps
+- No distorted photographs
+- No unnecessary rounded photo cards
+- No animation restart on public route changes
+- Smooth viewport resizing
+
+Create image-specific focal-point metadata.
+
+Use object-position to preserve important faces.
+
+For photographs containing multiple people, choose sufficiently wide tiles or adjust crops manually.
+
+Never automatically centre-crop every image.
+
+Preserve the original image content and avoid suggesting that unrelated individuals have endorsed this website.
+
+Use a restrained navy readability overlay.
+
+Photographs should remain clearly recognisable.
+
+Do not make the background so dark that the images become meaningless.
+
+Move the photo motion pause control into an accessible, compact setting rather than occupying unnecessary hero space.
+
+Keep the photo wall mounted throughout relevant public website pages.
+
+Do not use the political photo wall underneath the Shiv Jap application or sensitive forms.
+
+Respect prefers-reduced-motion and provide a motion-off option.
+
+---
+
+## 5. MOBILE HEADER AND NAVIGATION
+
+Create a clean ivory public header.
+
+Left:
+- Existing BJP logo.
+- Dimple Singh name.
+- Ward 10 and designation.
+
+Right:
+- Language selector.
+- Menu.
+
+Preserve Hindi, Marathi and English functionality.
+
+Every interface label, button, form message and navigation item must follow the selected language.
+
+Do not mix English and Hindi interface labels unintentionally.
+
+Original scripture texts may remain in their traditional language, accompanied by optional translations.
+
+Use a compact bottom navigation on mobile:
+
+Home
+Jan Samvad
+Shiv Jap
+Gallery
+
+Use meaningful icons with consistent stroke weight.
+
+Ensure the active item remains clear.
+
+Support iOS and Android safe areas.
+
+The bottom navigation must never obscure the last line of page content.
+
+Use appropriate bottom layout padding and:
+
+env(safe-area-inset-bottom)
+
+Prevent the header and navigation from overlapping the device status bar.
+
+Avoid unnecessary blank space beneath navigation in standalone PWA mode.
+
+---
+
+## 6. NEW SHIV JAP ICON
+
+Remove the generic flame icon currently used for Shiv Jap.
+
+Create a tasteful custom SVG icon consisting of a simplified Shiva Trishul with a small Damaru.
+
+Use an original clean outline design.
+
+Do not use emoji as the primary icon.
+
+Use this icon consistently in:
+
+- Homepage Shiv Jap button
+- Public bottom navigation
+- Mobile menu
+- Shiv Jap header
+- Shiv Jap application home tab
+
+Use a distinct circular Rudraksha Mala icon for the chanting counter.
+
+Use a simple bar-chart icon for My Jap.
+
+Use an elegant open-book icon for Shiv Knowledge.
+
+The application launcher icon should continue to use Dimple Singh's actual portrait as requested.
+
+---
+
+## 7. SHIV JAP APPLICATION DESIGN
+
+Treat Shiv Jap as a dedicated mobile-first devotional application.
+
+It must have its own visual identity, navigation and layout.
+
+Do not show political moving photographs inside the devotional experience.
+
+Use high-resolution photographic devotional backgrounds:
+
+- Traditional black stone Shivling
+- Realistic Rudraksha
+- Ancient temple interiors
+- Natural diya lighting
+- Fresh jasmine and marigold
+- Belpatra
+- Relevant devotional deity imagery for different mantras
+
+Avoid cartoon artwork, sketch-style visuals and fake-looking materials.
+
+The imagery should remain visible without compromising readability.
+
+Use targeted gradients behind text instead of darkening entire photographs.
+
+Maintain a premium spiritual appearance.
+
+Do not reintroduce the interactive Jal Abhishek simulation.
+
+Keep Jal Abhishek as an educational topic.
+
+The devotional home page should include:
+
+- Shiv Jap heading
+- Large Start Jap button
+- Today's progress
+- Completed Malas
+- Daily Sankalp
+- Mantra selection
+- Shiv knowledge
+- My Jap
+- Optional community leaderboard
+
+Basic devotional access must never require registration.
+
+Do not use religious participation as a condition for accessing any civic service.
+
+---
+
+## 8. DIMPLE SINGH TEMPORARY PHOTO
+
+On entering the Shiv Jap application, display her actual photograph in a small circular frame in the top-right header.
+
+Display it for approximately 10 seconds.
+
+Then smoothly fade it out over 500–700 milliseconds.
+
+Do not cause other controls to change their positions.
+
+Reserve fixed layout dimensions.
+
+Use opacity and visibility transitions instead of removing the entire header container.
+
+Do not restart the timer on every counter update or internal devotional navigation.
+
+Respect reduced-motion settings.
+
+Do not let the photograph obscure the mantra selector or settings buttons.
+
+---
+
+## 9. AUTHENTIC 108 RUDRAKSHA MALA
+
+Create a visually realistic Rudraksha Mala chanting experience.
+
+The Mala must contain exactly 108 individually addressable counting beads.
+
+If a Guru bead is displayed, it must be visually distinct and must not count toward the 108.
+
+Use accurate natural seed textures:
+
+- Irregular surface grooves
+- Natural brown colour variation
+- Fine surface roughness
+- Realistic depth
+- Soft contact shadows
+- Subtle highlights
+
+Where appropriate, use optimised Three.js instanced 3D geometry.
+
+Alternatively, use excellent high-resolution bead sprites with individually controlled states when that is faster on mobile.
+
+Do not sacrifice responsiveness for unnecessary real-time 3D complexity.
+
+Do not claim that a 2D asset is genuine real-time 3D.
+
+Arrange the beads as a coherent circular Mala.
+
+On each user action:
+
+- Increment exactly one chant.
+- Activate exactly one additional bead.
+- Animate the bead gently.
+- Update the numerical counter immediately.
+- Persist the updated progress.
+
+Use warm, restrained golden highlighting.
+
+Do not obscure bead texture with excessive glowing effects.
+
+Keep the central number large and readable.
+
+Display the selected mantra in Devanagari.
+
+Maintain clear separation between current Mala progress and lifetime totals.
+
+---
+
+## 10. EXACT JAP CALCULATION SYSTEM
+
+For each user and each mantra, track:
+
+- Digitally counted chants
+- Manually recorded chants
+- Total chants
+- Completed Malas
+- Remaining progress
+- Daily totals
+- Weekly totals
+- Lifetime totals
+- Last active session
+- Last selected mantra
+
+Calculation:
+
+completedMalas = Math.floor(totalChants / 108)
+
+remainingChants = totalChants % 108
+
+Examples:
+
+107 chants = 0 completed Malas, 107/108 progress.
+
+108 chants = 1 completed Mala, 0 remaining chants.
+
+111 chants = 1 completed Mala, 3/108 progress.
+
+216 chants = 2 completed Malas.
+
+At the exact 108th chant, briefly show a completion celebration with 108/108.
+
+Then transition to the next Mala at 0/108.
+
+Never add an extra chant during this transition.
+
+Undo must correctly reverse a completion boundary.
+
+Switching mantras must preserve each mantra's own progress.
+
+Combined completed Malas should be clearly labelled as the sum of completed Malas for individual mantras.
+
+Never fabricate user counts, collective statistics or leaderboard entries.
+
+Prevent:
+
+- Double increment
+- Race conditions
+- Duplicate offline synchronisation
+- Accidental counter resets
+- Counter changes during refresh
+- Duplicate event listeners
+
+---
+
+## 11. CHANTING CONTROL ERGONOMICS
+
+Optimise the counter for one-handed phone use.
+
+Place the primary Jap button within comfortable thumb reach.
+
+Use a clear control hierarchy:
+
+Primary:
+जप करें +1
+
+Secondary:
+Undo previous chant.
+
+Additional:
+Manual Mala entry, with an explicit label or clearly understandable icon.
+
+If tapping the central Mala also counts a chant, ensure a single touch cannot trigger both handlers.
+
+Do not count chants simply because a user swipes or scrolls the screen.
+
+Prevent text selection during repeated deliberate chanting taps while preserving normal accessibility.
+
+The counter must remain responsive during rapid legitimate taps.
+
+Do not move the main button when the devotional portrait disappears.
+
+Keep all important controls visible on standard mobile screens.
+
+On short devices, reduce decorative spacing rather than making buttons tiny.
+
+---
+
+## 12. HAPTICS AND OPTIONAL SOUND
+
+Implement optional vibration where supported.
+
+Start session:
+One short vibration.
+
+Single chant:
+Subtle vibration of approximately 8–15ms.
+
+108th chant:
+A distinct short completion pattern.
+
+Manual entry:
+Optional confirmation haptic.
+
+Provide settings for:
+
+- Vibration
+- Sound
+- Motion
+- Screen awake, where supported
+
+Use navigator.vibrate only when supported.
+
+Do not assume vibration works in Safari or every iOS PWA.
+
+Provide equivalent visual feedback.
+
+Mute sound by default.
+
+Never autoplay audio without user interaction.
+
+---
+
+## 13. MULTIPLE NAAM JAP MANTRAS
+
+Preserve the existing ten-mantra catalogue and any valid existing user-created private mantras.
+
+Ensure the catalogue includes:
+
+- ॐ नमः शिवाय
+- श्री शिवाय नमस्तुभ्यम्
+- राधे राधे
+- सीता राम
+- हर हर महादेव
+- महामृत्युंजय मंत्र
+- श्री राम जय राम जय जय राम
+- हरे कृष्ण महामंत्र
+
+Preserve additional existing verified mantras.
+
+Each mantra should have:
+
+- Correct spelling
+- Suitable devotional background
+- Independent count
+- Independent completed Malas
+- Personal history
+
+Use a compact searchable mantra selector.
+
+For user-created private mantras, do not publish them automatically.
+
+Mantra switching must not destroy existing progress.
+
+---
+
+## 14. SIMPLE PROFILE AND OPTIONAL LOGIN
+
+Allow every visitor to begin Jap without registration.
+
+Offer optional profile creation to users who want cloud backup or device-to-device synchronisation.
+
+Use only the necessary fields:
+
+- First name
+- Mobile number
+
+A first name and mobile number alone are not secure authentication.
+
+If cloud accounts are enabled, verify phone ownership using a properly configured OTP authentication provider.
+
+Do not allow someone to access another person's data by typing their phone number.
+
+If OTP is not configured:
+
+- Continue allowing anonymous offline Jap.
+- Allow optional local first-name personalisation.
+- Clearly label device-only storage.
+- Do not collect phone numbers unnecessarily.
+- Do not repeatedly obstruct the user with login popups.
+
+Preserve authenticated sessions securely.
+
+Offer logout, account deletion and export options.
+
+Never expose phone numbers publicly.
+
+---
+
+## 15. OFFLINE-FIRST PWA STORAGE
+
+Make Jap genuinely usable without internet.
+
+Use IndexedDB for structured durable local storage.
+
+Maintain:
+
+- Local profile
+- Selected mantra
+- Counter events
+- Per-mantra totals
+- Last session
+- Daily history
+- Sankalp settings
+- Pending synchronisation records
+- Reading preferences
+- Bookmarks
+
+Write each chant event durably.
+
+Generate unique event IDs to prevent duplicate synchronisation.
+
+Do not rely solely on an in-memory React state variable.
+
+On application restart, reload the saved state.
+
+If backend synchronisation is configured, synchronise pending events when connectivity returns.
+
+Use idempotent server processing.
+
+Never overwrite valid newer local progress with stale cloud data.
+
+Display clear states:
+
+Saved on this device.
+Offline.
+Sync pending.
+Synced.
+Sync failed.
+
+Do not simulate cloud backup success when a backend is unavailable.
+
+Support local backup export and validated backup import.
+
+Preserve existing user data during migrations.
+
+Test with:
+
+- Airplane mode
+- Closing and reopening the PWA
+- Device restart
+- Manual browser refresh
+- Mantra switching
+- Reconnection
+- Interrupted synchronisation
+- Duplicate uploads
+
+Explain that clearing browser storage or uninstalling an app can remove local-only progress.
+
+---
+
+## 16. MY JAP DASHBOARD
+
+Redesign My Jap into a clean, compact mobile dashboard.
+
+Show:
+
+Today's chants
+Today's completed Malas
+Lifetime chants
+Lifetime completed Malas
+Daily Sankalp progress
+
+Clearly label statistics by period and by mantra.
+
+Display a simple seven-day activity chart using real local or authenticated user records.
+
+Show zero when no recorded activity exists.
+
+Daily dates should use the appropriate local timezone, including Asia/Kolkata for this project's intended audience.
+
+Add goals:
+
+1 Mala
+5 Malas
+11 Malas
+21 Malas
+Custom goal
+
+Create an expandable mantra-wise history.
+
+Show manual and digital counts separately where useful.
+
+Provide manual recording:
+
+- Select mantra
+- Number of completed Malas
+- Additional chants from 0 to 107
+- Actual activity date
+- Optional note
+
+Validate all values.
+
+Allow controlled record editing and deletion.
+
+Ask for confirmation before deleting records.
+
+Recalculate all affected totals correctly.
+
+Do not create confusing duplicate dashboard cards.
+
+---
+
+## 17. COMPLETE SHIV KNOWLEDGE ACCORDION REDESIGN
+
+This is a mandatory change.
+
+Remove the current mobile interaction where devotional texts are selected from a list and opened in a separate distant reading panel.
+
+Replace it with inline expandable accordion sections.
+
+All scripture cards must be collapsed by default unless the user follows a specific deep link.
+
+Each accordion header should contain:
+
+- Scripture title
+- Short subtitle if necessary
+- Small consistent book icon
+- Chevron down/up icon
+
+When the user taps a header, expand the full scripture directly beneath that exact heading.
+
+Do not redirect to another page.
+
+Do not scroll automatically to an unrelated reading area.
+
+Do not display a truncated preview instead of the full text.
+
+Initially allow one accordion to be open at a time.
+
+When another opens, collapse the previous one without disorienting the reader.
+
+Preserve reading position where appropriate.
+
+Use smooth, brief transitions, approximately 180–250ms.
+
+Avoid permanent maximum-height clipping.
+
+Long scriptures must use normal page scrolling, not tiny nested scrolling containers.
+
+Ensure the final verse remains fully scrollable above bottom navigation.
+
+Use accessible disclosure buttons, aria-expanded and keyboard support.
+
+---
+
+## 18. COMPLETE SCRIPTURE LIBRARY
+
+Preserve and verify the existing scripture content.
+
+Include:
+
+1. श्री शिव चालीसा
+   Opening doha, all 40 chaupai and closing doha.
+
+2. श्री शिव आरती
+   Complete traditional Aarti with all verses.
+
+3. शिव पंचाक्षर स्तोत्र
+
+4. लिंगाष्टकम्
+
+5. श्री रुद्राष्टकम्
+
+6. शिव तांडव स्तोत्रम्
+
+7. महामृत्युंजय मंत्र
+
+8. शिव मानस पूजा
+
+9. बिल्वाष्टकम्
+
+10. शिव महिम्न स्तोत्र
+
+11. शिवाष्टकम्
+
+12. Relevant traditional Shiva mantras.
+
+Use verified traditional texts.
+
+Do not fabricate verses or automatically translate Sanskrit into incorrect literal text.
+
+Where traditional variations exist, identify the version used.
+
+Provide verified meanings and optional explanations.
+
+Use public-domain traditional text sources and avoid copying protected modern translations without permission.
+
+Reading typography:
+
+- Devanagari body size approximately 18–21px.
+- Line-height approximately 1.8–2.
+- Comfortable paragraph spacing.
+- Warm ivory text.
+- Restrained verse separators.
+- Optional A- and A+ controls.
+
+Persist the selected reading font size.
+
+Add search and bookmark functionality.
+
+Cache scripture text for offline access.
+
+Make shareable deep links functional.
+
+---
+
+## 19. PUJA KNOWLEDGE ACCORDIONS
+
+Redesign the Puja Knowledge tab into an accordion-based topic library.
+
+Include:
+
+जल अभिषेक का महत्व
+बेलपत्र का महत्व
+रुद्राक्ष का महत्व
+शिवलिंग का आध्यात्मिक महत्व
+सोमवार व्रत
+प्रदोष व्रत
+महाशिवरात्रि
+श्रावण मास
+नंदी का महत्व
+त्रिशूल और डमरू का प्रतीकात्मक अर्थ
+भगवान शिव का तीसरा नेत्र
+गंगा और चंद्रमा का प्रतीकात्मक महत्व
+महामृत्युंजय मंत्र का अर्थ
+ॐ नमः शिवाय का अर्थ
+
+Each topic should expand inline.
+
+Include concise, respectful descriptions and relevant high-quality imagery where it genuinely assists understanding.
+
+Present devotional benefits as traditional beliefs or personal spiritual experiences.
+
+Do not claim that chanting or religious offerings guarantee medical cures, wealth or resolution of every problem.
+
+The traditional phrase "एक लोटा जल, सब समस्या का हल" may be identified as a devotional expression, not a factual guarantee.
+
+Do not reintroduce the virtual Jal Abhishek game.
+
+---
+
+## 20. TWELVE JYOTIRLINGAS
+
+Create a dedicated library of all 12 Jyotirlingas.
+
+Each collapsed row should show:
+
+- Temple name
+- State or location
+- Small authentic photograph where available
+- Expand indicator
+
+On expansion, display:
+
+- Verified location
+- Brief historical or traditional significance
+- Relevant cultural information
+
+Use reliable content.
+
+Do not treat disputed historical or geographical traditions as universally settled facts.
+
+Keep the layout compact.
+
+Avoid giant permanently expanded content cards.
+
+---
+
+## 21. DEVOTIONAL QUIZ
+
+Preserve and improve the existing quiz.
+
+Provide:
+
+- Clear question
+- Accessible answer options
+- Correct answer explanation
+- Progress
+- Restart
+
+Use verified questions.
+
+Do not invent quiz statistics.
+
+Make the quiz work offline with bundled questions.
+
+Do not require a phone number to participate.
+
+---
+
+## 22. OPTIONAL TOP 10 LEADERBOARD
+
+If a real shared backend is configured, provide an optional Top 10 community leaderboard.
+
+Use genuine verified application records.
+
+Options:
+
+- Weekly
+- Monthly
+- All time
+- Individual mantra
+
+Participation must be opt-in.
+
+Allow a voluntary display name or alias.
+
+Never expose users' phone numbers or private devotional history.
+
+Do not create fake leaderboard members or inflated numbers.
+
+If the backend is not configured, show an honest unavailable or empty state.
+
+Treat the leaderboard as an optional feature and avoid pressuring users to chant competitively.
+
+Keep personal daily Sankalp more prominent than rankings.
+
+---
+
+## 23. JAN SAMVAD — PRODUCTION-READY CIVIC SERVICE
+
+The existing public form displays an OTP configuration warning.
+
+Do not present an unfinished demo form as a functioning registration system.
+
+Complete the real authentication and request flow or clearly mark it unavailable until configured.
+
+Fields should include only necessary information:
+
+- Citizen name
+- Verified contact number, when required
+- Locality
+- Request category
+- Description
+- Optional supporting attachment
+- Privacy consent
+
+Categories may include:
+
+Roads
+Water
+Drainage
+Streetlights
+Sanitation
+Documents and civic assistance
+Other
+
+On successful server submission:
+
+Generate a unique reference number.
+
+Display a confirmation and allow the citizen to retain it.
+
+Provide secure status tracking.
+
+Use statuses:
+
+Submitted
+Under review
+In progress
+Resolved
+Closed
+
+Provide useful validation and error handling.
+
+Do not show successful submission unless the backend confirms it.
+
+Maintain loading, failure and retry states.
+
+Prevent duplicate submissions.
+
+Keep the form readable against a solid or lightly textured background.
+
+Do not animate political photographs beneath personal-data form inputs.
+
+Keep all Jan Samvad data logically separate from devotional activity.
+
+Never use devotional participation history to determine access to civic services.
+
+---
+
+## 24. SECURE ADMIN DASHBOARD
+
+Preserve the existing secure admin access gate.
+
+Do not bypass it.
+
+Configure real admin authentication and role-based access.
+
+Implement:
+
+- Administrator and authorised operator roles
+- Secure session management
+- Jan Samvad request management
+- Search and filters
+- Status updates
+- Assignment
+- Internal notes
+- Gallery management
+- Website content management
+- Event management
+- Scripture content management
+- Application configuration
+- Consent-aware aggregate statistics
+- Audit logs
+- Export with appropriate permissions
+
+Do not expose personal chanting histories to civic or political administrators by default.
+
+Separate permissions and data storage for devotional accounts and Jan Samvad requests.
+
+Protect backend routes independently of frontend visibility.
+
+Do not embed admin credentials or secret keys in frontend code.
+
+If production authentication or database credentials are missing, provide a clear configuration checklist.
+
+For client demonstrations, use a separate staging dashboard with synthetic data clearly labelled DEMO.
+
+Do not mix demo records into production.
+
+---
+
+## 25. GALLERY AND MEDIA
+
+Preserve all existing original photographs.
+
+Maintain useful category filters.
+
+Distinguish real event photographs from devotional illustrations or generated artwork.
+
+Improve:
+
+- Responsive grid
+- Image focal points
+- High-resolution viewing
+- Fullscreen image viewer
+- Swipe navigation
+- Close controls
+- Captions
+- Lazy loading
+
+Do not stretch images.
+
+Do not generate misleading event photographs.
+
+---
+
+## 26. INSTALLABLE MOBILE PWA
+
+Create a genuinely installable PWA.
+
+Configure:
+
+- manifest.webmanifest
+- Correct name and short_name
+- Portrait-based application icon
+- 192px and 512px icons
+- Maskable icon variants
+- Apple touch icon
+- Theme colour
+- Background colour
+- Standalone display
+- Correct start URL and scope
+
+Use Dimple Singh's existing original photograph for the app icon.
+
+Preserve her face within the maskable safe area.
+
+Provide a clean install flow.
+
+On iOS, provide concise Add to Home Screen instructions where necessary.
+
+Cache the appropriate resources:
+
+Application shell
+Jap page
+Mantra backgrounds
+Rudraksha assets
+Fonts
+Scripture content
+Knowledge articles
+Offline quiz
+
+Use versioned service worker caches.
+
+Do not cache authenticated administrative responses or sensitive personal information in a broadly accessible service worker cache.
+
+Do not falsely promise that server-dependent forms can submit while offline.
+
+Clearly communicate offline limitations.
+
+Avoid outdated cached application versions after deployment.
+
+---
+
+## 27. MOBILE RESPONSIVENESS
+
+Test actual viewport sizes:
+
+320 × 568
+360 × 800
+375 × 667
+390 × 844
+393 × 852
+412 × 915
+430 × 932
+
+Also test tablets and desktops.
+
+Use appropriate 100svh and 100dvh layouts.
+
+Do not rely exclusively on fixed 100vh for mobile.
+
+Handle:
+
+- iOS browser toolbar resizing
+- Android keyboards
+- PWA standalone mode
+- Display notches
+- Dynamic status bars
+- Safe area insets
+- Landscape orientation
+- Font scaling
+
+Prevent:
+
+- Horizontal overflow
+- Text clipping
+- Hidden buttons
+- Overlapping statistics cards
+- Unexpected layout shifts
+- Bottom navigation covering content
+- Body scrolling behind open dialogs
+- Off-screen modals
+
+Use independent responsive grid columns with minmax(0, 1fr) where appropriate.
+
+Do not force desktop layouts into narrow mobile screens.
+
+---
+
+## 28. MOTION AND PERFORMANCE
+
+Aim for excellent perceived speed and smooth interactions.
+
+Use purposeful motion only:
+
+- Seamless photo wall
+- Gentle page entrances
+- Bead activation
+- Subtle Mala completion animation
+- Accordion expansion
+- Button feedback
+
+Do not animate every card unnecessarily.
+
+Avoid long splash screens.
+
+Use a brief loading state only when genuinely necessary.
+
+Do not briefly reveal the incorrect background during route transitions.
+
+Render the correct page shell immediately.
+
+Optimise:
+
+- Responsive WebP/AVIF images
+- Critical asset preloading
+- Font loading
+- Lazy-loaded galleries
+- Route-level code splitting
+- Avoiding unnecessary rerenders
+- Reduced-motion support
+- Pausing nonessential animation in hidden tabs
+
+Keep the Jap counter responsive even on budget Android devices.
+
+Prioritise reliable interactions over visually expensive effects.
+
+Do not introduce 3D rendering purely for decoration.
+
+Target strong measured Core Web Vitals.
+
+Do not claim 60 FPS or perfect performance without measurements.
+
+---
+
+## 29. ACCESSIBILITY
+
+Ensure:
+
+- Sufficient text contrast
+- Accessible names for icon-only buttons
+- Visible keyboard focus
+- Large touch targets
+- Meaningful alt text
+- Accessible form errors
+- Proper heading hierarchy
+- Screen-reader announcements for important Jap milestones
+- Reduced-motion support
+- No colour-only status indications
+
+Avoid announcing every individual chant to screen readers if that creates excessive interruption; provide configurable milestone feedback.
+
+---
+
+## 30. COMPLETE CLIENT-PRESENTATION QUALITY CHECK
+
+Do not finish until the following scenarios are tested.
+
+HOMEPAGE:
+
+- Portrait is centred.
+- No text overlaps the portrait.
+- Photos remain recognisable.
+- All four rows loop seamlessly.
+- No visible background gaps.
+- Buttons are functional.
+
+SHIV JAP:
+
+- Start without registration.
+- Count 107 chants.
+- Count one more.
+- Verify exactly one completed Mala.
+- Count another chant.
+- Verify 1/108 current progress.
+- Undo across the boundary.
+- Switch mantra and switch back.
+- Verify progress persistence.
+- Refresh and verify persistence.
+- Close and reopen and verify persistence.
+
+OFFLINE:
+
+- Install application.
+- Enable airplane mode.
+- Open Jap.
+- Count one full Mala.
+- Close and reopen.
+- Verify data remains.
+- Read complete Shiv Chalisa offline.
+- View other cached scripture texts.
+- Reconnect.
+- Verify correct synchronisation if cloud backup is enabled.
+
+SCRIPTURE LIBRARY:
+
+- All items initially collapsed.
+- Tap Chalisa.
+- Entire Chalisa expands inline.
+- Tap Aarti.
+- Entire Aarti expands inline.
+- No unintended jumps.
+- Last verse remains readable.
+- Search works.
+- Reading font size persists.
+- Bookmarks persist.
+
+JAN SAMVAD:
+
+Test actual OTP and real database submission using an authorised staging environment.
+
+Verify reference generation, tracking and admin updates.
+
+ADMIN:
+
+Verify unauthorised access is rejected.
+
+Verify authorised management functionality.
+
+ROUTING:
+
+Test direct URLs, hard refresh, QR links and installed PWA navigation.
+
+MULTILINGUAL:
+
+Verify all interface text in Hindi, Marathi and English.
+
+---
+
+## 31. FINAL DELIVERY REQUIREMENTS
+
+Provide:
+
+1. Complete updated source code.
+2. Working mobile and desktop layouts.
+3. Correct deployment configuration.
+4. Installable PWA configuration.
+5. Offline Jap storage.
+6. Complete inline scripture accordions.
+7. Secure authentication implementation.
+8. Database schema and migration instructions, if needed.
+9. Environment configuration template.
+10. Actual test results.
+11. List of any remaining external configurations.
+
+Do not add fake statistics.
+
+Do not simulate backend success.
+
+Do not remove existing user records.
+
+Do not hide errors instead of fixing them.
+
+Do not declare the project production-ready if OTP, database, access control or deployment routes remain unverified.
+
+The final product must feel like a carefully engineered premium mobile application, with a professional public website and a separate reliable devotional experience.
+
+Prioritise mobile usability, accurate data, authentic photographs, accessibility and reliability over unnecessary visual decoration.
+
+Implement the final polished version now.

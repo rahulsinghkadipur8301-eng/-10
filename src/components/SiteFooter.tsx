@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Mail, MapPin, PhoneCall, Flame, Users } from 'lucide-react';
+import { ShieldCheck, Mail, MapPin, PhoneCall, Users } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { TrishulIcon } from './ShivIcons';
 
 export const SiteFooter: React.FC = () => {
   const { language } = useApp();
@@ -114,7 +115,7 @@ export const SiteFooter: React.FC = () => {
               </li>
               <li>
                 <Link to="/shiv-jap" className="inline-flex min-h-[36px] items-center gap-2 text-[#FFF7DD]/85 transition hover:text-[#EFA04A]">
-                  <Flame className="h-3.5 w-3.5 text-[#EFA04A]/80" />
+                  <TrishulIcon className="h-3.5 w-3.5 text-[#EFA04A]/80" />
                   {t.shivJap}
                 </Link>
               </li>

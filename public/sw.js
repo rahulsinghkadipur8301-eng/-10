@@ -2,7 +2,7 @@
  * Versioned offline application shell & revisioned public bundle precaching.
  * SECURITY: NEVER caches /admin, /api/*, auth, or civic PII endpoints.
  */
-const APP_VERSION = 'ds-ward10-v3.0.0';
+const APP_VERSION = 'ds-ward10-v3.1.0';
 const STATIC_CACHE = `${APP_VERSION}-static`;
 const RUNTIME_CACHE = `${APP_VERSION}-runtime`;
 

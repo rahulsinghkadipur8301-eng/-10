@@ -8,6 +8,7 @@ import { LaunchScreen } from './components/LaunchScreen';
 import { StatusBars } from './components/StatusBars';
 import { PWAInstallStatusWatcher } from './components/PWAInstallBanner';
 import { HomePage } from './pages/HomePage';
+import { NotFoundPage } from './pages/NotFoundPage';
 
 const JanSamvadPage = React.lazy(() =>
   import('./pages/JanSamvadPage').then((m) => ({ default: m.JanSamvadPage }))
@@ -130,12 +131,18 @@ function AppShell() {
       {showSplash && <LaunchScreen onDone={finishSplash} />}
       <PWAInstallStatusWatcher />
 
-      {!isDevotional && !isAdmin && <CivicHeader onHeightChange={setHeaderHeight} />}
+      {!isDevotional && !isAdmin && (
+        <CivicHeader
+          onHeightChange={setHeaderHeight}
+          wallPaused={wallPaused}
+          onToggleWall={toggleWall}
+        />
+      )}
 
       <div className={`relative z-10 flex-1 ${!isDevotional && !isAdmin ? 'max-md:pb-[calc(4.6rem+env(safe-area-inset-bottom,0px))]' : ''}`}>
         <Suspense fallback={<RouteFallback dark={isDevotional} />}>
           <Routes>
-            <Route path="/" element={<HomePage wallPaused={wallPaused} onToggleWall={toggleWall} />} />
+            <Route path="/" element={<HomePage />} />
             <Route path="/jan-samvad" element={<JanSamvadPage />} />
             <Route path="/gallery" element={<GalleryPage />} />
 
@@ -156,7 +163,7 @@ function AppShell() {
             <Route path="/shiv-charcha/*" element={<Navigate to="/shiv-jap" replace />} />
 
             <Route path="/admin" element={<AdminPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
       </div>

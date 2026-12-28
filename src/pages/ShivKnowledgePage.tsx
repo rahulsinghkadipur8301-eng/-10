@@ -1,37 +1,172 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
   Bookmark,
   BookmarkCheck,
   BookOpen,
+  ChevronDown,
   HelpCircle,
   MapPin,
   Minus,
   Plus,
+  RotateCcw,
   Search,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { KNOWLEDGE_ARTICLES, SHIV_QUIZ, TWELVE_JYOTIRLINGAS } from '../data/content';
 import { SACRED_TEXTS } from '../data/stotras';
+import { TrishulIcon } from '../components/ShivIcons';
+
+const FONT_SCALE_KEY = 'ds_reader_font_scale_v1';
+
+interface AccordionItemProps {
+  id: string;
+  open: boolean;
+  onToggle: () => void;
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  icon?: React.ReactNode;
+  trailing?: React.ReactNode;
+  children: React.ReactNode;
+}
+
+const AccordionItem: React.FC<AccordionItemProps> = ({
+  id,
+  open,
+  onToggle,
+  eyebrow,
+  title,
+  subtitle,
+  icon,
+  trailing,
+  children,
+}) => {
+  const triggerId = `acc-trigger-${id}`;
+  const panelId = `acc-panel-${id}`;
+
+  return (
+    <div
+      className={`overflow-hidden rounded-2xl border transition-colors ${
+        open
+          ? 'border-[#D8B475]/65 bg-[#241A13]'
+          : 'border-[#D8B475]/22 bg-[#1E1610] hover:border-[#D8B475]/45'
+      }`}
+    >
+      <div className="flex items-center gap-1 pr-2">
+        <button
+          id={triggerId}
+          type="button"
+          onClick={onToggle}
+          aria-expanded={open}
+          aria-controls={panelId}
+          className="flex min-h-[60px] min-w-0 flex-1 items-center gap-3 px-4 py-3.5 text-left focus-visible:outline-[#EA963F]"
+        >
+          {icon && (
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#D8B475]/12 text-[#F4E6CB]">
+              {icon}
+            </span>
+          )}
+          <div className="min-w-0 flex-1">
+            {eyebrow && (
+              <div className="text-[11px] font-semibold tracking-wide text-[#D8B475]">{eyebrow}</div>
+            )}
+            <div className="font-devotional text-base font-bold text-[#F4E6CB] sm:text-lg">
+              {title}
+            </div>
+            {subtitle && (
+              <div className="mt-0.5 truncate text-xs text-[#C8B296]">{subtitle}</div>
+            )}
+          </div>
+          <ChevronDown
+            className={`h-5 w-5 shrink-0 text-[#D8B475] transition-transform duration-200 ${
+              open ? 'rotate-180' : 'rotate-0'
+            }`}
+          />
+        </button>
+        {trailing}
+      </div>
+
+      {/* Smooth 220ms inline grid-row reveal — NO permanent max-height clipping */}
+      <div
+        id={panelId}
+        role="region"
+        aria-labelledby={triggerId}
+        className={`ds-accordion-grid ${open ? 'ds-accordion-open' : ''}`}
+      >
+        <div className="ds-accordion-inner">
+          <div className="border-t border-[#D8B475]/18 px-4 pt-4 pb-6 sm:px-6">{children}</div>
+        </div>
+      </div>
+    </div>
+  );
+};
 
 export const ShivKnowledgePage: React.FC = () => {
-  const { bookmarkedArticles, toggleBookmark } = useApp();
-  const [searchParams] = useSearchParams();
+  const { bookmarkedArticles, toggleBookmark, language } = useApp();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const initialTab = (searchParams.get('tab') as 'texts' | 'articles' | 'jyotirlinga' | 'quiz') || 'texts';
-  const initialTextId = searchParams.get('id') || SACRED_TEXTS[0].id;
+  const deepLinkId = searchParams.get('id') || null;
 
   const [tab, setTab] = useState<'texts' | 'articles' | 'jyotirlinga' | 'quiz'>(initialTab);
   const [query, setQuery] = useState('');
-  const [activeTextId, setActiveTextId] = useState(initialTextId);
-  const [fontScale, setFontScale] = useState(1); // 0.9 to 1.45
+  // Collapsed by default unless opened via explicit deep link (?id=...)
+  const [openTextId, setOpenTextId] = useState<string | null>(
+    initialTab === 'texts' ? deepLinkId : null
+  );
+  const [openArticleId, setOpenArticleId] = useState<string | null>(
+    initialTab === 'articles' ? deepLinkId : null
+  );
+  const [openJyotirlingaId, setOpenJyotirlingaId] = useState<string | null>(
+    initialTab === 'jyotirlinga' ? deepLinkId : null
+  );
+
+  const [fontScale, setFontScale] = useState<number>(() => {
+    try {
+      const saved = Number(localStorage.getItem(FONT_SCALE_KEY));
+      if (Number.isFinite(saved) && saved >= 0.85 && saved <= 1.45) return saved;
+    } catch {
+      // ignore
+    }
+    return 1;
+  });
+
   const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({});
 
-  const activeText = useMemo(
-    () => SACRED_TEXTS.find((t) => t.id === activeTextId) ?? SACRED_TEXTS[0],
-    [activeTextId]
-  );
+  useEffect(() => {
+    try {
+      localStorage.setItem(FONT_SCALE_KEY, String(fontScale));
+    } catch {
+      // ignore
+    }
+  }, [fontScale]);
+
+  // Support changing deep link parameters cleanly
+  useEffect(() => {
+    const tParam = searchParams.get('tab') as 'texts' | 'articles' | 'jyotirlinga' | 'quiz' | null;
+    const idParam = searchParams.get('id');
+    if (tParam && ['texts', 'articles', 'jyotirlinga', 'quiz'].includes(tParam)) {
+      setTab(tParam);
+      if (idParam) {
+        if (tParam === 'texts') setOpenTextId(idParam);
+        if (tParam === 'articles') setOpenArticleId(idParam);
+        if (tParam === 'jyotirlinga') setOpenJyotirlingaId(idParam);
+      }
+    } else if (idParam) {
+      setOpenTextId(idParam);
+    }
+  }, [searchParams]);
+
+  const handleTabChange = (nextTab: typeof tab) => {
+    setTab(nextTab);
+    setQuery('');
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set('tab', nextTab);
+    nextParams.delete('id');
+    setSearchParams(nextParams, { replace: true });
+  };
 
   const filteredTexts = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -55,31 +190,55 @@ export const ShivKnowledgePage: React.FC = () => {
     );
   }, [query]);
 
+  const filteredJyotirlingas = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return TWELVE_JYOTIRLINGAS;
+    return TWELVE_JYOTIRLINGAS.filter(
+      (j) =>
+        j.name.toLowerCase().includes(q) ||
+        j.state.toLowerCase().includes(q) ||
+        j.summary.toLowerCase().includes(q)
+    );
+  }, [query]);
+
+  const answeredCount = Object.keys(quizAnswers).length;
+  const correctCount = SHIV_QUIZ.filter((q) => quizAnswers[q.id] === q.answerIndex).length;
+
+  const readerPx = Math.round(fontScale * 19);
+
   return (
-    <div className="min-h-screen-dvh bg-[#17120F] pb-safe-nav text-[#FFF2DC] animate-ds-fade">
-      <header className="pt-safe sticky top-0 z-30 border-b border-[#DAB775]/25 bg-[#17120F]">
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
+    <div className="min-h-screen-dvh bg-[#191510] pb-[calc(6rem+env(safe-area-inset-bottom,0px))] text-[#F4E6CB] animate-ds-fade">
+      <header className="pt-safe sticky top-0 z-30 border-b border-[#D8B475]/25 bg-[#191510]">
+        <div className="mx-auto flex h-14 max-w-4xl items-center justify-between gap-2 px-4 sm:h-16">
           <Link
             to="/shiv-jap"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#DAB775]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#D8B475] hover:text-[#F4E6CB]"
           >
-            <ArrowLeft className="h-4 w-4" /> शिव जप
+            <ArrowLeft className="h-4 w-4" />
+            <span>{language === 'en' ? 'Shiv Jap' : 'शिव जप'}</span>
           </Link>
-          <h1 className="text-lg font-bold text-[#F4D898]">शिव ज्ञान एवं पाठ</h1>
+          <div className="flex items-center gap-1.5">
+            <TrishulIcon className="h-4 w-4 text-[#EA963F]" />
+            <h1 className="font-display-eczar text-lg font-bold text-[#F4E6CB] sm:text-xl">
+              {language === 'en' ? 'Shiv Knowledge' : 'शिव ज्ञान एवं पाठ'}
+            </h1>
+          </div>
           <div className="flex items-center gap-1">
             <button
               type="button"
               onClick={() => setFontScale((s) => Math.max(0.85, +(s - 0.1).toFixed(2)))}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#DAB775]/35 text-[#F4D898]"
-              aria-label="फ़ॉन्ट छोटा करें"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#D8B475]/35 text-[#F4E6CB] hover:bg-[#D8B475]/12"
+              aria-label="A-"
+              title="A-"
             >
               <Minus className="h-3.5 w-3.5" />
             </button>
             <button
               type="button"
               onClick={() => setFontScale((s) => Math.min(1.45, +(s + 0.1).toFixed(2)))}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#DAB775]/35 text-[#F4D898]"
-              aria-label="फ़ॉन्ट बड़ा करें"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#D8B475]/35 text-[#F4E6CB] hover:bg-[#D8B475]/12"
+              aria-label="A+"
+              title="A+"
             >
               <Plus className="h-3.5 w-3.5" />
             </button>
@@ -87,22 +246,30 @@ export const ShivKnowledgePage: React.FC = () => {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl space-y-5 px-4 py-5">
-        {/* Tabs */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex flex-wrap gap-1.5 rounded-2xl border border-[#DAB775]/25 bg-[#221811] p-1">
+      <main className="mx-auto max-w-4xl space-y-5 px-4 py-5">
+        {/* Section Tabs + Search */}
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div
+            role="tablist"
+            aria-label={language === 'en' ? 'Knowledge sections' : 'ज्ञान अनुभाग'}
+            className="no-scrollbar flex gap-1.5 overflow-x-auto rounded-2xl border border-[#D8B475]/25 bg-[#221912] p-1"
+          >
             {([
-              ['texts', 'चालीसा / स्तोत्र'],
-              ['articles', 'पूजा ज्ञान'],
-              ['jyotirlinga', '12 ज्योतिर्लिंग'],
-              ['quiz', 'प्रश्नोत्तरी'],
+              ['texts', language === 'en' ? 'Texts' : 'चालीसा / स्तोत्र'],
+              ['articles', language === 'en' ? 'Puja Guide' : 'पूजा ज्ञान'],
+              ['jyotirlinga', language === 'en' ? '12 Jyotirlinga' : '12 ज्योतिर्लिंग'],
+              ['quiz', language === 'en' ? 'Quiz' : 'प्रश्नोत्तरी'],
             ] as Array<[typeof tab, string]>).map(([id, label]) => (
               <button
                 key={id}
+                role="tab"
                 type="button"
-                onClick={() => setTab(id)}
-                className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
-                  tab === id ? 'bg-[#F4D898] text-[#221506]' : 'text-[#C8B296] hover:text-[#FFF8E6]'
+                aria-selected={tab === id}
+                onClick={() => handleTabChange(id)}
+                className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-xl px-3.5 text-xs font-bold transition sm:text-sm ${
+                  tab === id
+                    ? 'bg-[#D8B475] text-[#1D1408]'
+                    : 'text-[#C8B296] hover:text-[#F4E6CB]'
                 }`}
               >
                 {label}
@@ -110,189 +277,218 @@ export const ShivKnowledgePage: React.FC = () => {
             ))}
           </div>
 
-          {(tab === 'texts' || tab === 'articles') && (
+          {tab !== 'quiz' && (
             <div className="relative w-full sm:w-64">
-              <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#C8B296]" />
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#C8B296]" />
               <input
-                type="text"
+                type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="खोजें (चालीसा, आरती, रुद्राक्ष...)"
-                className="h-10 w-full rounded-full border border-[#DAB775]/30 bg-[#221811] pr-3 pl-9 text-xs text-[#FFF8E6]"
+                placeholder={
+                  language === 'en'
+                    ? 'Search (Chalisa, Aarti...)'
+                    : 'खोजें (चालीसा, आरती, रुद्राक्ष...)'
+                }
+                aria-label={language === 'en' ? 'Search library' : 'पुस्तकालय खोजें'}
+                className="min-h-[44px] w-full rounded-full border border-[#D8B475]/30 bg-[#221912] pr-4 pl-10 text-sm text-[#F4E6CB] placeholder:text-[#9A886E]"
               />
             </div>
           )}
         </div>
 
-        {/* Verified Public-Domain Sacred Texts Reader */}
+        {/* Inline Accordions: Verified Public-Domain Sacred Texts */}
         {tab === 'texts' && (
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-            <aside className="space-y-2 lg:col-span-4">
-              {filteredTexts.map((t) => {
-                const active = t.id === activeText.id;
+          <section className="space-y-3" aria-label="चालीसा एवं स्तोत्र">
+            <p className="text-xs text-[#C8B296]">
+              {language === 'en'
+                ? 'Tap any title to expand the complete traditional text inline.'
+                : 'किसी भी शीर्षक पर टैप करके सम्पूर्ण पारंपरिक पाठ वहीं नीचे पढ़ें।'}
+            </p>
+            {filteredTexts.length === 0 ? (
+              <p className="rounded-2xl border border-[#D8B475]/20 bg-[#1E1610] p-6 text-center text-sm text-[#C8B296]">
+                {language === 'en' ? 'No matching text found.' : 'कोई मिलता हुआ पाठ नहीं मिला।'}
+              </p>
+            ) : (
+              filteredTexts.map((t) => {
+                const open = openTextId === t.id;
                 const saved = bookmarkedArticles.includes(t.id);
                 return (
-                  <button
+                  <AccordionItem
                     key={t.id}
-                    type="button"
-                    onClick={() => setActiveTextId(t.id)}
-                    className={`flex w-full items-center justify-between rounded-2xl border p-3.5 text-left transition ${
-                      active
-                        ? 'border-[#F4D898] bg-[#2F2117]'
-                        : 'border-[#DAB775]/20 bg-[#221811] hover:border-[#DAB775]/45'
-                    }`}
+                    id={`text-${t.id}`}
+                    open={open}
+                    onToggle={() => setOpenTextId((prev) => (prev === t.id ? null : t.id))}
+                    eyebrow={`${t.category} · ${t.sourceNote}`}
+                    title={t.title}
+                    subtitle={t.subtitle}
+                    icon={<BookOpen className="h-4.5 w-4.5 text-[#D8B475]" />}
+                    trailing={
+                      <button
+                        type="button"
+                        onClick={() => toggleBookmark(t.id)}
+                        aria-label={saved ? 'बुकमार्क हटाएँ' : 'बुकमार्क करें'}
+                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#D8B475] transition hover:bg-[#D8B475]/12"
+                      >
+                        {saved ? (
+                          <BookmarkCheck className="h-4.5 w-4.5" />
+                        ) : (
+                          <Bookmark className="h-4.5 w-4.5 opacity-65" />
+                        )}
+                      </button>
+                    }
                   >
-                    <div className="min-w-0 pr-2">
-                      <div className="text-[10px] font-semibold text-[#DAB775]">{t.category}</div>
-                      <div className="font-devotional text-sm font-bold text-[#FFF8E6]">{t.title}</div>
-                      <div className="truncate text-[11px] text-[#C8B296]">{t.subtitle}</div>
+                    <div
+                      className="space-y-5 font-devotional leading-[1.95] text-[#FFF6E5]"
+                      style={{ fontSize: `${readerPx}px` }}
+                    >
+                      {t.verses.map((v, i) => (
+                        <p
+                          key={i}
+                          className="whitespace-pre-line border-b border-[#D8B475]/12 pb-4 last:border-b-0 last:pb-0"
+                        >
+                          {v}
+                        </p>
+                      ))}
                     </div>
-                    {saved && <BookmarkCheck className="h-4 w-4 shrink-0 text-[#F4D898]" />}
-                  </button>
-                );
-              })}
-            </aside>
 
-            <article className="rounded-2xl border border-[#DAB775]/30 bg-[#211711] p-5 sm:p-7 lg:col-span-8">
-              <div className="flex items-start justify-between gap-3 border-b border-[#DAB775]/20 pb-4">
-                <div>
-                  <span className="text-[11px] font-semibold text-[#DAB775]">
-                    {activeText.category} · {activeText.sourceNote}
-                  </span>
-                  <h2 className="mt-1 font-devotional text-2xl font-extrabold text-[#F4D898] sm:text-3xl">
-                    {activeText.title}
-                  </h2>
-                  <p className="mt-0.5 text-xs text-[#C8B296]">{activeText.subtitle}</p>
-                </div>
+                    {t.meaningNote && (
+                      <div className="mt-5 rounded-xl border border-[#D8B475]/22 bg-[#16110C] p-4 text-xs leading-relaxed text-[#D8C2A2] sm:text-sm">
+                        {t.meaningNote}
+                      </div>
+                    )}
+                  </AccordionItem>
+                );
+              })
+            )}
+          </section>
+        )}
+
+        {/* Inline Accordions: Puja Knowledge */}
+        {tab === 'articles' && (
+          <section className="space-y-3" aria-label="पूजा ज्ञान">
+            <p className="text-xs text-[#C8B296]">
+              {language === 'en'
+                ? 'Devotional traditions are presented respectfully as beliefs, not factual guarantees.'
+                : 'धार्मिक मान्यताएँ पारंपरिक आस्था एवं आध्यात्मिक समझ के रूप में प्रस्तुत हैं।'}
+            </p>
+            {filteredArticles.map((art) => {
+              const open = openArticleId === art.id;
+              const saved = bookmarkedArticles.includes(art.id);
+              return (
+                <AccordionItem
+                  key={art.id}
+                  id={`art-${art.id}`}
+                  open={open}
+                  onToggle={() => setOpenArticleId((prev) => (prev === art.id ? null : art.id))}
+                  eyebrow={`${art.category} · ${art.readMinutes} ${language === 'en' ? 'min' : 'मिनट'}`}
+                  title={art.title}
+                  subtitle={art.summary}
+                  icon={<BookOpen className="h-4.5 w-4.5 text-[#D8B475]" />}
+                  trailing={
+                    <button
+                      type="button"
+                      onClick={() => toggleBookmark(art.id)}
+                      aria-label={saved ? 'बुकमार्क हटाएँ' : 'सहेजें'}
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#D8B475] transition hover:bg-[#D8B475]/12"
+                    >
+                      {saved ? (
+                        <BookmarkCheck className="h-4.5 w-4.5" />
+                      ) : (
+                        <Bookmark className="h-4.5 w-4.5 opacity-65" />
+                      )}
+                    </button>
+                  }
+                >
+                  <div
+                    className="space-y-3 leading-[1.85] text-[#F4E6CB]/92"
+                    style={{ fontSize: `${Math.round(fontScale * 16)}px` }}
+                  >
+                    {art.content.map((p, idx) => (
+                      <p key={idx}>{p}</p>
+                    ))}
+                  </div>
+                  <p className="mt-4 text-xs text-[#C8B296]/80">
+                    {language === 'en' ? 'Source:' : 'स्रोत:'} {art.source}
+                  </p>
+                </AccordionItem>
+              );
+            })}
+          </section>
+        )}
+
+        {/* Inline Accordions: 12 Jyotirlingas */}
+        {tab === 'jyotirlinga' && (
+          <section className="space-y-2.5" aria-label="12 ज्योतिर्लिंग">
+            {filteredJyotirlingas.map((j, idx) => {
+              const open = openJyotirlingaId === j.id;
+              return (
+                <AccordionItem
+                  key={j.id}
+                  id={`jyo-${j.id}`}
+                  open={open}
+                  onToggle={() => setOpenJyotirlingaId((prev) => (prev === j.id ? null : j.id))}
+                  eyebrow={`#${idx + 1} · ${j.state}`}
+                  title={j.name}
+                  icon={<MapPin className="h-4 w-4 text-[#EA963F]" />}
+                >
+                  <p
+                    className="leading-relaxed text-[#F4E6CB]/92"
+                    style={{ fontSize: `${Math.round(fontScale * 16)}px` }}
+                  >
+                    {j.summary}
+                  </p>
+                  {j.note && (
+                    <p className="mt-3 rounded-lg bg-[#16110C] px-3 py-2 text-xs text-[#D8B475]/90">
+                      * {j.note}
+                    </p>
+                  )}
+                </AccordionItem>
+              );
+            })}
+          </section>
+        )}
+
+        {/* Offline Devotional Quiz */}
+        {tab === 'quiz' && (
+          <section className="space-y-4" aria-label="प्रश्नोत्तरी">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#D8B475]/25 bg-[#221912] px-4 py-3.5">
+              <div className="text-sm font-semibold text-[#F4E6CB]">
+                {language === 'en'
+                  ? `Progress: ${answeredCount} / ${SHIV_QUIZ.length} · Correct: ${correctCount}`
+                  : `प्रगति: ${answeredCount} / ${SHIV_QUIZ.length} · सही उत्तर: ${correctCount}`}
+              </div>
+              {answeredCount > 0 && (
                 <button
                   type="button"
-                  onClick={() => toggleBookmark(activeText.id)}
-                  aria-label="बुकमार्क"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#DAB775]/35 bg-[#17120F] text-[#F4D898]"
+                  onClick={() => setQuizAnswers({})}
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#D8B475]/40 px-4 text-xs font-bold text-[#F4E6CB] hover:bg-[#D8B475]/12"
                 >
-                  {bookmarkedArticles.includes(activeText.id) ? (
-                    <BookmarkCheck className="h-4 w-4" />
-                  ) : (
-                    <Bookmark className="h-4 w-4" />
-                  )}
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  <span>{language === 'en' ? 'Restart' : 'फिर से शुरू करें'}</span>
                 </button>
-              </div>
-
-              <div
-                className="mt-5 space-y-5 font-devotional leading-relaxed text-[#FFF6E5]"
-                style={{ fontSize: `${Math.round(fontScale * 17)}px` }}
-              >
-                {activeText.verses.map((v, i) => (
-                  <p key={i} className="whitespace-pre-line border-b border-[#DAB775]/10 pb-4 last:border-b-0">
-                    {v}
-                  </p>
-                ))}
-              </div>
-
-              {activeText.meaningNote && (
-                <div className="mt-5 rounded-xl border border-[#DAB775]/25 bg-[#17120F] p-4 text-xs leading-relaxed text-[#D8C2A2]">
-                  {activeText.meaningNote}
-                </div>
               )}
+            </div>
 
-              <p className="mt-4 text-[11px] text-[#C8B296]/70">
-                ऑडियो पाठ: अधिकृत व सत्यापित ऑडियो फ़ाइलें प्रशासक पैनल से जोड़े जाने के बाद उपलब्ध होंगी।
-              </p>
-            </article>
-          </div>
-        )}
-
-        {/* Devotional Knowledge Articles */}
-        {tab === 'articles' && (
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {filteredArticles.map((art) => (
-              <article
-                key={art.id}
-                className="rounded-2xl border border-[#DAB775]/25 bg-[#221811] p-5"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#DAB775]">
-                      <BookOpen className="h-3.5 w-3.5" />
-                      {art.category} · {art.readMinutes} मिनट
-                    </div>
-                    <h2 className="mt-1 font-devotional text-lg font-bold text-[#F4D898]">
-                      {art.title}
-                    </h2>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => toggleBookmark(art.id)}
-                    aria-label="सहेजें"
-                    className="p-1.5 text-[#F4D898]"
-                  >
-                    {bookmarkedArticles.includes(art.id) ? (
-                      <BookmarkCheck className="h-4 w-4" />
-                    ) : (
-                      <Bookmark className="h-4 w-4 opacity-70" />
-                    )}
-                  </button>
-                </div>
-                <div
-                  className="mt-3 space-y-2 text-[#FFF2DC]/90"
-                  style={{ fontSize: `${Math.round(fontScale * 14)}px` }}
-                >
-                  {art.content.map((p, idx) => (
-                    <p key={idx} className="leading-relaxed">
-                      {p}
-                    </p>
-                  ))}
-                </div>
-                <p className="mt-3 text-[10px] text-[#C8B296]/75">स्रोत: {art.source}</p>
-              </article>
-            ))}
-          </div>
-        )}
-
-        {/* 12 Jyotirlingas */}
-        {tab === 'jyotirlinga' && (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {TWELVE_JYOTIRLINGAS.map((j, idx) => (
-              <div
-                key={j.id}
-                className="rounded-2xl border border-[#DAB775]/25 bg-[#221811] p-4"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#DAB775]">#{idx + 1}</span>
-                  <span className="inline-flex items-center gap-1 text-[11px] text-[#C8B296]">
-                    <MapPin className="h-3 w-3" /> {j.state}
-                  </span>
-                </div>
-                <h2 className="mt-1 font-devotional text-xl font-bold text-[#F4D898]">{j.name}</h2>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#FFF2DC]/85">{j.summary}</p>
-                {j.note && <p className="mt-2 text-[10px] text-[#DAB775]/80">* {j.note}</p>}
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* Interactive Quiz */}
-        {tab === 'quiz' && (
-          <div className="space-y-4">
             {SHIV_QUIZ.map((q, qi) => {
               const chosen = quizAnswers[q.id];
               const answered = chosen !== undefined;
               return (
-                <div
+                <article
                   key={q.id}
-                  className="rounded-2xl border border-[#DAB775]/25 bg-[#221811] p-5"
+                  className="rounded-2xl border border-[#D8B475]/25 bg-[#221912] p-5"
                 >
-                  <div className="flex items-start gap-2 font-bold text-[#F4D898]">
-                    <HelpCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                  <div className="flex items-start gap-2.5 text-base font-bold text-[#F4E6CB]">
+                    <HelpCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#D8B475]" />
                     <span>
                       {qi + 1}. {q.question}
                     </span>
                   </div>
-                  <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                     {q.options.map((opt, oi) => {
                       const isCorrect = oi === q.answerIndex;
                       const isPicked = oi === chosen;
-                      let cls = 'border-[#DAB775]/30 bg-[#17120F] text-[#FFF2DC]';
+                      let cls =
+                        'border-[#D8B475]/30 bg-[#191510] text-[#F4E6CB] hover:border-[#D8B475]/65';
                       if (answered) {
                         if (isCorrect) cls = 'border-emerald-400 bg-emerald-950/70 text-emerald-200';
                         else if (isPicked) cls = 'border-rose-400 bg-rose-950/70 text-rose-200';
@@ -302,7 +498,7 @@ export const ShivKnowledgePage: React.FC = () => {
                           key={opt}
                           type="button"
                           onClick={() => setQuizAnswers((p) => ({ ...p, [q.id]: oi }))}
-                          className={`rounded-xl border px-3.5 py-2.5 text-left text-sm font-semibold ${cls}`}
+                          className={`min-h-[48px] rounded-xl border px-4 py-2.5 text-left text-sm font-semibold transition ${cls}`}
                         >
                           {opt}
                         </button>
@@ -310,12 +506,14 @@ export const ShivKnowledgePage: React.FC = () => {
                     })}
                   </div>
                   {answered && (
-                    <p className="mt-3 text-xs leading-relaxed text-[#D8C2A2]">{q.explanation}</p>
+                    <p className="mt-3 rounded-xl bg-[#16110C] p-3 text-xs leading-relaxed text-[#D8C2A2] sm:text-sm">
+                      {q.explanation}
+                    </p>
                   )}
-                </div>
+                </article>
               );
             })}
-          </div>
+          </section>
         )}
       </main>
     </div>

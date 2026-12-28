@@ -400,7 +400,25 @@
   animation: ds-shimmer 1.4s ease-in-out infinite;
 }
 
+/* Smooth inline accordion reveal without permanent max-height clipping */
+.ds-accordion-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.22s ease, opacity 0.2s ease;
+}
+.ds-accordion-grid.ds-accordion-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.ds-accordion-inner {
+  overflow: hidden;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .ds-accordion-grid {
+    transition: none !important;
+  }
   .global-photo-wall .wall-track {
     animation-play-state: paused !important;
     will-change: auto;

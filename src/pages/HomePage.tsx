@@ -1,15 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Users, Flame, ChevronRight, Bell, Pause, Play, ArrowRight } from 'lucide-react';
+import { Users, ChevronRight, Bell, ArrowRight } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { UI_COPY } from '../data/translations';
 import { PWAInstallBanner } from '../components/PWAInstallBanner';
 import { SiteFooter } from '../components/SiteFooter';
-
-interface HomePageProps {
-  wallPaused: boolean;
-  onToggleWall: () => void;
-}
+import { TrishulIcon } from '../components/ShivIcons';
 
 const HOME_PREVIEW_PHOTOS = [
   { id: 'g-group', src: '/assets/group.webp' },
@@ -17,7 +13,7 @@ const HOME_PREVIEW_PHOTOS = [
   { id: 'g-welcome', src: '/assets/welcome.webp' },
 ];
 
-export const HomePage: React.FC<HomePageProps> = ({ wallPaused, onToggleWall }) => {
+export const HomePage: React.FC = () => {
   const { language, notices } = useApp();
   const copy = UI_COPY[language];
 
@@ -103,20 +99,10 @@ export const HomePage: React.FC<HomePageProps> = ({ wallPaused, onToggleWall }) 
                 to="/shiv-jap"
                 className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#FFF7DD]/75 bg-[#071E35]/80 px-4 text-sm font-bold text-[#FFF7DD] transition hover:bg-[#071E35] sm:min-h-[52px] sm:flex-initial sm:gap-2 sm:px-6 sm:text-base"
               >
-                <Flame className="h-4 w-4 shrink-0 text-[#EFA04A]" />
+                <TrishulIcon className="h-4 w-4 shrink-0 text-[#EFA04A]" />
                 <span>{copy.navShivJap}</span>
               </Link>
             </div>
-
-            <button
-              type="button"
-              onClick={onToggleWall}
-              aria-pressed={wallPaused}
-              className="mt-2 inline-flex min-h-[38px] items-center gap-2 rounded-full border border-[#FFF7DD]/35 bg-[#071E35]/78 px-4 text-xs font-semibold text-[#FFF7DD]/92 transition hover:bg-[#071E35] lg:mt-3 lg:min-h-[40px]"
-            >
-              {wallPaused ? <Play className="h-3.5 w-3.5 text-[#EFA04A]" /> : <Pause className="h-3.5 w-3.5 text-[#EFA04A]" />}
-              <span>{wallPaused ? copy.playWall : copy.pauseWall}</span>
-            </button>
           </div>
         </div>
       </section>
@@ -179,7 +165,7 @@ export const HomePage: React.FC<HomePageProps> = ({ wallPaused, onToggleWall }) 
               />
               <div className="relative z-10">
                 <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E3BC72]/18 text-[#F8E2B1]">
-                  <Flame className="h-6 w-6" />
+                  <TrishulIcon className="h-6 w-6" />
                 </div>
                 <h3 className="font-display-eczar text-3xl font-bold text-[#F8E2B1]">
                   {copy.shivJapTitle}

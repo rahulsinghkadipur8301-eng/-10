@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Home, Users, Flame, Image as ImageIcon, Flower2, BarChart3, BookOpen } from 'lucide-react';
+import { Home, Users, Image as ImageIcon, BarChart3, BookOpen } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { UI_COPY } from '../data/translations';
+import { TrishulIcon, RudrakshaMalaIcon } from './ShivIcons';
 
 export const CivicBottomNav: React.FC = () => {
   const { language } = useApp();
@@ -20,7 +21,7 @@ export const CivicBottomNav: React.FC = () => {
     {
       to: '/shiv-jap',
       label: copy.navShivJap,
-      icon: Flame,
+      icon: TrishulIcon,
       match: (p: string) => p.startsWith('/shiv-jap'),
     },
     {
@@ -71,13 +72,13 @@ export const DevotionalBottomNav: React.FC = () => {
     {
       to: '/shiv-jap',
       label: copy.japNavHome,
-      icon: Flame,
+      icon: TrishulIcon,
       match: (p: string) => p === '/shiv-jap',
     },
     {
       to: '/shiv-jap/jap',
       label: copy.japNavJap,
-      icon: Flower2,
+      icon: RudrakshaMalaIcon,
       match: (p: string) => p === '/shiv-jap/jap',
     },
     {
